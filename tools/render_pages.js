@@ -29,7 +29,7 @@ const SIZES = {
     c_dogtooth: [720, 960], c_wreck_ct5: [640, 682], c_boatdive: [1080, 708], c_studio: [1080, 810], c_show: [720, 540],
     c_malapascua: [720, 960], c_bali: [720, 960], c_camera: [720, 960], c_camera2: [720, 960], c_team: [1080, 918], c_dan: [1080, 877],
     c_maldives_shark: [640, 1136], c_maldives_sand: [640, 1136], c_maldives_boat: [720, 960], c_mexico: [1080, 1350], c_dolphin: [1080, 720],
-    c_jacks: [720, 1280], c_panglao: [640, 1136], c_gi_wreck: [640, 528], c_maldives_wreck: [640, 700], c_lilo_wreck: [1440, 1801], c_dan_gear: [1440, 1200], c_wreck_freedive: [640, 800]
+    c_jacks: [720, 1280], c_panglao: [640, 1136], c_gi_wreck: [640, 528], c_maldives_wreck: [640, 700], c_lilo_wreck: [1440, 1801], c_dan_gear: [1440, 1200], c_wreck_freedive: [640, 800], c_komodo_lizard: [1080, 1350]
 };
 
 const NAV = [
@@ -127,10 +127,10 @@ ${p.js ? `<script src="../js/${p.js}"></script>
 
 /* ---------------- 共用片段 ---------------- */
 const TRIPS_2027 = [
-    ['2027/03', '馬爾地夫・深南線', 'Maldives Deep South', 'c_maldives_boat', '開放詢問'],
+    ['2027/03', '馬爾地夫・深南線', 'Maldives Deep South', 'c_maldives_sand', '開放詢問'],
     ['2027/04', '菲律賓・媽媽島', 'Philippines', 'c_jacks', '開放詢問'],
     ['2027/05', '澎湖・南方四島', 'Penghu South Islands', 'c_lilo_wreck', '開放詢問'],
-    ['2027/10/14–18', '印尼・科摩多大潮子彈流', 'Komodo', 'c_komodo_dragon', '開放詢問'],
+    ['2027/10/14–18', '印尼・科摩多大潮子彈流', 'Komodo', 'c_komodo_lizard', '開放詢問'],
 ];
 const COURSES = [
     [5, '體驗潛水', '不用證照，第一次下水。半天、1 支氣瓶，12 歲以上。'],
@@ -366,15 +366,15 @@ const index = {
 
 /* ================= 國外潛旅 ================= */
 const CARDS = [
-    ['open', 'c_maldives_boat', '開放詢問', '馬爾地夫・深南線', 'Maldives', '2027/03'],
+    ['open', 'c_maldives_sand', '開放詢問', '馬爾地夫・深南線', 'Maldives', '2027/03'],
     ['open', 'c_jacks', '開放詢問', '菲律賓・媽媽島', 'Philippines', '2027/04'],
     ['open', 'c_lilo_wreck', '開放詢問', '澎湖・南方四島', 'Penghu', '2027/05・流強、能見度低的沉船潛'],
-    ['open', 'c_komodo_dragon', '開放詢問', '印尼・科摩多大潮子彈流', 'Komodo', '2027/10/14 – 10/18'],
+    ['open', 'c_komodo_lizard', '開放詢問', '印尼・科摩多大潮子彈流', 'Komodo', '2027/10/14 – 10/18'],
     ['back', 'c_komodo_hat', '已回來', '印尼・科摩多', 'Komodo', '2026/12'],
     ['back', 'c_malapascua', '已回來', '菲律賓・馬拉帕斯卡', 'Malapascua', '2026/10'],
     ['back', 'c_bali', '已回來', '印尼・峇里島', 'Bali', '2026/09'],
     ['back', 'c_panglao', '已回來', '菲律賓・薄荷島', 'Panglao, Bohol', '2026/04'],
-    ['back', 'c_maldives_sand', '已回來', '中馬爾地夫・船宿', 'Central Maldives', '2025/11・八天七夜'],
+    ['back', 'c_maldives_boat', '已回來', '中馬爾地夫・船宿', 'Central Maldives', '2025/11・八天七夜'],
     ['back', 'c_mexico', '已回來', '墨西哥', 'Mexico', '2024'],
 ];
 const trips = {
