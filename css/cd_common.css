@@ -3,7 +3,7 @@
    CINDY 潛水 共通樣式（4 頁共用）
    - 架構照 chiu_florist：hs_box、前綴命名、7 檔 media query、scrollfade 動畫
    - 視覺照 A 版原型：往下捲＝往下潛（水色變深、深度計、海雪）
-   - 前綴：cd_ 共通／cdi_ 首頁／cdt_ 國外潛旅／cda_ 關於／cdg_ 綠島課程
+   - 前綴：cd_ 共通／cdi_ 首頁／cdt_ 國內外潛旅／cda_ 關於／cdg_ 綠島課程
    ========================================================= */
 
 /*關鍵字*/
@@ -459,3 +459,38 @@ html .hs_box :is(.cdi_k01 small,.cdi_k01 small span,.cdg_d02 span){font-weight: 
 /* C：區塊間空白縮小（上下兩區相加原本最多 280px） */
 :root, .hs_box{--pdy: clamp(60px, 9vh, 100px);}
 @media (max-width: 768px){ :root, .hs_box{--pdy: clamp(44px, 7vh, 64px);} }
+
+/* ===== 開團（2026-12-14）：卡片共用、導覽下拉、手機選單各團、相簿「看這趟開團」 ===== */
+.hs_box .cdt_b01{display: grid;grid-template-columns: repeat(3,1fr);gap: 30px 24px;padding: 0;list-style: none;}
+.cdt_card[hidden]{display: none;}
+.hs_box .cdt_card .cd_ph{position: relative;aspect-ratio: 4/5;margin-bottom: 14px;overflow: hidden;}
+.cdt_card .cd_ph img{width: 100%;height: 100%;object-fit: cover;transition: transform 1.2s var(--ease);}
+.cdt_card a:hover .cd_ph img{transform: scale(1.05);}
+.hs_box .cdt_go{position: absolute;left: 14px;bottom: 14px;z-index: 2;padding: 7px 13px;border-radius: 999px;background: var(--colorText-whi);color: var(--colorText);font-size: var(--f13);opacity: 0;transform: translateY(10px);transition: opacity .5s var(--ease), transform .5s var(--ease);}
+.cdt_card a:hover .cdt_go, .cdt_card a:focus-visible .cdt_go{opacity: 1;transform: none;}
+.hs_box .cdt_card h3{font-size: var(--f22);margin: 10px 0 4px;}
+.hs_box .cdt_card h3 i{font-size: var(--f16);margin-left: 8px;opacity: .6;}
+.hs_box .cdt_card p{font-size: var(--f14);opacity: .75;}
+@media (hover: none){ .hs_box .cdt_go{opacity: 1;transform: none;} }
+@media (max-width: 1024px){ .hs_box .cdt_b01{grid-template-columns: repeat(2,1fr);} }
+@media (max-width: 576px){ .hs_box .cdt_b01{grid-template-columns: 1fr;} }
+/* 首頁開團：照片放大，電腦一排兩張、手機一張 */
+.hs_box .cdi_e .cdi_e02{grid-template-columns: repeat(2,1fr);gap: 40px 32px;margin-top: 36px;}
+.hs_box .cdi_e .cdt_card .cd_ph{aspect-ratio: 4/3;}
+.hs_box .cdi_e .cdt_card h3{font-size: var(--f28);}
+@media (max-width: 768px){ .hs_box .cdi_e .cdi_e02{grid-template-columns: 1fr;gap: 28px;} }
+.cdi_b_pill{text-decoration: none;}
+/* 導覽列：國內外潛旅下拉各團 */
+.cd_has_sub{position: relative;}
+.cd_sub{position: absolute;left: 50%;top: calc(100% + 10px);min-width: 240px;padding: 8px;border-radius: 18px;background: #0a1e29f0;backdrop-filter: blur(14px);-webkit-backdrop-filter: blur(14px);border: 1px solid #ffffff22;opacity: 0;visibility: hidden;transform: translate(-50%, -6px);transition: opacity .3s, transform .3s, visibility .3s;}
+.cd_sub::before{content: "";position: absolute;left: 0;right: 0;top: -12px;height: 12px;}
+.cd_has_sub:is(:hover, :focus-within) .cd_sub{opacity: 1;visibility: visible;transform: translate(-50%, 0);}
+.cd_nav .cd_sub a{border-radius: 12px;white-space: nowrap;font-size: 13px;}
+/* 手機選單：國內外潛旅底下列各團 */
+.cd_menu a:not(.cd_btn){padding: 9px 0;font-size: 24px;}
+.cd_menu > .cd_menu_sub{opacity: 0;transform: translateY(40px);transition: opacity .5s ease, transform 1s var(--ease);}
+.cd_menu.is-open > .cd_menu_sub{opacity: 1;transform: none;transition-delay: calc(.5s + var(--i,0) * .07s);}
+.cd_menu_sub{display: grid;gap: 2px;padding: 6px 0 10px 4.2em;border-bottom: 1px solid #fafaf726;}
+.cd_menu .cd_menu_sub a:not(.cd_btn){padding: 7px 0;border: 0;font-family: var(--Sansfont);font-size: 15px;opacity: .85;}
+/* 相簿頁：看這趟開團 */
+.hs_box .cdp_trip{display: inline-block;margin-top: 10px;font-size: var(--f14);border-bottom: 1px solid currentColor;}

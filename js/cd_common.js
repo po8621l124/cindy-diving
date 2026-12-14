@@ -183,12 +183,12 @@
         intro.remove();
     }
 
-    /* ---------- 潛旅篩選（國外潛旅頁） ---------- */
+    /* ---------- 潛旅篩選（國內外潛旅頁） ---------- */
     $$('.cdt_chip').forEach(function (b) {
         b.addEventListener('click', function () {
             var f = b.getAttribute('data-f');
             $$('.cdt_chip').forEach(function (x) { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
-            var cards = $$('.cdt_card'), show = function (c) { return f === 'all' || c.getAttribute('data-k') === f; };
+            var cards = $$('.cdt_card'), show = function (c) { return f === 'all' || (' ' + c.getAttribute('data-k') + ' ').indexOf(' ' + f + ' ') > -1; };
             if (reduce) { cards.forEach(function (c) { c.hidden = !show(c); }); if (window.sfCheck) window.sfCheck(); return; }
             // 沉下去：要藏的卡往下沉、淡出；之後要出現的卡從下面浮上來（依序）
             cards.forEach(function (c) { if (!c.hidden && !show(c)) c.classList.add('is-sink'); });

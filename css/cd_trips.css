@@ -1,5 +1,5 @@
 @charset "UTF-8";
-/* 國外潛旅（cdt_） */
+/* 國內外潛旅（cdt_） */
 
 /* b 潛旅卡片 */
 .cdt_chips{display: flex;gap: 8px;flex-wrap: wrap;margin-bottom: 26px;}
