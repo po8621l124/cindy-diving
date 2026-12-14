@@ -705,13 +705,13 @@ const tripPage = (t) => ({
 	</section>
 
 	<section class="cd_sec trip_b" data-name="為什麼去">
-		<div class="cd_wrap trip_b01">
-			<div>
-				<div class="cd_eyebrow" data-animate-in="left">為什麼去</div>
-				<blockquote class="trip_q" data-animate-in="up">${t.words.map(w => `<p>${w}</p>`).join('')}</blockquote>
-				<p class="cd_note">出處：${t.src}</p>
-			</div>
-			${t.see || t.sites ? `<div class="trip_b02" data-animate-in="up">${t.see ? `<h3>會看到的</h3><ul class="trip_dots">${t.see.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}${t.sites ? `<h3>潛點</h3><ul class="trip_dots">${t.sites.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}</div>` : ''}
+		<div class="cd_wrap">
+			<div class="cd_eyebrow" data-animate-in="left">為什麼去</div>
+			<dl class="trip_rows">
+				<div data-animate-in="up"><dt>Cindy 說</dt><dd><blockquote class="trip_q">${t.words.map(w => `<p>${w}</p>`).join('')}</blockquote><p class="cd_note">出處：${t.src}</p></dd></div>
+				${t.see ? `<div data-animate-in="up"><dt>會看到的</dt><dd><ul class="trip_dots">${t.see.map(x => `<li>${x}</li>`).join('')}</ul></dd></div>` : ''}
+				${t.sites ? `<div data-animate-in="up"><dt>潛點</dt><dd><ul class="trip_dots">${t.sites.map(x => `<li>${x}</li>`).join('')}</ul></dd></div>` : ''}
+			</dl>
 		</div>
 	</section>
 

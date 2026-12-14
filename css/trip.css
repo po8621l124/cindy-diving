@@ -19,17 +19,19 @@
 
 .hs_box .trip_meta{margin: 18px 0 30px;font-family: var(--Instfont);font-style: italic;font-size: var(--f24);color: var(--trip-c);}
 
-/* 為什麼去 */
-.trip_b01{display: grid;grid-template-columns: 1.4fr 1fr;gap: clamp(28px,5vw,80px);align-items: start;}
-.trip_q{margin: 22px 0 12px;padding-left: 22px;border-left: 3px solid var(--trip-c);}
+/* 為什麼去：一個項目一排（左標題、右內容；手機上下排） */
+.trip_rows{margin: 26px 0 0;border-top: 1px solid currentColor;}
+.trip_rows > div{display: grid;grid-template-columns: 9em 1fr;gap: 24px;padding: 26px 0;border-bottom: 1px solid #0e171c26;}
+.hs_box .trip_rows dt{font-size: var(--f14);letter-spacing: .12em;opacity: .7;padding-top: 6px;}
+.trip_rows dd{margin: 0;}
+.trip_q{margin: 0 0 12px;padding-left: 22px;border-left: 3px solid var(--trip-c);}
 .hs_box .trip_q p{font-family: var(--Seriffont);font-size: var(--f24);line-height: 1.6;}
 .hs_box .trip_q p + p{margin-top: 10px;}
 .hs_box .trip_q.is-empty p{opacity: .6;font-size: var(--f18);}
-.trip_b02{padding: 24px 26px;border-radius: 12px;background: #fafaf7d9;color: var(--colorText);}
-.hs_box .trip_b02 h3{font-size: var(--f18);}
-.hs_box .trip_b02 h3 + *{margin: 8px 0 20px;}
-.hs_box .trip_dots{padding-left: 1.1em;list-style: disc;}
-.hs_box .trip_dots li{margin: 4px 0;font-size: var(--f16);line-height: 1.7;}
+.hs_box .trip_dots{padding: 0;list-style: none;}
+.hs_box .trip_dots li{padding: 10px 0;font-size: var(--f18);line-height: 1.6;border-bottom: 1px dashed #0e171c1f;}
+.hs_box .trip_dots li:first-child{padding-top: 0;}
+.hs_box .trip_dots li:last-child{border-bottom: 0;padding-bottom: 0;}
 
 /* 照片牆（點了用現有燈箱 a.fxlb） */
 .trip_wall{display: grid;grid-template-columns: repeat(3,1fr);gap: 12px;margin-top: 28px;padding: 0;list-style: none;}
@@ -45,6 +47,7 @@
     .trip_hero{width: 100%;max-width: 520px;margin: 0 auto;background-image: var(--trip-hero-s, var(--trip-hero));}
 }
 @media (max-width: 576px){
+    .trip_rows > div{grid-template-columns: 1fr;gap: 10px;padding: 20px 0;}
     .hs_box .trip_q p{font-size: var(--f20);}
     .trip_wall{grid-template-columns: 1fr 1fr;gap: 8px;}
 }
