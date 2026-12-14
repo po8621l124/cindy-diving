@@ -130,7 +130,7 @@ function header(file) {
 <canvas class="cd_snow" aria-hidden="true"></canvas><div class="cd_vig" aria-hidden="true"></div>
 <header class="cd_header">
 	<a class="cd_logo" href="index.html" aria-label="Cindy Liao 首頁"><b></b>Cindy Liao</a>
-	<nav class="cd_nav" aria-label="主選單"><ul>${NAV.slice(1).map(n => n[0] === 'trips.html' ? `<li class="cd_has_sub"><a href="${n[0]}"${cur(n[0])}>${n[1]} ▾</a><div class="cd_sub"><a href="trips.html">全部國內外潛旅</a>${sub}</div></li>` : `<li><a href="${n[0]}"${cur(n[0])}>${n[1]}</a></li>`).join('')}<li><a class="cd_line" href="${LINE}" ${ext}>LINE・潛旅 ↗</a></li><li><a class="cd_line is-lilo" href="${LINE_L}" ${ext}>LINE・綠島 ↗</a></li></ul></nav>
+	<nav class="cd_nav" aria-label="主選單"><ul>${NAV.slice(1).map(n => n[0] === 'trips.html' ? `<li class="cd_has_sub"><a href="${n[0]}"${cur(n[0])}>${n[1]} ▾</a><div class="cd_sub"><a href="trips.html">全部國內外潛旅</a>${sub}</div></li>` : `<li><a href="${n[0]}"${cur(n[0])}>${n[1]}</a></li>`).join('')}<li><a class="cd_line" href="${LINE}" ${ext}>LINE 詢問 ↗</a></li></ul></nav>
 	<a class="cd_next" href="${tripFile(NEXT_TRIP)}"><small>下一班出發</small>${NEXT_TRIP.date} ${tripName(NEXT_TRIP)} →</a>
 	<button class="cd_burger" type="button" aria-expanded="false" aria-controls="cd_menu">選單 ☰</button>
 </header>
@@ -179,12 +179,13 @@ ${p.js ? `<script src="../js/${p.js}"></script>
 
 /* ---------------- 共用片段 ---------------- */
 const COURSES = [
-    [5, '體驗潛水', '不用證照，第一次下水。半天、1 支氣瓶，12 歲以上。'],
-    [18, 'OW 初級潛水員', '拿到第一張證照，之後可以潛到 18 米。3 天、4 支開放水域。'],
-    [30, 'AOW 進階潛水員', '夜潛、深潛、船潛，潛到 30 米。2 天、5 支冒險潛水，需要 OW。'],
+    // [深度, 課名, 天數, 幾支, 項目, 一句說明]
+    [5, '體驗潛水', '半天', '1 支', '第一次下水', '不用證照，12 歲以上。'],
+    [18, 'OW 初級潛水員', '3 天', '4 支', '第一張證照', '開放水域潛水，之後可以潛到 18 米。'],
+    [30, 'AOW 進階潛水員', '2 天', '5 支', '夜潛・深潛・船潛', '冒險潛水，可以潛到 30 米，需要 OW。'],
 ];
 const coursesHTML = (cls, btn = true) => `<ol class="${cls}s">${COURSES.map(c => `
-				<li class="${cls}" data-d="${c[0]}"><span class="ser">${c[0]} m</span><div><h3>${c[1]}</h3><p>${c[2]}</p>${btn ? `<a class="cd_btn" href="${LINE_L}" ${ext}>LINE 報名這堂課<i>↗</i></a>` : ''}</div></li>`).join('')}
+				<li class="${cls}" data-d="${c[0]}"><span class="ser">${c[0]} m</span><div><h3>${c[1]}</h3><dl class="cd_cfacts"><div><dt>天數</dt><dd>${c[2]}</dd></div><div><dt>潛水</dt><dd>${c[3]}</dd></div><div><dt>項目</dt><dd>${c[4]}</dd></div></dl><p>${c[5]}</p>${btn ? `<a class="cd_btn" href="${LINE_L}" ${ext}>LINE 報名這堂課<i>↗</i></a>` : ''}</div></li>`).join('')}
 			</ol>`;
 const faqCourse = `<div class="fxdt_group" data-single>
 				<details class="fxdt"><summary>課程費用多少？</summary><div class="fxdt_body"><p>費用請用 <a href="${LINE_L}" ${ext}>LINE 詢問</a>（里洛泡泡基地 @lilobubble），也可以看 <a href="${IG_L}" ${ext}>IG</a> 的「潛水價目表」精選動態。</p></div></details>

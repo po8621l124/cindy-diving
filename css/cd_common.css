@@ -494,3 +494,14 @@ html .hs_box :is(.cdi_k01 small,.cdi_k01 small span,.cdg_d02 span){font-weight: 
 .cd_menu .cd_menu_sub a:not(.cd_btn){padding: 7px 0;border: 0;font-family: var(--Sansfont);font-size: 15px;opacity: .85;}
 /* 相簿頁：看這趟開團 */
 .hs_box .cdp_trip{display: inline-block;margin-top: 10px;font-size: var(--f14);border-bottom: 1px solid currentColor;}
+
+/* 綠島課程：天數／幾支／項目 一眼看清（2026-12-14） */
+.cd_cfacts{display: flex;flex-wrap: wrap;gap: 10px;margin: 6px 0 14px;}
+.cd_cfacts > div{padding: 10px 16px;border: 1px solid currentColor;border-radius: 12px;min-width: 6.5em;}
+.cd_cfacts dt{font-size: 13px;letter-spacing: .1em;opacity: .7;}
+.cd_cfacts dd{margin: 2px 0 0;font-size: var(--f24, 22px);font-weight: 700;line-height: 1.3;}
+@media (max-width: 576px){
+    .cd_cfacts{gap: 8px;}
+    .cd_cfacts > div{padding: 8px 12px;min-width: 0;flex: 1 1 auto;}
+    .cd_cfacts dd{font-size: 18px;}
+}

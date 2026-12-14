@@ -74,7 +74,7 @@
 /* l 綠島課程（深度亮起） */
 .hs_box .cdi_l_lede{margin-top: 14px;opacity: .8;}
 .cdi_courses{--pl: 40px;display: grid;gap: clamp(60px,14vh,140px);margin-top: 60px;padding-left: var(--pl);border-left: 1px solid currentColor;}
-.cdi_course{position: relative;display: grid;grid-template-columns: minmax(0,300px) minmax(0,1fr);gap: 20px 40px;align-items: end;opacity: .32;transition: opacity 1.2s var(--ease);}
+.cdi_course{position: relative;display: grid;grid-template-columns: minmax(0,300px) minmax(0,1fr);gap: 20px 40px;align-items: end;opacity: .55;transition: opacity 1.2s var(--ease);}
 .cdi_course.is-on{opacity: 1;}
 .cdi_course::before{content: "";position: absolute;box-sizing: border-box;left: calc(-1 * var(--pl) - 7px);top: calc(var(--f140) * .45 - 6.5px);width: 13px;height: 13px;border-radius: 50%;border: 1px solid currentColor;transition: background .8s var(--ease);}
 .cdi_course.is-on::before{background: var(--color-Main);border-color: var(--color-Main);}
