@@ -491,7 +491,7 @@ const about = {
 				<div class="cd_eyebrow" data-animate-in="left">PADI 水肺潛水教練・里洛泡泡基地創辦人・hanami_tw 創辦人兼設計師</div>
 				<h1 data-animate-in="left">嗨，我是 Cindy<em>a.k.a. Cindy Baby</em></h1>
 				<p class="cd_lede" data-animate-in="up">本來應該照著規劃好的人生披上白袍、成為醫生，但從小熱愛野生動物保育，選了一條截然不同的路。如果你發現一隻沒看過的魚，我會比你還急著找出牠的品種。</p>
-				<div class="cd_acts" data-animate-in="up"><a class="cd_btn" href="trips.html">看開團行程<i>→</i></a><a class="cd_btn is-ghost" href="${LINE}" ${ext}>官方 LINE 詢問潛旅<i>↗</i></a><a class="cd_btn is-ghost" href="${IG_L}" ${ext}>IG 工作室私訊<i>↗</i></a></div>
+				<div class="cd_acts" data-animate-in="up"><a class="cd_btn" href="${IG_C}" ${ext}>IG @cozycindyyy<i>↗</i></a></div>
 			</article>
 			<figure class="cd_ph cda_a01_r" data-animate-in="fadeIn">${img('c_camera', '(max-width: 992px) 90vw, 36vw', 'anima_blur')}</figure>
 		</div>
