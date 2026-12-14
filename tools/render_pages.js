@@ -178,13 +178,13 @@ ${p.js ? `<script src="../js/${p.js}"></script>
 
 /* ---------------- 共用片段 ---------------- */
 const COURSES = [
-    // [深度, 課名, 天數, 幾支, 項目, 一句說明]
-    [5, '體驗潛水', '半天', '1 支', '第一次下水', '不用證照，12 歲以上。'],
-    [18, 'OW 初級潛水員', '3 天', '4 支', '第一張證照', '開放水域潛水，之後可以潛到 18 米。'],
-    [30, 'AOW 進階潛水員', '2 天', '5 支', '夜潛・深潛・船潛', '冒險潛水，可以潛到 30 米，需要 OW。'],
+    // [深度, 課名, 天數, 幾支, 說明]
+    [5, '體驗潛水', '半天', '1 支', '第一次下水，不用證照，12 歲以上。'],
+    [18, 'OW 初級潛水員', '3 天', '4 支', '拿到第一張證照，開放水域潛水，之後可以潛到 18 米。'],
+    [30, 'AOW 進階潛水員', '2 天', '5 支', '夜潛、深潛、船潛等冒險潛水，可以潛到 30 米，需要 OW。'],
 ];
 const coursesHTML = (cls, btn = true) => `<ol class="${cls}s">${COURSES.map(c => `
-				<li class="${cls}" data-d="${c[0]}"><span class="ser">${c[0]} m</span><div><h3>${c[1]}</h3><dl class="cd_cfacts"><div><dt>天數</dt><dd>${c[2]}</dd></div><div><dt>潛水</dt><dd>${c[3]}</dd></div><div><dt>項目</dt><dd>${c[4]}</dd></div></dl><p>${c[5]}</p>${btn ? `<a class="cd_btn" href="${LINE_L}" ${ext}>LINE 報名這堂課<i>↗</i></a>` : ''}</div></li>`).join('')}
+				<li class="${cls}" data-d="${c[0]}"><span class="ser">${c[0]} m</span><div><h3>${c[1]}</h3><dl class="cd_cfacts"><div><dt>天數</dt><dd>${c[2]}</dd></div><div><dt>潛水</dt><dd>${c[3]}</dd></div></dl><p>${c[4]}</p>${btn ? `<a class="cd_btn" href="${LINE_L}" ${ext}>LINE 報名這堂課<i>↗</i></a>` : ''}</div></li>`).join('')}
 			</ol>`;
 const faqCourse = `<div class="fxdt_group" data-single>
 				<details class="fxdt"><summary>課程費用多少？</summary><div class="fxdt_body"><p>費用請用 <a href="${LINE_L}" ${ext}>LINE 詢問</a>（里洛泡泡基地 @lilobubble），也可以看 <a href="${IG_L}" ${ext}>IG</a> 的「潛水價目表」精選動態。</p></div></details>
