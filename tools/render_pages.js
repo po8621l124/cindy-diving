@@ -270,7 +270,6 @@ const index = {
 			<p class="cd_note">日期來自 Cindy 的 IG 貼文；行程、費用、名額請用 <a href="${LINE}" ${ext}>LINE 詢問</a>。點卡片看每一團。</p>
 			<ul class="cdt_b01 cdi_e02">${TRIP_LIST.map(t => tripCard(t, '(max-width: 768px) 92vw, 46vw')).join('')}
 			</ul>
-			<div class="cd_ctarow"><p>沒看到想去的地方？告訴 Cindy 你想潛哪裡，也可以客製化行程。</p><a class="cd_btn is-ghost" href="${LINE}" ${ext}>LINE 問 Cindy（潛旅）<i>↗</i></a></div>
 		</div>
 	</section>
 
