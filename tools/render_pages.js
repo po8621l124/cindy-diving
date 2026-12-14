@@ -29,7 +29,7 @@ const SIZES = {
     c_dogtooth: [720, 960], c_wreck_ct5: [640, 682], c_boatdive: [1080, 708], c_studio: [1080, 810], c_show: [720, 540],
     c_malapascua: [720, 960], c_bali: [720, 960], c_camera: [720, 960], c_camera2: [720, 960], c_team: [1080, 918], c_dan: [1080, 877],
     c_maldives_shark: [640, 1136], c_maldives_sand: [640, 1136], c_maldives_boat: [720, 960], c_mexico: [1080, 1350], c_dolphin: [1080, 720],
-    c_jacks: [720, 1280], c_panglao: [640, 1136], c_gi_wreck: [640, 528], c_maldives_wreck: [640, 700], c_lilo_wreck: [1440, 1801]
+    c_jacks: [720, 1280], c_panglao: [640, 1136], c_gi_wreck: [640, 528], c_maldives_wreck: [640, 700], c_lilo_wreck: [1440, 1801], c_dan_gear: [1440, 1200], c_wreck_freedive: [640, 800]
 };
 
 const NAV = [
@@ -186,7 +186,7 @@ const index = {
     file: 'index.html', css: 'cd_index.css', js: 'cd_index.js',
     title: 'Cindy Liao｜綠島潛水教練・海內外潛旅・里洛泡泡基地',
     desc: 'PADI 水肺潛水教練 Cindy Liao，里洛泡泡基地創辦人。綠島證照課程、體驗潛水，以及馬爾地夫、菲律賓、澎湖南方四島、科摩多等海內外潛旅。',
-    preload: '<link rel="preload" as="image" href="../image/cindy/c_komodo_hat.webp" fetchpriority="high">',
+    preload: '<link rel="preload" as="image" href="../image/cindy/c_wreck_freedive.webp" fetchpriority="high">',
     intro: true,
     before: INTRO,
     body: `
@@ -210,7 +210,7 @@ const index = {
 				<span class="cdi_b_pill" data-animate-in="up"><b></b>下一團：2027/03 馬爾地夫深南線</span>
 				<div class="cd_acts" data-animate-in="up"><a class="cd_btn" href="${LINE}" ${ext}>LINE 問 Cindy（潛旅）<i>↗</i></a><a class="cd_btn is-ghost" href="#cdi_e">看 2027 開團<i>→</i></a></div>
 			</article>
-			<figure class="cdi_b01_r cd_ph" data-animate-in="fadeIn">${img('c_komodo_hat', '(max-width: 768px) 90vw, 440px', 'anima_blur', ' fetchpriority="high" loading="eager"')}</figure>
+			<figure class="cdi_b01_r cd_ph" data-animate-in="fadeIn">${img('c_wreck_freedive', '(max-width: 768px) 90vw, 440px', 'anima_blur', ' fetchpriority="high" loading="eager"')}</figure>
 			<div class="cdi_b_name" aria-hidden="true">Cindy Liao</div>
 		</div>
 		<a class="fxct_badge cdi_b_badge" href="#cdi_e" data-text="DIVE WITH CINDY • 往下潛 • DIVE WITH CINDY • 往下潛 • " aria-label="看下一班潛旅"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
@@ -507,7 +507,7 @@ const about = {
 			<div class="cda_e_val" data-animate-in="up"><b>品牌理念</b><p>在我們心中，不論男女老少、怕不怕水、會不會游泳，只要有心，都有「淺力」潛入大海，探索地球剩下 70% 的蔚藍。我們的目標是陪伴每個你／妳克服恐懼，一起認識大海、了解大海、保護大海。</p></div>
 			<ul class="cda_e01">
 				<li data-animate-in="up"><figure class="cd_ph">${img('c_team', '(max-width: 768px) 90vw, 45vw')}</figure><h3>Cindy & Dan</h3><p>一起認識大海、了解大海、保護大海。</p></li>
-				<li data-animate-in="up"><figure class="cd_ph">${img('c_dan', '(max-width: 768px) 90vw, 45vw')}</figure><h3>Dan 教練</h3><p>前竹科工程師，2023 年成為 PADI 教練，喜歡水下攝影，2026 年取得 DPV 水中推進器教練證。</p></li>
+				<li data-animate-in="up"><figure class="cd_ph">${img('c_dan_gear', '(max-width: 768px) 90vw, 45vw')}</figure><h3>Dan 教練</h3><p>前竹科工程師，2023 年成為 PADI 教練，喜歡水下攝影，2026 年取得 DPV 水中推進器教練證。</p></li>
 			</ul>
 			<div class="cd_ctarow"><a class="cd_btn is-ghost" href="${IG_L}" ${ext}>看里洛泡泡基地 IG<i>↗</i></a></div>
 		</div>
