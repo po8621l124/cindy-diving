@@ -244,3 +244,8 @@ html.cd-intro .cdi_a [data-animate-in]{opacity: 0 !important;}
     .hs_box .cdi_f .cdi_f_track{gap: 10px;}
     .cdi_f .cdi_f_track > li{flex-basis: 76%;}
 }
+
+/* 關於 Cindy 移到開團後面，背景已經變深：捲動上色的字改成跟著頁面字色（淺色）走（2026-12-14） */
+.hs_box .cdi_c .fxtf_text{--fx-fade: color-mix(in srgb, var(--fg, #fafaf7) 28%, transparent);}
+.hs_box .cdi_c .fxtf_text .fxtf_ch.on{color: var(--fg, #fafaf7);}
+.hs_box :is(.cdi_c,.cdi_f) .cd_eyebrow{color: var(--color-Sub);}
