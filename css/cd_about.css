@@ -1,0 +1,63 @@
+@charset "UTF-8";
+/* 關於 Cindy（cda_） */
+
+/* a 頁首 */
+.cda_a01{display: flex;justify-content: space-between;align-items: flex-end;gap: 50px;}
+.cda_a01 > article{flex: 0 1 640px;}
+.cda_a01_r{flex: 0 1 420px;aspect-ratio: 3/4;}
+
+/* b 引言 */
+.cda_b .cd_wrap{max-width: 1100px;}
+.cda_b01{margin: clamp(36px,6vw,70px) 0 0;}
+.hs_box .cda_b_q{font-family: var(--Instfont);font-weight: 400;font-style: italic;font-size: var(--f48);line-height: 1.3;margin-bottom: 18px;}
+
+/* c 經歷時間軸 */
+.cda_c .fxtm_list{margin-top: 50px;}
+.hs_box .cda_c .fxtm_list li > div{color: var(--colorText);}
+
+/* d 教學理念 */
+.cda_d .cd_wrap{max-width: 1100px;}
+
+/* e 里洛泡泡基地 */
+.hs_box .cda_e_lede{max-width: 40em;margin-top: 18px;opacity: .85;}
+.cda_e01{display: grid;grid-template-columns: repeat(2,1fr);gap: 40px;margin-top: 40px;}
+.cda_e01 .cd_ph{aspect-ratio: 6/5;}
+.hs_box .cda_e01 h3{font-size: var(--f24);margin: 16px 0 6px;}
+.hs_box .cda_e01 p{opacity: .8;}
+
+/* f 潛過的海 */
+.cda_f01{margin-top: 30px;border-top: 1px solid currentColor;}
+.cda_f01 li{border-bottom: 1px solid currentColor;}
+.hs_box .cda_f01 a{display: flex;justify-content: space-between;align-items: baseline;gap: 16px;padding: 16px 0;font-family: var(--Seriffont);font-weight: 600;font-size: var(--f48);transition: padding .6s var(--ease), color .6s var(--ease);}
+.hs_box .cda_f01 a:hover{padding-left: 14px;color: var(--color-Sub);}
+.hs_box .cda_f01 span{font-size: var(--f20);opacity: .7;text-align: right;}
+
+/* 個人經歷結尾、教學理念、品牌理念（文字依里洛泡泡基地 IG 圖卡） */
+.hs_box .cda_c_note{max-width: 36em;margin: 60px auto 0;text-align: center;font-family: var(--Seriffont);font-size: var(--f18);line-height: 1.9;color: inherit;opacity: .85;}
+.hs_box .cda_d_h{margin-bottom: 30px;}
+.cda_d01{display: grid;grid-template-columns: repeat(3,1fr);gap: 30px;margin-top: 70px;padding-top: 36px;border-top: 1px solid #fafaf733;}
+.hs_box .cda_d01 i{display: block;font: italic var(--f28)/1 var(--Instfont);color: var(--color-Sub);}
+.hs_box .cda_d01 h3{margin: 14px 0 8px;font-size: var(--f22);}
+.hs_box .cda_d01 p{opacity: .8;}
+.hs_box .cda_d_q{margin: 80px 0 0;padding-left: 24px;border-left: 2px solid var(--color-Sub);font-family: var(--Seriffont);font-size: var(--f28);font-weight: 600;line-height: 1.6;}
+.cda_e_val{max-width: 44em;margin-top: 26px;padding: 22px 26px;border: 1px solid #fafaf733;border-radius: 8px;background: #fafaf70d;}
+.hs_box .cda_e_val b{display: block;margin-bottom: 8px;font-size: var(--f14);letter-spacing: .1em;color: var(--color-Sub);}
+.hs_box .cda_e_val p{line-height: 1.9;}
+@media (max-width:768px){ .cda_d01{grid-template-columns: 1fr;gap: 24px;margin-top: 50px;} .hs_box .cda_d_q{margin-top: 56px;font-size: var(--f22);} .hs_box .cda_c_note{margin-top: 40px;text-align: left;} }
+/*Media Queries*/
+@media (max-width:1440px){}
+@media (max-width:1024px){}
+@media (max-width:992px){
+    .cda_a01{flex-direction: column;align-items: stretch;}
+    .cda_a01 > *, .cda_a01 > article{flex: none;}
+    .cda_a01_r{max-width: 420px;}
+}
+@media (max-width:768px){
+    .cda_e01{grid-template-columns: 1fr;}
+    .hs_box .cda_f01 a{flex-direction: column;gap: 2px;}
+    .hs_box .cda_f01 span{text-align: left;}
+}
+@media (max-width:576px){}
+@media (max-width:480px){}
+@media (max-width:380px){}
+.hs_box .cda_d_q span{font-size: inherit;color: inherit;}

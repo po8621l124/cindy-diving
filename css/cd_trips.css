@@ -1,0 +1,47 @@
+@charset "UTF-8";
+/* 國外潛旅（cdt_） */
+
+/* b 潛旅卡片 */
+.cdt_chips{display: flex;gap: 8px;flex-wrap: wrap;margin-bottom: 26px;}
+.cdt_chip{padding: 8px 16px;border-radius: 999px;border: 1px solid #0e171c33 !important;font: 14px var(--Sansfont);color: var(--colorText);transition: background .4s var(--ease), color .4s var(--ease);}
+.cdt_chip:hover{border-color: var(--colorText) !important;}
+.cdt_chip.is-on{background: var(--colorText);color: var(--colorText-whi);border-color: var(--colorText) !important;}
+.cdt_b01{display: grid;grid-template-columns: repeat(3,1fr);gap: 30px 24px;}
+.cdt_card[hidden]{display: none;}
+.cdt_card .cd_ph{aspect-ratio: 4/5;margin-bottom: 14px;}
+.cdt_card .cd_ph img{transition: transform 1.2s var(--ease);}
+.cdt_card a:hover .cd_ph img{transform: scale(1.05);}
+.hs_box .cdt_go{position: absolute;left: 14px;bottom: 14px;z-index: 2;padding: 7px 13px;border-radius: 999px;background: var(--colorText-whi);color: var(--colorText);font-size: var(--f13);font-weight: 700;opacity: 0;transform: translateY(10px);transition: opacity .5s var(--ease), transform .5s var(--ease);}
+.cdt_card a:hover .cdt_go, .cdt_card a:focus-visible .cdt_go{opacity: 1;transform: none;}
+.hs_box .cdt_card h3{font-size: var(--f22);margin: 10px 0 4px;}
+.hs_box .cdt_card h3 i{font-size: var(--f16);margin-left: 8px;opacity: .6;}
+.hs_box .cdt_card p{font-size: var(--f14);color: var(--colorText-sub);}
+
+/* c 里洛泡泡號 */
+.cdt_c01{display: flex;justify-content: space-between;align-items: center;gap: 40px;}
+.cdt_c01_l{flex: 0 1 480px;aspect-ratio: 1;}
+.cdt_c01_r{flex: 0 1 560px;}
+.hs_box .cdt_c01_r h2{font-size: var(--f34);line-height: 1.45;}
+.hs_box .cdt_c01_r p{margin-top: 20px;opacity: .85;}
+
+/* e FAQ */
+.cdt_e .fxdt_group{margin: 30px 0 0;}
+
+/*Media Queries*/
+@media (max-width:1440px){}
+@media (max-width:1024px){
+    .cdt_b01{grid-template-columns: repeat(2,1fr);}
+}
+@media (max-width:992px){
+    .cdt_c01{flex-direction: column;align-items: stretch;}
+    .cdt_c01 > *{flex: none;}
+    .cdt_c01_l{max-width: 480px;}
+}
+@media (max-width:768px){
+    .hs_box .cdt_go{opacity: 1;transform: none;}
+}
+@media (max-width:576px){}
+@media (max-width:480px){
+    .cdt_b01{grid-template-columns: 1fr;}
+}
+@media (max-width:380px){}

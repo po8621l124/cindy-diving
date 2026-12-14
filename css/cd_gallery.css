@@ -1,0 +1,19 @@
+@charset "UTF-8";
+/* =========================================================
+   相簿 gallery.html（cdp_）
+   A 頁首　B 相簿封面卡（卡片樣式在 cd_common.css「相簿封面卡」，首頁也用；燈箱樣式在 cd_fx.css）
+   ========================================================= */
+/* A 頁首 */
+.cdp_a h1{max-width: 10em;}
+
+/* B 相簿 */
+.cdp_b{color: var(--fg);}
+.cdp_b .cd_ctarow{margin-top: clamp(70px,9vw,110px);}
+
+@media (max-width:1440px){}
+@media (max-width:1024px){}
+@media (max-width:992px){}
+@media (max-width:768px){}
+@media (max-width:576px){}
+@media (max-width:480px){}
+@media (max-width:380px){}

@@ -1,0 +1,228 @@
+@charset "UTF-8";
+/* 首頁（cdi_） */
+
+/* a 水面 */
+.cdi_a{position: relative;min-height: 100vh;display: grid;place-items: center;text-align: center;color: var(--colorText);background: linear-gradient(#f2f1ed 0, #eef3f4 48%, #dce8ec 49.6%, #0000 100%);}
+.cdi_a_wl{position: absolute;left: 0;right: 0;top: 49.6%;height: 1px;background: #0e171c40;}
+.hs_box .cdi_a01 > p{color: var(--colorText-sub);letter-spacing: .06em;font-size: var(--f14);}
+.hs_box .cdi_a h1{font-family: var(--Instfont);font-weight: 400;font-size: clamp(3.5rem, 8vw, 7rem);line-height: 1;}
+.hs_box .cdi_a .cdi_a_sub{margin-top: 10px;color: var(--colorText);font-size: var(--f16);}
+.hs_box .cdi_a_down{display: inline-flex;gap: 10px;align-items: center;margin-top: 9vh;font-size: var(--f15);font-weight: 500;}
+.cdi_a_down i{display: inline-block;animation: cdi_bob 2.6s var(--ease) infinite;}
+@keyframes cdi_bob{50%{transform: translateY(6px);}}
+
+/* b 主視覺 */
+.cdi_b{position: relative;padding: 0 0 var(--pdy);}
+.cdi_b01{position: relative;display: flex;justify-content: space-between;align-items: flex-end;gap: 40px;min-height: 92vh;flex-wrap: wrap;}
+.cdi_b01_l{flex: 1 1 420px;align-self: flex-start;padding-top: 12vh;}
+.hs_box .cdi_b01_l h2{font-size: var(--f34);margin: 8px 0 22px;}
+.hs_box .cdi_b_pill{display: inline-flex;gap: 10px;align-items: center;border: 1px solid currentColor;border-radius: 999px;padding: 7px 16px;font-size: var(--f13);}
+.cdi_b_pill b{width: 6px;height: 6px;border-radius: 50%;background: var(--color-Main);}
+.cdi_b01_r{flex: 0 1 440px;aspect-ratio: 4/5;}
+.hs_box .cdi_b_name{flex: 1 0 100%;font-family: var(--Instfont);font-size: var(--f230);line-height: .85;margin-top: -1.1em;position: relative;z-index: 2;pointer-events: none;}
+.cdi_b_badge{position: absolute;right: calc(var(--pdx) + var(--gauge_w) + min(440px, 36vw) - 70px);bottom: 22vh;z-index: 3;width: 140px !important;color: var(--fg);}
+.cdi_b_badge > svg:not(.fxct_ring){background: var(--color-Main) !important;color: var(--colorText-whi);}
+
+/* c 自我介紹（捲動上色） */
+.cdi_c .cd_wrap{max-width: 1100px;}
+.hs_box .cdi_c_more{display: inline-block;margin-top: 26px;font-weight: 700;border-bottom: 1px solid currentColor;}
+
+/* e 2027 開團（滑過列表跟隨圖片） */
+.cdi_e{position: relative;}
+.cdi_e01{margin-top: 26px;}
+.cdi_e01 a{display: grid !important;grid-template-columns: minmax(0,1fr) auto auto;align-items: center !important;}
+.hs_box .cdi_e01 h5{font-family: var(--Seriffont);font-size: var(--f28);font-weight: 600;color: var(--colorText);}
+.hs_box .cdi_e01 h5 i{font-size: var(--f18);margin-left: 10px;color: var(--colorText-sub);}
+.hs_box .cdi_e01 span{font-family: var(--Instfont);font-style: italic;font-size: var(--f20);color: var(--colorText-sub);}
+
+/* f 潛過的海 */
+.cdi_f .fxzc_a01{margin-top: 40px;}
+
+/* h 節目 */
+.cdi_h01{display: flex;justify-content: space-between;align-items: center;gap: 40px;}
+.cdi_h01_l{flex: 0 1 480px;}
+.hs_box .cdi_h01_l h2{font-size: var(--f34);line-height: 1.4;}
+.hs_box .cdi_h_sub{margin-top: 20px;opacity: .85;}
+.cdi_h01_r{position: relative;flex: 0 1 560px;padding-bottom: 18%;}
+.cdi_h_img1{aspect-ratio: 4/3;}
+.cdi_h_img2{position: absolute !important;right: -6%;bottom: 0;width: 52%;aspect-ratio: 4/3;box-shadow: 0 20px 40px -20px #0008;}
+
+/* i 虎鯨 */
+.cdi_i01{display: flex;justify-content: space-between;align-items: center;gap: clamp(40px,6vw,90px);}
+.cdi_i01_l{flex: 0 1 440px;aspect-ratio: 4/5;background: linear-gradient(160deg,#fafaf7 0 18%,#a9c6d1 34%,#12384a 62%,#0a1e29);}
+.cdi_i01_r{flex: 0 1 560px;}
+.hs_box .cdi_i01_r h2 .cd_s{font: inherit;}
+.hs_box .cdi_i_lede{margin: 22px 0 26px;opacity: .8;max-width: 34em;}
+.cdi_i02 > li{display: flex;gap: 22px;padding: 18px 0;border-top: 1px solid #fafaf72e;}
+.hs_box .cdi_i02 i{font-family: var(--Instfont);font-style: italic;font-size: var(--f24);color: var(--color-Sub);line-height: 1.2;flex: none;min-width: 1.6em;}
+.hs_box .cdi_i02 h3{font-size: var(--f20);margin-bottom: 4px;}
+.hs_box .cdi_i02 p{font-size: var(--f14);opacity: .7;}
+
+/* j 數字 */
+.cdi_j .fxcu_a01{margin-top: 40px;}
+.hs_box .cdi_j_note{margin-top: 26px;}
+
+/* k 潛旅日誌 */
+.cdi_k01{display: grid;grid-template-columns: repeat(3,1fr);gap: 40px;margin-top: 40px;}
+.cdi_k01 .cd_ph{aspect-ratio: 4/5;}
+.cdi_k01 .cd_ph img{transition: transform 1.2s var(--ease);}
+.cdi_k01 a:hover .cd_ph img{transform: scale(1.04);}
+.hs_box .cdi_k01 small{display: block;margin-top: 14px;font-size: var(--f12);font-weight: 700;letter-spacing: .04em;opacity: .8;}
+.hs_box .cdi_k01 h3{display: flex;justify-content: space-between;gap: 10px;align-items: baseline;font-size: var(--f20);margin-top: 4px;}
+.hs_box .cdi_k01 h3 i{font-size: var(--f16);opacity: .75;white-space: nowrap;}
+
+/* l 綠島課程（深度亮起） */
+.hs_box .cdi_l_lede{margin-top: 14px;opacity: .8;}
+.cdi_courses{--pl: 40px;display: grid;gap: clamp(60px,14vh,140px);margin-top: 60px;padding-left: var(--pl);border-left: 1px solid currentColor;}
+.cdi_course{position: relative;display: grid;grid-template-columns: minmax(0,300px) minmax(0,1fr);gap: 20px 40px;align-items: end;opacity: .32;transition: opacity 1.2s var(--ease);}
+.cdi_course.is-on{opacity: 1;}
+.cdi_course::before{content: "";position: absolute;box-sizing: border-box;left: calc(-1 * var(--pl) - 7px);top: calc(var(--f140) * .45 - 6.5px);width: 13px;height: 13px;border-radius: 50%;border: 1px solid currentColor;transition: background .8s var(--ease);}
+.cdi_course.is-on::before{background: var(--color-Main);border-color: var(--color-Main);}
+.hs_box .cdi_course .ser{font-size: var(--f140);line-height: .9;}
+.hs_box .cdi_course h3{font-size: var(--f24);margin-bottom: 8px;}
+.hs_box .cdi_course p{margin: 0 0 16px;opacity: .85;max-width: 34em;}
+
+/* m 報名（磁吸按鈕） */
+.cdi_m01{display: flex;justify-content: space-between;align-items: center;gap: 40px;flex-wrap: wrap;}
+.hs_box .cdi_m_sub{margin-top: 16px;opacity: .8;}
+.cdi_m .fxmg_btn{background: var(--colorText-whi);}
+.hs_box .cdi_m .fxmg_btn span{color: var(--colorText);font-family: var(--Seriffont);}
+
+/*Media Queries*/
+@media (max-width:1440px){}
+@media (max-width:1024px){
+    .cdi_h01, .cdi_i01{flex-direction: column;align-items: stretch;}
+    .cdi_h01 > *, .cdi_i01 > *{flex: none;}
+    .cdi_h01_r{max-width: 560px;}
+    .cdi_i01_l{max-width: 440px;width: 100%;}
+}
+@media (max-width:992px){
+    .cdi_b_badge{display: none;}
+}
+@media (max-width:768px){
+    .cdi_b01{min-height: 0;}
+    .cdi_b01_l{padding-top: 14vh;flex-basis: 100%;}
+    .cdi_b01_r{flex-basis: 100%;}
+    .hs_box .cdi_b_name{margin-top: -.9em;}
+    .cdi_e01 a{grid-template-columns: minmax(0,1fr) auto;}
+    .cdi_e01 a b{display: none !important;}
+    .cdi_k01{grid-template-columns: 1fr;}
+    .cdi_courses{--pl: 24px;}
+    .cdi_course{grid-template-columns: 1fr;}
+}
+@media (max-width:576px){}
+@media (max-width:480px){
+    .hs_box .cdi_e01 h5 i{display: block;margin: 4px 0 0;}
+}
+@media (max-width:380px){}
+
+/* =========================================================
+   前導動畫（只有首頁；html.cd-intro 由 <head> 的小程式加上，每次開啟網站播一次）
+   從 40 m 往上浮：水色由深變淺、泡泡往上冒、名字一個字一個字浮上來，最後海水往下退開，露出「水面」
+   ========================================================= */
+.cd_intro{display: none;}
+html:is(.cd-intro,.cd-intro-out){overflow: hidden;}
+html:is(.cd-intro,.cd-intro-out) .cd_intro{display: grid;place-items: center;position: fixed;inset: 0;z-index: 100;overflow: hidden;color: var(--colorText-whi);font-family: var(--Sansfont);
+    background: linear-gradient(#a9c6d1 0%, #356f83 30%, #0a1e29 65%, #060e13 100%);background-size: 100% 300%;background-position: 0 100%;
+    animation: cd_in_rise 4.2s cubic-bezier(.45,0,.25,1) forwards;}
+@keyframes cd_in_rise{to{background-position: 0 0;}}
+/* 結束：字往上浮出水面散開 → 海水帶著柔邊往下退，露出水面（首頁標題同時浮上來） */
+html .cd_intro.is-out{background-position: 0 0;transition: background-position .8s;-webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 33%, #000 58%, #000 100%);mask-image: linear-gradient(to bottom, transparent 0%, transparent 33%, #000 58%, #000 100%);-webkit-mask-size: 100% 300%;mask-size: 100% 300%;-webkit-mask-position: 0 100%;mask-position: 0 100%;animation: cd_in_drain 1.7s .35s cubic-bezier(.65,0,.35,1) forwards;}
+@keyframes cd_in_drain{to{-webkit-mask-position: 0 0;mask-position: 0 0;}}
+.cd_intro.is-out .cd_intro_in{opacity: 0;transform: translateY(-7vh) scale(1.04);filter: blur(10px);transition: opacity .9s ease-in, transform 1.1s cubic-bezier(.5,0,.3,1), filter .9s ease-in;}
+.cd_intro.is-out .cd_intro_bub{opacity: 0;transition: opacity 1.2s;}
+.cd_intro.is-out :is(.cd_intro_bar,.cd_intro_skip){opacity: 0;transition: opacity .4s;}
+.cd_intro::after{content: "";position: absolute;inset: 0;background: linear-gradient(#f2f1ed, #eef3f4 60%, #dce8ec);opacity: 0;pointer-events: none;}
+.cd_intro.is-out::after{opacity: .55;transition: opacity 1s .2s;}
+.cd_intro_bub{position: absolute;inset: 0;pointer-events: none;}
+.cd_intro_bub i{position: absolute;bottom: -40px;border-radius: 50%;border: 1px solid #fafaf7aa;background: radial-gradient(circle at 30% 30%, #ffffff77, #ffffff00 60%);opacity: 0;animation: cd_in_bub 3s ease-in infinite;}
+.cd_intro_bub i.is-big{border-color: #fafaf766;animation-name: cd_in_bub_big;}
+@keyframes cd_in_bub{0%{transform: translate(0,0);opacity: 0;}12%{opacity: .9;}100%{transform: translate(14px,-115vh);opacity: 0;}}
+@keyframes cd_in_bub_big{0%{transform: translate(0,0) scale(.7);opacity: 0;}12%{opacity: .7;}35%{transform: translate(-10px,-38vh) scale(.9,1.05);}65%{transform: translate(12px,-75vh) scale(1.05,.95);}100%{transform: translate(-4px,-118vh) scale(1);opacity: 0;}}
+.cd_intro_in{text-align: center;}
+.cd_intro_depth{margin: 0 0 6px;font: italic 400 clamp(18px,2vw,26px)/1 var(--Instfont);opacity: 0;animation: cd_in_fade .8s .2s both;}
+.cd_intro_depth b{font-weight: 400;font-variant-numeric: tabular-nums;}
+.cd_intro_name{margin: 0;font: 400 clamp(64px,11vw,160px)/1 var(--Instfont);white-space: nowrap;}
+.cd_intro_name span{display: inline-block;opacity: 0;transform: translateY(.5em);filter: blur(8px);animation: cd_in_letter 1.3s calc(.7s + var(--i) * .11s) var(--ease) both;}
+@keyframes cd_in_letter{to{opacity: 1;transform: none;filter: none;}}
+.cd_intro_sub{margin: 18px 0 0;font-family: var(--Seriffont);font-weight: 600;font-size: clamp(16px,1.6vw,22px);letter-spacing: .12em;opacity: 0;animation: cd_in_fade 1s 2.1s both;}
+.cd_intro_tag{margin: 10px 0 0;font-size: 12px;letter-spacing: .2em;opacity: 0;animation: cd_in_fade 1s 2.8s both;}
+@keyframes cd_in_fade{from{opacity: 0;transform: translateY(8px);}to{opacity: 1;transform: none;}}
+.cd_intro_bar{position: absolute;left: 50%;bottom: 12vh;width: min(220px,50vw);height: 1px;margin-left: max(-110px,-25vw);background: #fafaf733;overflow: hidden;}
+.cd_intro_bar::after{content: "";position: absolute;inset: 0;background: var(--colorText-whi);transform: scaleX(0);transform-origin: left;animation: cd_in_bar 4.2s linear forwards;}
+@keyframes cd_in_bar{to{transform: scaleX(1);}}
+.cd_intro_skip{position: absolute;right: max(3vw,16px);bottom: max(3vh,16px);padding: 10px 18px;border: 1px solid #fafaf766;border-radius: 999px;background: none;color: inherit;font: 13px var(--Sansfont);cursor: pointer;transition: background .4s var(--ease), color .4s var(--ease);}
+.cd_intro_skip:hover{background: var(--colorText-whi);color: var(--colorText);}
+/* 前導動畫結束前，水面的標題先不要進場，結束後再浮上來 */
+html.cd-intro .cdi_a [data-animate-in]{opacity: 0 !important;}
+
+/* 手機版：開團列表標題整行、日期放下面；潛過的海兩欄 */
+@media (max-width:768px){
+    .cdi_e01 a{grid-template-columns: 1fr;gap: 4px;padding: 18px 4px !important;}
+    .hs_box .cdi_e01 h5{font-size: 21px;line-height: 1.4;}
+    .hs_box .cdi_e01 h5 i{display: block;margin: 2px 0 0;font-size: 14px;}
+    .hs_box .cdi_e01 span{font-size: 14px;}
+}
+@media (max-width:480px){
+    .cdi_f .fxzc_a01{grid-template-columns: repeat(2,1fr);gap: 10px;}
+    .cdi_f .fxzc_cap{padding: 40px 12px 12px;}
+    .hs_box .cdi_f .fxzc_cap small{font-size: 11px;}
+    .hs_box .cdi_f .fxzc_cap h5{font-size: 15px;}
+}
+@media (max-width:768px){
+    .cdi_h01_r{padding-bottom: 22%;}
+    .cdi_h_img1{width: 88%;}
+    .cdi_h_img2{right: 0;width: 50%;}
+}
+
+/* 相簿區塊（卡片樣式共用 cd_common.css） */
+.cdi_n_head{display: flex;justify-content: space-between;align-items: flex-end;flex-wrap: wrap;gap: 20px 40px;margin-bottom: clamp(40px,5vw,64px);}
+.cdi_n01{grid-template-columns: repeat(4,minmax(0,1fr));}
+.cdi_n .cdp_meta{border-color: #fafaf74d;}
+@media (max-width:1024px){ .cdi_n01{grid-template-columns: repeat(2,minmax(0,1fr));} }
+
+/* (07) 數字＋單位同一行 */
+.cdi_j_n{display:flex;align-items:baseline;gap:.3em;flex-wrap:nowrap;white-space:nowrap}
+.hs_box .cdi_j .cdi_j_n small{font-family:var(--Seriffont);font-size:var(--f20);opacity:.8}
+@media (max-width:576px){
+	.hs_box .cdi_j .fxcu_a01{grid-template-columns:1fr;gap:0}
+	.hs_box .cdi_j .fxcu_a01 li{display:grid;grid-template-columns:7.5rem 1fr;column-gap:16px;padding:20px 0}
+	.hs_box .cdi_j .cdi_j_n{grid-row:span 2;align-self:start}
+	.hs_box .cdi_j .cdi_j_n b{margin-top:0;font-size:3.6rem;line-height:1}
+	.hs_box .cdi_j .fxcu_a01 h5{margin-top:4px}
+	.hs_box .cdi_j .fxcu_a01 p{margin-top:6px}
+}
+
+/* ===== 首頁互動（js/cd_index.js） ===== */
+/* 1 水面：光斑＋漣漪＋泡泡 */
+.cdi_a{overflow: hidden;}
+.cdi_a::before{content: "";position: absolute;inset: 0;pointer-events: none;background: radial-gradient(circle 28vmax at var(--mx,50%) var(--my,40%), #ffffffb3, #fff0 70%);mix-blend-mode: soft-light;transition: background-position .3s;}
+.cdi_ripple{position: absolute;z-index: 1;width: 10px;height: 10px;margin: -5px 0 0 -5px;border: 1.5px solid #356f83;border-radius: 50%;pointer-events: none;opacity: 0;animation: cdi_ripple 1.6s var(--ease) forwards;}
+@keyframes cdi_ripple{0%{opacity: .8;transform: scale(1) scaleY(.45);}100%{opacity: 0;transform: scale(26) scaleY(.45);border-width: .3px;}}
+.cdi_pop{position: absolute;z-index: 1;border: 1px solid #356f83b3;border-radius: 50%;background: #ffffff80;pointer-events: none;transform: translate(-50%,-50%);animation: cdi_pop 1.4s ease-out forwards;}
+@keyframes cdi_pop{to{transform: translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.4);opacity: 0;}}
+
+/* 2 主視覺照片傾斜＋反光 */
+.cdi_b.is-tilt .cdi_b01_r{transform: perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style: preserve-3d;}
+.cdi_b.is-tilt .cdi_b01_r::after{content: "";position: absolute;inset: 0;z-index: 2;pointer-events: none;background: radial-gradient(circle at var(--gx,50%) var(--gy,50%), #ffffff40, #fff0 55%);mix-blend-mode: soft-light;}
+
+/* 3 跑馬燈（JS 接手） */
+.cd_mq > div{will-change: transform;}
+
+/* 4 虎鯨區手電筒 */
+.cdi_i.has-torch{isolation: isolate;}
+.cdi_i.has-torch::after{content: "";position: absolute;inset: 0;z-index: -1;pointer-events: none;opacity: 0;transition: opacity .6s var(--ease);background: radial-gradient(circle 320px at var(--tx,50%) var(--ty,50%), #cfe3ea59, #a9c6d11f 40%, #0000 70%);}
+.cdi_i.has-torch.is-lit::after{opacity: 1;}
+
+/* 5 卡片打光 */
+.cdi_glow{position: relative;}
+.cdi_glow::after{content: "";position: absolute;inset: 0;z-index: 3;pointer-events: none;border-radius: inherit;opacity: 0;transition: opacity .5s var(--ease);background: radial-gradient(circle 220px at var(--lx,50%) var(--ly,50%), #a9c6d140, #0000 70%);}
+.cdi_glow:hover::after{opacity: 1;}
+
+/* 6 魚群 */
+.cdi_k{overflow-x: clip;}
+.cdi_school{position: absolute;left: 0;top: 8%;width: 46vw;height: 42%;z-index: 0;pointer-events: none;will-change: transform;}
+.cdi_school i{position: absolute;width: calc(26px * var(--s));animation: cdi_fish 2.4s ease-in-out var(--d) infinite alternate;}
+.cdi_school svg{display: block;width: 100%;fill: #a9c6d1;opacity: .32;transform: scaleX(-1);}
+@keyframes cdi_fish{to{translate: 10px -6px;}}
+.cdi_k .cd_wrap{position: relative;z-index: 1;}
