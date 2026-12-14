@@ -137,7 +137,6 @@ function header(file) {
 <nav class="cd_menu" id="cd_menu" aria-label="手機選單" hidden>
 	${NAV.map((n, i) => `<a href="${n[0]}"${cur(n[0])} style="--i:${i}"><em>${['0 m', '5 m', '12 m', '18 m', '30 m'][i] || ''}</em>${n[1]}<span>${n[2]}</span></a>${n[0] === 'trips.html' ? `<div class="cd_menu_sub" style="--i:${i}">${sub}</div>` : ''}`).join('\n\t')}
 	<a class="cd_btn" href="${LINE}" ${ext} style="--i:5">LINE 問潛旅、綠島課程<i>↗</i></a>
-	<a class="cd_btn is-ghost" href="${IG_L}" ${ext} style="--i:6">IG 工作室私訊<i>↗</i></a>
 </nav>
 <aside class="cd_gauge" aria-label="目前深度">
 	<span>水面</span>
@@ -155,7 +154,7 @@ function footer(p = {}) {
 	<div class="cd_wrap">
 		<div class="cd_eyebrow">這一頁到這裡，海還很深</div>
 		<h2>下一次，<br>一起下水。</h2>
-		<div class="cd_footer_ctas"><a class="cd_footer_cta" href="${LINE}" ${ext}>LINE 問潛旅、綠島課程 ↗</a><a class="cd_footer_cta" href="${IG_L}" ${ext}>IG 工作室私訊 ↗</a></div>
+		<div class="cd_footer_ctas"><a class="cd_footer_cta" href="${LINE}" ${ext}>LINE 問潛旅、綠島課程 ↗</a></div>
 		<div class="cd_footer_grid">
 			<div><b>開團中</b>${TRIP_LIST.map(t => `<a href="${tripFile(t)}">${t.date}・${tripName(t)}</a>`).join('')}</div>
 			<div><b>網站</b>${NAV.map(n => `<a href="${n[0]}">${n[1]}</a>`).join('')}</div>
