@@ -13,12 +13,12 @@ const LINE_L = 'https://line.me/R/ti/p/@lilobubble';   // 里洛泡泡基地 LIN
 
 /* ================= 開團資料（首頁、潛旅頁、開團頁、頁首頁尾共用） =================
    新開一團：在這裡加一筆，再到 css/trip.css 加一行 .trip--<slug>（主色、主視覺），執行 node tools/render_pages.js。
-   沒有資料的欄位留 null，頁面會自動寫「請用 LINE 詢問」，不要自己編。 */
+   沒有資料的欄位（see、sites、days）留 null，頁面就不顯示，不要自己編。 */
 const TRIP_LIST = [
     {
         slug: 'maldives', name: '馬爾地夫深南線', en: 'Maldives Deep South', region: 'abroad', date: '2027/03', sort: '2027-03-01', days: null,
         cover: 'c_maldives_sand', album: 'maldives',
-        words: null, src: 'Cindy IG 2026/10/05：「✨明年潛旅開招啦✨ 3月馬爾地夫深南線」',
+        words: ['✨明年潛旅開招啦✨', '3月馬爾地夫深南線', '詳情都請私訊'], src: 'Cindy IG 2026/10/05',
         see: null, sites: null, fit: null,
         wallNote: '深南線還沒有 Cindy 的照片，這裡先放她 2025/11 中馬爾地夫船宿的照片。',
         wall: ['cindy_2025-11-18_o52_1', 'cindy_2025-11-13_o55_1', 'cindy_2025-11-24_o51_1', 'cindy_2025-11-17_o53_1']
@@ -26,7 +26,7 @@ const TRIP_LIST = [
     {
         slug: 'mama', name: '菲律賓媽媽島', en: 'Philippines', region: 'abroad', date: '2027/04', sort: '2027-04-01', days: null,
         cover: 'c_jacks', album: 'philippines',
-        words: null, src: 'Cindy IG 2026/10/05：「4月菲律賓媽媽島」',
+        words: ['✨明年潛旅開招啦✨', '4月菲律賓媽媽島', '詳情都請私訊'], src: 'Cindy IG 2026/10/05',
         see: ['傑克魚風暴（Cindy 2026/04 媽媽島團的照片）'], sites: null, fit: null,
         wallNote: 'Cindy 2026/04 菲律賓媽媽島團、薄荷島的照片。',
         wall: ['cindy_2026-04-09_o31_1', 'cindy_2026-04-12_o30_1', 'cindy_2026-05-02_o26_1']
@@ -678,7 +678,6 @@ function fixWrap(html) {
 
 
 /* ================= 開團頁（所有開團共用這一個版型；內容來自 TRIP_LIST，樣式在 css/trip.css） ================= */
-const ASK = `<a class="trip_ask" href="${LINE}" ${ext}>請用 LINE 詢問</a>`;
 const tripWallItem = (t, name) => {
     if (name.startsWith('c:')) {
         const n = name.slice(2), [w, h] = SIZES[n];
@@ -688,7 +687,6 @@ const tripWallItem = (t, name) => {
     const cap = it ? it.date + '｜' + it.cap : tripName(t);
     return `<li><a class="fxlb" href="${G}${name}.webp" data-group="trip-${t.slug}" data-caption="${cap}"><img src="${G}480/${name}.webp" width="${w}" height="${h}" loading="lazy" decoding="async" alt="${it ? it.cap : ''}"></a></li>`;
 };
-const tripList = (arr) => arr ? `<ul class="trip_dots">${arr.map(x => `<li>${x}</li>`).join('')}</ul>` : `<p>${ASK}</p>`;
 const tripPage = (t) => ({
     file: tripFile(t), css: 'trip.css', js: 'cd_pages.js', bodyClass: 'trip trip--' + t.slug, og: t.cover,
     title: `${tripName(t)}｜${t.date} ${tripRegion(t)}團・Cindy Liao`,
@@ -699,12 +697,7 @@ const tripPage = (t) => ({
 			<article class="trip_a01_l">
 				<div class="cd_eyebrow" data-animate-in="left"><i>${t.en}</i>${tripRegion(t)}團・開團中</div>
 				<h1 data-animate-in="left">${t.name}${t.sub ? `<small>${t.sub}</small>` : ''}</h1>
-				<dl class="trip_facts" data-animate-in="up">
-					<div><dt>國內／國外</dt><dd>${tripRegion(t)}</dd></div>
-					<div><dt>日期</dt><dd>${t.date}</dd></div>
-					<div><dt>天數</dt><dd>${t.days || ASK}</dd></div>
-					<div><dt>剩餘名額</dt><dd>${ASK}</dd></div>
-				</dl>
+				<p class="trip_meta" data-animate-in="up">${t.date}${t.days ? `・${t.days}` : ''}</p>
 				<div class="cd_acts" data-animate-in="up"><a class="cd_btn" href="${LINE}" ${ext}>LINE 問 Cindy 這一團<i>↗</i></a><a class="cd_btn is-ghost" href="#trip_f">看照片<i>↓</i></a></div>
 			</article>
 			<figure class="trip_hero" data-animate-in="fadeIn" role="img" aria-label="${tripName(t)}代表照片"></figure>
@@ -714,84 +707,27 @@ const tripPage = (t) => ({
 	<section class="cd_sec trip_b" data-name="為什麼去">
 		<div class="cd_wrap trip_b01">
 			<div>
-				<div class="cd_eyebrow" data-animate-in="left"><i>(01)</i>為什麼去</div>
-				${t.words ? `<blockquote class="trip_q" data-animate-in="up">${t.words.map(w => `<p>${w}</p>`).join('')}</blockquote>` : `<div class="trip_q is-empty" data-animate-in="up"><p>（Cindy 想對這一團說的話，待補）</p></div>`}
+				<div class="cd_eyebrow" data-animate-in="left">為什麼去</div>
+				<blockquote class="trip_q" data-animate-in="up">${t.words.map(w => `<p>${w}</p>`).join('')}</blockquote>
 				<p class="cd_note">出處：${t.src}</p>
 			</div>
-			<div class="trip_b02" data-animate-in="up">
-				<h3>會看到的生物</h3>${tripList(t.see)}
-				<h3>潛點</h3>${tripList(t.sites)}
-			</div>
-		</div>
-	</section>
-
-	<section class="cd_sec trip_c" data-name="每日行程">
-		<div class="cd_wrap">
-			<div class="cd_eyebrow" data-animate-in="left"><i>(02)</i>每日行程</div>
-			<h2 class="cd_h2" data-animate-in="left">每天怎麼潛</h2>
-			<div class="trip_table" data-animate-in="up"><table>
-				<thead><tr><th>天</th><th>潛水支數</th><th>潛點</th><th>住宿（船宿／陸宿）</th></tr></thead>
-				<tbody><tr><td>${t.days || '每一天'}</td><td>${ASK}</td><td>${ASK}</td><td>${ASK}</td></tr></tbody>
-			</table></div>
-		</div>
-	</section>
-
-	<section class="cd_sec trip_d" data-name="適合誰">
-		<div class="cd_wrap trip_d01">
-			<div>
-				<div class="cd_eyebrow" data-animate-in="left"><i>(03)</i>適合誰</div>
-				<h2 class="cd_h2" data-animate-in="left">報名前先看證照</h2>
-				${t.fit ? `<p class="trip_fit" data-animate-in="up">${t.fit}</p>` : ''}
-			</div>
-			<dl class="trip_facts is-col" data-animate-in="up">
-				<div><dt>證照等級</dt><dd>${ASK}</dd></div>
-				<div><dt>潛水支數</dt><dd>${ASK}</dd></div>
-			</dl>
-		</div>
-	</section>
-
-	<section class="cd_sec trip_e" data-name="費用">
-		<div class="cd_wrap trip_d01">
-			<div>
-				<div class="cd_eyebrow" data-animate-in="left"><i>(04)</i>費用</div>
-				<h2 class="cd_h2" data-animate-in="left">費用包含什麼</h2>
-			</div>
-			<dl class="trip_facts is-col" data-animate-in="up">
-				<div><dt>費用</dt><dd>${ASK}</dd></div>
-				<div><dt>包含</dt><dd>${ASK}</dd></div>
-				<div><dt>不包含</dt><dd>${ASK}</dd></div>
-			</dl>
+			${t.see || t.sites ? `<div class="trip_b02" data-animate-in="up">${t.see ? `<h3>會看到的</h3><ul class="trip_dots">${t.see.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}${t.sites ? `<h3>潛點</h3><ul class="trip_dots">${t.sites.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}</div>` : ''}
 		</div>
 	</section>
 
 	<section class="cd_sec trip_f cd_deep" id="trip_f" data-name="照片">
 		<div class="cd_wrap">
-			<div class="cd_eyebrow" data-animate-in="left"><i>(05)</i>照片</div>
+			<div class="cd_eyebrow" data-animate-in="left">照片</div>
 			<h2 class="cd_h2" data-animate-in="left">Cindy 在這片海拍的</h2>
 			<p class="cd_note">${t.wallNote}點照片可以放大。</p>
 			<ul class="trip_wall">${t.wall.map(n => tripWallItem(t, n)).join('')}</ul>
-			<div class="cd_ctarow"><a class="cd_btn is-ghost" href="gallery.html">看全部相簿<i>→</i></a></div>
-		</div>
-	</section>
-
-	<section class="cd_sec trip_h cd_deep" data-name="報名">
-		<div class="cd_wrap">
-			<div class="cd_panel" data-animate-in="up">
-				<div class="cd_eyebrow"><i>(06)</i>報名三步驟</div>
-				<h2 class="cd_h2">三步驟，就能出發</h2>
-				<ol class="cd_lead">
-					<li><i>01</i><h3>LINE 問名額</h3><p>加 Cindy 的 LINE（@476lqjiz），說你想去${t.name}。</p></li>
-					<li><i>02</i><h3>確認行程費用</h3><p>Cindy 會跟你確認行程、費用和你的證照等級。</p></li>
-					<li><i>03</i><h3>付訂金</h3><p>確認後付訂金，名額就保留給你。</p></li>
-				</ol>
-				<div class="cd_ctarow"><a class="cd_btn" href="${LINE}" ${ext}>LINE 問 Cindy 這一團<i>↗</i></a></div>
-			</div>
+			<div class="cd_ctarow"><p>行程、費用、名額，直接問 Cindy。</p><a class="cd_btn" href="${LINE}" ${ext}>LINE 問 Cindy 這一團<i>↗</i></a></div>
 		</div>
 	</section>
 
 	<section class="cd_sec trip_i cd_deep" data-name="其他開團">
 		<div class="cd_wrap">
-			<div class="cd_eyebrow" data-animate-in="left"><i>(07)</i>其他開團</div>
+			<div class="cd_eyebrow" data-animate-in="left">其他開團</div>
 			<h2 class="cd_h2" data-animate-in="left">也可以一起考慮</h2>
 			<ul class="cdt_b01 trip_others">${TRIP_LIST.filter(x => x !== t).map(x => tripCard(x, '(max-width: 768px) 90vw, 30vw')).join('')}
 			</ul>

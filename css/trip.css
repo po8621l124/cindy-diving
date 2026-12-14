@@ -17,13 +17,7 @@
 .trip .cd_btn.is-ghost{background: none;border-color: currentColor;}
 .trip .cd_st.is-hot{background: var(--trip-c);border-color: var(--trip-c);}
 
-/* 資料表（日期、天數、名額…） */
-.trip_facts{display: grid;grid-template-columns: repeat(2, minmax(0,1fr));gap: 1px;margin: 28px 0 30px;border-radius: 12px;overflow: hidden;background: #0e171c1f;}
-.trip_facts > div{padding: 14px 18px;background: #fafaf7d9;color: var(--colorText);}
-.hs_box .trip_facts dt{font-size: var(--f12);letter-spacing: .1em;opacity: .65;}
-.hs_box .trip_facts dd{margin: 4px 0 0;font-size: var(--f18);}
-.trip_facts.is-col{grid-template-columns: 1fr;margin: 0;}
-.hs_box .trip_ask{color: var(--trip-c);border-bottom: 1px solid currentColor;font-size: var(--f16);}
+.hs_box .trip_meta{margin: 18px 0 30px;font-family: var(--Instfont);font-style: italic;font-size: var(--f24);color: var(--trip-c);}
 
 /* 為什麼去 */
 .trip_b01{display: grid;grid-template-columns: 1.4fr 1fr;gap: clamp(28px,5vw,80px);align-items: start;}
@@ -37,16 +31,6 @@
 .hs_box .trip_dots{padding-left: 1.1em;list-style: disc;}
 .hs_box .trip_dots li{margin: 4px 0;font-size: var(--f16);line-height: 1.7;}
 
-/* 每日行程表 */
-.trip_table{margin-top: 28px;overflow-x: auto;border-radius: 12px;background: #fafaf7d9;color: var(--colorText);}
-.trip_table table{width: 100%;border-collapse: collapse;min-width: 520px;}
-.hs_box .trip_table :is(th,td){padding: 14px 18px;text-align: left;font-size: var(--f16);border-bottom: 1px solid #0e171c1a;}
-.hs_box .trip_table th{font-size: var(--f13);letter-spacing: .08em;opacity: .7;font-weight: 500;}
-
-/* 適合誰／費用 */
-.trip_d01{display: grid;grid-template-columns: 1fr 1fr;gap: clamp(28px,5vw,80px);align-items: start;}
-.hs_box .trip_fit{margin-top: 18px;line-height: 1.8;opacity: .9;}
-
 /* 照片牆（點了用現有燈箱 a.fxlb） */
 .trip_wall{display: grid;grid-template-columns: repeat(3,1fr);gap: 12px;margin-top: 28px;padding: 0;list-style: none;}
 .trip_wall a{display: block;overflow: hidden;border-radius: 6px;}
@@ -59,11 +43,8 @@
     .trip_a01{flex-direction: column;align-items: stretch;}
     .trip_a01 > *{flex: none;}
     .trip_hero{width: 100%;max-width: 520px;margin: 0 auto;background-image: var(--trip-hero-s, var(--trip-hero));}
-    .trip_b01, .trip_d01{grid-template-columns: 1fr;}
 }
 @media (max-width: 576px){
-    .trip_facts{grid-template-columns: 1fr 1fr;}
-    .trip_facts > div{padding: 12px 14px;}
     .hs_box .trip_q p{font-size: var(--f20);}
     .trip_wall{grid-template-columns: 1fr 1fr;gap: 8px;}
 }
