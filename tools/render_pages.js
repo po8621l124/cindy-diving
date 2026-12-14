@@ -395,7 +395,7 @@ const index = {
 			<h2 class="cd_h2" data-animate-in="left"><span class="cd_s">想先考證照，</span><span class="cd_s">可以來綠島</span></h2>
 			<p class="cdi_l_lede" data-animate-in="up">每年 3–10 月在綠島。潛到那個深度，那堂課就會亮起來。</p>
 			${coursesHTML('cdi_course', false)}
-			<div class="cd_ctarow"><p>綠島課程用里洛泡泡基地 LINE 報名，加入送 200 元優惠券。</p><a class="cd_btn" href="${LINE_L}" ${ext}>LINE 報名綠島課程<i>↗</i></a><a class="cd_btn is-ghost" href="${IG_L}" ${ext}>IG @lilo.bubble.base<i>↗</i></a><a class="cd_btn is-ghost" href="course.html">看綠島課程<i>→</i></a></div>
+			<div class="cd_ctarow"><p>綠島課程用里洛泡泡基地 LINE 報名，加入送 200 元優惠券。</p><a class="cd_btn" href="${LINE_L}" ${ext}>LINE 報名綠島課程<i>↗</i></a><a class="cd_btn is-ghost" href="course.html">看綠島課程<i>→</i></a></div>
 		</div>
 	</section>
 
@@ -548,7 +548,6 @@ const about = {
 				<li data-animate-in="up"><figure class="cd_ph">${img('c_team', '(max-width: 768px) 90vw, 45vw')}</figure><h3>Cindy & Dan</h3><p>一起認識大海、了解大海、保護大海。</p></li>
 				<li data-animate-in="up"><figure class="cd_ph">${img('c_dan_gear', '(max-width: 768px) 90vw, 45vw')}</figure><h3>Dan 教練</h3><p>前竹科工程師，2023 年成為 PADI 教練，喜歡水下攝影，2026 年取得 DPV 水中推進器教練證。</p></li>
 			</ul>
-			<div class="cd_ctarow"><a class="cd_btn is-ghost" href="${IG_L}" ${ext}>看里洛泡泡基地 IG<i>↗</i></a></div>
 		</div>
 	</section>
 
