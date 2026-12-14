@@ -26,7 +26,7 @@
 .trip_rows dd{margin: 0;}
 .trip_q{margin: 0 0 12px;padding-left: 22px;border-left: 3px solid var(--trip-c);}
 .hs_box .trip_q p{font-family: var(--Seriffont);font-size: var(--f24);line-height: 1.6;}
-.hs_box .trip_q p + p{margin-top: 10px;}
+
 .hs_box .trip_q.is-empty p{opacity: .6;font-size: var(--f18);}
 .hs_box .trip_dots{padding: 0;list-style: none;}
 .hs_box .trip_dots li{padding: 10px 0;font-size: var(--f18);line-height: 1.6;border-bottom: 1px dashed #0e171c1f;}
