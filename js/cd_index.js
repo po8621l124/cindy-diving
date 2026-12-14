@@ -4,7 +4,8 @@
    3. 跑馬燈：捲越快跑越快，往上捲會倒著跑
    4. 虎鯨區：潛水手電筒（滑鼠／手指照到哪亮到哪）
    5. 卡片：服務清單、相簿封面跟著滑鼠打光
-   6. 魚群：捲動經過深水段時，一群小魚橫越畫面 */
+   6. 魚群：捲動經過深水段時，一群小魚橫越畫面
+   7. 潛過的海：6 張水下照輪播 */
 (function () {
     var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     var fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -136,5 +137,26 @@
         }
         addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(swim); } }, { passive: true });
         swim();
+    }
+/* ---------- 7. 潛過的海：輪播（自動往右，滑鼠移上去／手指碰到就暫停；左右鈕、可滑動） ---------- */
+    var track = $('.cdi_f_track');
+    if (track) {
+        var timer = 0, seen = false, hold = false;
+        var step = function (dir) {
+            var li = track.querySelector('li');
+            var w = li.getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 0);
+            var max = track.scrollWidth - track.clientWidth;
+            if (dir > 0 && track.scrollLeft >= max - 4) track.scrollTo({ left: 0, behavior: 'smooth' });
+            else if (dir < 0 && track.scrollLeft <= 4) track.scrollTo({ left: max, behavior: 'smooth' });
+            else track.scrollBy({ left: dir * w, behavior: 'smooth' });
+        };
+        var stop = function () { clearInterval(timer); timer = 0; };
+        var play = function () { stop(); if (!reduce && seen && !hold) timer = setInterval(function () { if (!document.hidden) step(1); }, 3800); };
+        $('.cdi_f_prev').addEventListener('click', function () { step(-1); play(); });
+        $('.cdi_f_next').addEventListener('click', function () { step(1); play(); });
+        ['mouseenter', 'focusin', 'touchstart'].forEach(function (ev) { track.addEventListener(ev, function () { hold = true; stop(); }, { passive: true }); });
+        ['mouseleave', 'focusout'].forEach(function (ev) { track.addEventListener(ev, function () { hold = false; play(); }); });
+        track.addEventListener('touchend', function () { setTimeout(function () { hold = false; play(); }, 4000); }, { passive: true });
+        inView(track, function (v) { seen = v; v ? play() : stop(); });
     }
 })();

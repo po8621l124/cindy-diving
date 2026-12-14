@@ -232,3 +232,15 @@ html.cd-intro .cdi_a [data-animate-in]{opacity: 0 !important;}
     .cdi_b01_r{margin-right: 110px;}                                   /* 首圖讓出右邊深度計的位置 */
     .cd_mq{-webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 200px), transparent calc(100% - 110px));mask-image: linear-gradient(90deg, #000 calc(100% - 200px), transparent calc(100% - 110px));}   /* 跑馬燈在深度計前淡出 */
 }
+/* 潛過的海：6 張水下照輪播（電腦一次 4 張、平板 2.3 張、手機 1.3 張） */
+.hs_box .cdi_f .cdi_f_track{display: flex;gap: 18px;overflow-x: auto;scroll-snap-type: x mandatory;scrollbar-width: none;-webkit-overflow-scrolling: touch;padding-bottom: 4px;}
+.cdi_f .cdi_f_track::-webkit-scrollbar{display: none;}
+.cdi_f .cdi_f_track > li{flex: 0 0 calc((100% - 54px) / 4);scroll-snap-align: start;}
+.cdi_f_nav{display: flex;justify-content: flex-end;gap: 10px;margin-top: 18px;}
+.cdi_f_nav button{width: 46px;height: 46px;border-radius: 50%;border: 1px solid currentColor;background: none;color: inherit;font-size: 18px;cursor: pointer;transition: background-color .3s, color .3s;}
+.cdi_f_nav button:hover{background: var(--fg, #fff);color: #0e171c;}
+@media (max-width: 1024px){ .cdi_f .cdi_f_track > li{flex-basis: 42%;} }
+@media (max-width: 576px){
+    .hs_box .cdi_f .cdi_f_track{gap: 10px;}
+    .cdi_f .cdi_f_track > li{flex-basis: 76%;}
+}

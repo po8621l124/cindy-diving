@@ -245,16 +245,15 @@ const index = {
 		<div class="cd_wrap">
 			<div class="cd_eyebrow" data-animate-in="left"><i>(03)</i>潛過的海</div>
 			<h2 class="cd_h2" data-animate-in="left">去過，也會再帶你去的海</h2>
-			<ul class="fxzc_a01">
-				<li data-animate-in="up"><a href="trips.html">${img('c_komodo_dragon', '(max-width: 480px) 90vw, (max-width: 1024px) 45vw, 25vw')}<div class="fxzc_cap"><small>Komodo・2026/12</small><h5>印尼<wbr>科摩多</h5></div></a></li>
-				<li data-animate-in="up"><a href="trips.html">${img('c_malapascua', '(max-width: 480px) 90vw, (max-width: 1024px) 45vw, 25vw')}<div class="fxzc_cap"><small>Malapascua・2026/10</small><h5>菲律賓<wbr>馬拉帕斯卡</h5></div></a></li>
-				<li data-animate-in="up"><a href="trips.html">${img('c_manta', '(max-width: 480px) 90vw, (max-width: 1024px) 45vw, 25vw')}<div class="fxzc_cap"><small>Daughter of the sea・2026/08</small><h5>和魟魚群一起</h5></div></a></li>
-				<li data-animate-in="up"><a href="trips.html">${img('c_lilo_wreck', '(max-width: 480px) 90vw, (max-width: 1024px) 45vw, 25vw')}<div class="fxzc_cap"><small>Penghu・2026/08</small><h5>沉船「里洛泡泡號」</h5></div></a></li>
-				<li data-animate-in="up"><a href="trips.html">${img('c_panglao', '(max-width: 480px) 90vw, (max-width: 1024px) 45vw, 25vw')}<div class="fxzc_cap"><small>Panglao, Bohol・2026/04</small><h5>菲律賓<wbr>薄荷島</h5></div></a></li>
-				<li data-animate-in="up"><a href="trips.html">${img('c_jacks', '(max-width: 480px) 90vw, (max-width: 1024px) 45vw, 25vw')}<div class="fxzc_cap"><small>Philippines・2026/04</small><h5>傑克魚風暴</h5></div></a></li>
-				<li data-animate-in="up"><a href="trips.html">${img('c_maldives_shark', '(max-width: 480px) 90vw, (max-width: 1024px) 45vw, 25vw')}<div class="fxzc_cap"><small>Central Maldives・2025/11</small><h5>中馬爾地夫<wbr>船宿</h5></div></a></li>
-				<li data-animate-in="up"><a href="course.html">${img('c_gi_wreck', '(max-width: 480px) 90vw, (max-width: 1024px) 45vw, 25vw')}<div class="fxzc_cap"><small>Green Island</small><h5>綠島<wbr>飛馬號沉船</h5></div></a></li>
+			<ul class="fxzc_a01 cdi_f_track" aria-label="潛過的海（自動輪播，滑鼠移上去會暫停）">
+				<li><a href="trips.html">${img('c_manta', '(max-width: 480px) 80vw, (max-width: 1024px) 42vw, 24vw')}<div class="fxzc_cap"><small>Daughter of the sea・2026/08</small><h5>和魟魚群一起</h5></div></a></li>
+				<li><a href="trips.html">${img('c_lilo_wreck', '(max-width: 480px) 80vw, (max-width: 1024px) 42vw, 24vw')}<div class="fxzc_cap"><small>Penghu・2026/08</small><h5>沉船「里洛泡泡號」</h5></div></a></li>
+				<li><a href="trips.html">${img('c_panglao', '(max-width: 480px) 80vw, (max-width: 1024px) 42vw, 24vw')}<div class="fxzc_cap"><small>Panglao, Bohol・2026/04</small><h5>薄荷島<wbr>岩壁自由潛</h5></div></a></li>
+				<li><a href="trips.html">${img('c_jacks', '(max-width: 480px) 80vw, (max-width: 1024px) 42vw, 24vw')}<div class="fxzc_cap"><small>Philippines・2026/04</small><h5>傑克魚風暴</h5></div></a></li>
+				<li><a href="trips.html">${img('c_maldives_sand', '(max-width: 480px) 80vw, (max-width: 1024px) 42vw, 24vw')}<div class="fxzc_cap"><small>Central Maldives・2025/11</small><h5>中馬爾地夫<wbr>護士鯊</h5></div></a></li>
+				<li><a href="course.html">${img('c_gi_wreck', '(max-width: 480px) 80vw, (max-width: 1024px) 42vw, 24vw')}<div class="fxzc_cap"><small>Green Island</small><h5>綠島<wbr>飛馬號沉船</h5></div></a></li>
 			</ul>
+			<div class="cdi_f_nav"><button type="button" class="cdi_f_prev" aria-label="上一張">←</button><button type="button" class="cdi_f_next" aria-label="下一張">→</button></div>
 		</div>
 	</section>
 
