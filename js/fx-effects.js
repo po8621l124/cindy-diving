@@ -142,11 +142,11 @@
     var duration = parseInt(el.getAttribute('data-duration'), 10) || 1600;
     function fmt(v) { return (decimals ? v.toFixed(decimals) : Math.round(v).toLocaleString()) + suffix; }
     if (reduce) { el.textContent = fmt(to); return; }
-    el.textContent = fmt(0);
     onVisible(el, function () {
       var start = performance.now();
+      el.textContent = fmt(0);
       (function frame(now) {
-        var t = Math.min((now - start) / duration, 1);
+        var t = Math.max(0, Math.min((now - start) / duration, 1));
         el.textContent = fmt(to * (1 - Math.pow(1 - t, 3)));
         if (t < 1) requestAnimationFrame(frame);
       })(start);

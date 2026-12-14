@@ -226,3 +226,9 @@ html.cd-intro .cdi_a [data-animate-in]{opacity: 0 !important;}
 .cdi_school svg{display: block;width: 100%;fill: #a9c6d1;opacity: .32;transform: scaleX(-1);}
 @keyframes cdi_fish{to{translate: 10px -6px;}}
 .cdi_k .cd_wrap{position: relative;z-index: 1;}
+/* 2026-12-14 小地方 */
+.hs_box .cdi_c_more + .cdi_c_more{margin-left: 28px;}
+@media (min-width: 993px){
+    .cdi_b01_r{margin-right: 110px;}                                   /* 首圖讓出右邊深度計的位置 */
+    .cd_mq{-webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 200px), transparent calc(100% - 110px));mask-image: linear-gradient(90deg, #000 calc(100% - 200px), transparent calc(100% - 110px));}   /* 跑馬燈在深度計前淡出 */
+}

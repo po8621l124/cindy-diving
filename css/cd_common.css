@@ -432,3 +432,30 @@ html .hs_box .cd_btn i, html .cd_btn i{font-weight: inherit;}
 /* 宋體只載 400／600：原本 700 的地方統一 600；黑體小字 700 → 500 */
 html .hs_box :is(.fxzc_cap h5,.fxtm_list h5,.fxdt > summary,.fxmg_btn span){font-weight: 600;}
 html .hs_box :is(.cdi_k01 small,.cdi_k01 small span,.cdg_d02 span){font-weight: 500;}
+
+/* ===== 2026-12-14 修改清單 ===== */
+/* A：LINE 分流、合作夥伴 */
+.cd_footer_ctas{display: flex;flex-wrap: wrap;gap: 8px 32px;}
+.hs_box .cd_partners{margin-top: 18px;font-size: var(--f14);opacity: .85;line-height: 1.7;}
+.hs_box .cd_partners b{display: block;font-size: var(--f12);letter-spacing: .12em;opacity: .7;font-weight: 500;}
+.cda_c_partner{display: flex;flex-wrap: wrap;align-items: end;justify-content: center;text-align: center;gap: 16px 32px;margin-top: 32px;}
+/* B5：潛過的海卡片在觸控裝置直接顯示標題 */
+@media (hover: none), (max-width: 768px){
+    .fxzc_a01 .fxzc_cap{transform: none;opacity: 1;}
+}
+.cd_gauge.is-end [data-gauge="m"]{font-size: 14px;letter-spacing: .08em;}
+.cd_gauge.is-end [data-gauge="p"], .cd_gauge.is-end .cd_gauge_end{opacity: 0;}
+/* C：手機底部報名條不要蓋到最後的內容；手機只留頁尾「回到水面」一個回頂部鈕 */
+@media (max-width: 768px){
+    body:has(.cd_dock){padding-bottom: 84px;}
+    html .fxbt_btn{display: none !important;}
+}
+/* C：手機捲動後頁首加海水色底，Cindy Liao 不會壓在照片上 */
+@media (max-width: 768px){
+    .cd_header::before{content: "";position: absolute;left: 0;right: 0;top: -16px;height: calc(100% + 56px);z-index: -1;background: linear-gradient(rgb(var(--sea, 10 30 41)) 72%, rgb(var(--sea, 10 30 41) / 0));opacity: 0;transition: opacity .4s;pointer-events: none;}
+    html.cd-scrolled .cd_header::before{opacity: 1;}
+}
+.cd_orca.on.is-rest{opacity: .3;}
+/* C：區塊間空白縮小（上下兩區相加原本最多 280px） */
+:root, .hs_box{--pdy: clamp(60px, 9vh, 100px);}
+@media (max-width: 768px){ :root, .hs_box{--pdy: clamp(44px, 7vh, 64px);} }

@@ -48,7 +48,7 @@
     }
 
     /* ---------- 2. 照片視差 ---------- */
-    var par = $$('.cdt_c01_l, .cda_b01, .cdg_d03, .cda_e .cd_ph, .cdg_a01_r');
+    var par = $$('.cdt_c01_l, .cda_b01, .cdg_d03, .cda_e .cd_ph:not(:has(img[src*="c_dan"])), .cdg_a01_r');
     if (par.length) {
         par.forEach(function (f) { f.classList.add('cd_par'); });
         onScroll(function () {
@@ -142,13 +142,13 @@
             var m = b.textContent.match(/^(\d+)(.*)$/);
             if (!m) return;
             var to = +m[1], tail = m[2], from = to > 1000 ? to - 120 : 0, done = false;
-            b.textContent = from + tail;
             new IntersectionObserver(function (es, io) {
                 if (done || !es[0].isIntersecting) return;
                 done = true; io.disconnect();
                 var t0 = performance.now(), dur = 1600;
+                b.textContent = from + tail;
                 (function step(now) {
-                    var t = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - t, 4);
+                    var t = Math.max(0, Math.min(1, (now - t0) / dur)), e = 1 - Math.pow(1 - t, 4);
                     b.textContent = Math.round(from + (to - from) * e) + tail;
                     if (t < 1) requestAnimationFrame(step);
                 })(t0);

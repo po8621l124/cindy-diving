@@ -11,7 +11,7 @@
     var sea = $('.cd_sea'), sun = $('.cd_sun'), rays = $('.cd_rays'), vig = $('.cd_vig');
     var gauge = $('.cd_gauge'), mark = $('.cd_gauge_mark'), read = $('.cd_gauge_read');
     var dm = $('[data-gauge="m"]'), dp = $('[data-gauge="p"]'), ds = $('[data-gauge="s"]');
-    var secs = $$('[data-name]');
+    var secs = $$('[data-name]').filter(function (s) { return !s.closest('[hidden]'); });
     var pars = $$('[data-par]');
     var courses = $$('.cdg_course, .cdi_course');
     var depth = 0;
@@ -32,6 +32,8 @@
         depth = Math.max(0, (y - start) / Math.max(170, vh * .24));
         var c = col(1 - Math.exp(-depth / 16));
         if (sea) sea.style.background = 'rgb(' + c + ')';
+        document.documentElement.style.setProperty('--sea', c.join(' '));
+        document.documentElement.classList.toggle('cd-scrolled', y > 40);
         if (sun) sun.style.opacity = Math.max(0, 1 - depth / 6);
         if (rays) rays.style.opacity = Math.max(0, 1 - depth / 14) * .9;
         if (vig) vig.style.opacity = Math.min(1, depth / 28);
@@ -41,8 +43,12 @@
         if (gauge) gauge.style.setProperty('--tape', (-depth * 14) + 'px');
         if (mark) mark.style.top = (p * 100) + '%';
         if (read) read.style.top = (p * 100) + '%';
-        if (dm) dm.textContent = depth.toFixed(1) + ' m';
-        if (dp) dp.textContent = (1 + depth / 10).toFixed(1) + ' atm・光 ' + Math.round(Math.exp(-depth / 12) * 100) + '%';
+        /* 顯示的深度：30 m 以前照實際，之後越來越慢地接近 40 m，不會超過；快到頁底就改成「↓ 繼續往下」 */
+        var shown = depth <= 30 ? depth : 30 + 10 * (1 - Math.exp(-(depth - 30) / 10));
+        var nearEnd = y + vh >= document.documentElement.scrollHeight - vh * .35;
+        if (gauge) gauge.classList.toggle('is-end', nearEnd);
+        if (dm) dm.textContent = nearEnd ? '↓ 繼續往下' : shown.toFixed(1) + ' m';
+        if (dp) dp.textContent = (1 + shown / 10).toFixed(1) + ' atm・光 ' + Math.round(Math.exp(-shown / 12) * 100) + '%';
         var cur = secs[0];
         secs.forEach(function (s) { if (s.getBoundingClientRect().top < vh * .5) cur = s; });
         if (cur && ds) ds.textContent = cur.getAttribute('data-name');
@@ -119,13 +125,7 @@
     /* ---------- 回到水面：慢慢浮上去 ---------- */
     var rise = $('.cd_rise');
     if (rise) rise.addEventListener('click', function () {
-        if (reduce) { scrollTo(0, 0); return; }
-        var from = scrollY, t0 = performance.now(), dur = 2600;
-        (function step(now) {
-            var t = Math.min(1, (now - t0) / dur);
-            scrollTo(0, from * Math.pow(1 - t, 3));
-            if (t < 1) requestAnimationFrame(step);
-        })(t0);
+        window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
     });
 
     /* ---------- 換頁簾幕（站內連結） ---------- */
@@ -312,7 +312,7 @@
     document.body.appendChild(el);
     var tail = el.querySelector('.cd_orca_tail');
 
-    var mx = -100, my = -100, x = -100, y = -100, ang = 0, phase = 0, seen = false, lastBub = 0, t0 = performance.now();
+    var mx = -100, my = -100, x = -100, y = -100, ang = 0, phase = 0, seen = false, restAt = 0, lastBub = 0, t0 = performance.now();
     addEventListener('mousemove', function (e) {
         mx = e.clientX; my = e.clientY;
         if (!seen) { seen = true; x = mx - 60; y = my + 20; el.classList.add('on'); }
@@ -333,11 +333,13 @@
         var dt = Math.min(now - t0, 50) / 16.7; t0 = now;
         var dx = mx - x, dy = my - y, dist = Math.hypot(dx, dy) || 1;
         // 停在游標後方約 34px，不會蓋住游標
-        var gap = 34, k = 1 - Math.pow(1 - .075, dt);
+        var gap = 52, k = 1 - Math.pow(1 - .075, dt);
         var tx = mx - dx / dist * gap, ty = my - dy / dist * gap;
         var px = x, py = y;
         if (dist > gap) { x += (tx - x) * k; y += (ty - y) * k; }
         var vx = x - px, vy = y - py, speed = Math.hypot(vx, vy) / dt;
+        // 停下來就變淡，不擋住字
+        if (speed > .6) restAt = now; el.classList.toggle('is-rest', now - restAt > 500);
 
         // 轉向：移動時朝移動方向，停下來時轉頭看游標、身體放平
         var want = speed > .35 ? Math.atan2(vy, vx) : (mx < x ? Math.PI : 0) + Math.sin(now / 900) * .08;

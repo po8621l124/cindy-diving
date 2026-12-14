@@ -61,3 +61,11 @@
 @media (max-width:480px){}
 @media (max-width:380px){}
 .hs_box .cda_d_q span{font-size: inherit;color: inherit;}
+/* 2026-12-14：Dan 照片頭不要被切 */
+.cda_e01 img[src*="c_dan"]{object-position: top;}
+/* 2026-12-14：手機時間軸年份看得到、卡片對齊 */
+@media (max-width: 768px){
+    .hs_box .cda_c .fxtm_list li b{color: #fffc;}
+    .hs_box .cda_c .fxtm_list li.on b{color: #fff;}
+    .cda_c .fxtm_list li > div, .cda_c .fxtm_list li:nth-of-type(even) > div{transform: none;}
+}
