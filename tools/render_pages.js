@@ -130,7 +130,7 @@ function header(file) {
 <canvas class="cd_snow" aria-hidden="true"></canvas><div class="cd_vig" aria-hidden="true"></div>
 <header class="cd_header">
 	<a class="cd_logo" href="index.html" aria-label="Cindy Liao 首頁"><b></b>Cindy Liao</a>
-	<nav class="cd_nav" aria-label="主選單"><ul>${NAV.slice(1).map(n => n[0] === 'trips.html' ? `<li class="cd_has_sub"><a href="${n[0]}"${cur(n[0])}>${n[1]} ▾</a><div class="cd_sub"><a href="trips.html">全部國內外潛旅</a>${sub}</div></li>` : `<li><a href="${n[0]}"${cur(n[0])}>${n[1]}</a></li>`).join('')}<li><a class="cd_line" href="${LINE}" ${ext}>LINE 詢問 ↗</a></li></ul></nav>
+	<nav class="cd_nav" aria-label="主選單"><ul>${NAV.slice(1).map(n => n[0] === 'trips.html' ? `<li class="cd_has_sub"><a href="${n[0]}"${cur(n[0])}>${n[1]} ▾</a><div class="cd_sub"><a href="trips.html">全部國內外潛旅</a>${sub}</div></li>` : `<li><a href="${n[0]}"${cur(n[0])}>${n[1]}</a></li>`).join('')}<li><a class="cd_line" href="${LINE}" ${ext}>官方 LINE ↗</a></li></ul></nav>
 	<a class="cd_next" href="${tripFile(NEXT_TRIP)}"><small>下一班出發</small>${NEXT_TRIP.date} ${tripName(NEXT_TRIP)} →</a>
 	<button class="cd_burger" type="button" aria-expanded="false" aria-controls="cd_menu">選單 ☰</button>
 </header>
@@ -165,7 +165,7 @@ function footer(p = {}) {
 		<div class="cd_footer_base"><span>© 2026 Cindy Liao・LILO BUBBLE BASE</span><span>網站初版（2026-12）・費用請用 LINE 詢問</span></div>
 	</div>
 </footer>
-<nav class="cd_dock" aria-label="報名">${p.lilo ? '<div><small>綠島課程</small>每年 3–10 月</div><a class="cd_btn" href="' + LINE_L + '" ' + ext + '>LINE 報名綠島課程<i>↗</i></a>' : '<div><small>下一團出發・潛旅</small>2027/03 馬爾地夫</div><a class="cd_btn" href="' + LINE + '" ' + ext + '>LINE 問 Cindy<i>↗</i></a>'}</nav>
+<nav class="cd_dock" aria-label="報名">${p.lilo ? '<div><small>綠島課程</small>每年 3–10 月</div><a class="cd_btn" href="' + LINE_L + '" ' + ext + '>LINE 報名綠島課程<i>↗</i></a>' : '<div><small>下一團出發・潛旅</small>2027/03 馬爾地夫</div><a class="cd_btn" href="' + LINE + '" ' + ext + '>官方 LINE 詢問<i>↗</i></a>'}</nav>
 <a href="#" class="fxbt_btn" data-show="600" aria-label="回到頂部"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="fxbt_track" cx="24" cy="24" r="22"/><circle class="fxbt_ring" cx="24" cy="24" r="22" pathLength="100"/><path class="fxbt_arrow" d="M24 31V17M17.5 23.5 24 17l6.5 6.5"/></svg></a><!--/layout:footer-->
 <script src="../js/scrollfade.js"></script>
 <script src="../js/fx-effects.js"></script>
@@ -191,7 +191,7 @@ const faqCourse = `<div class="fxdt_group" data-single>
 				<details class="fxdt"><summary>什麼時候可以來綠島上課？</summary><div class="fxdt_body"><p>每年 3–10 月在綠島。2026 年旺季已結束、不再開放預約，2027 年的時間可以先用 LINE 預約。</p></div></details>
 				<details class="fxdt"><summary>怕水、不會游泳可以學嗎？</summary><div class="fxdt_body"><p>里洛泡泡基地相信，不論男女老少、怕不怕水、會不會游泳，只要有心，都有「淺力」潛入大海。教練會用耐心陪你克服恐懼。</p></div></details>
 				<details class="fxdt"><summary>住宿、機車、船票可以幫忙訂嗎？</summary><div class="fxdt_body"><p>可以，里洛泡泡基地有代訂服務。費用請用 <a href="${LINE_L}" ${ext}>LINE 詢問</a>。</p></div></details>
-				<details class="fxdt"><summary>考完證照可以跟國內外潛旅嗎？</summary><div class="fxdt_body"><p>可以。每一團需要的證照等級不同，請看國內外潛旅頁，或直接問 Cindy。</p></div></details>
+				<details class="fxdt"><summary>考完證照可以跟國內外潛旅嗎？</summary><div class="fxdt_body"><p>可以。每一團需要的證照等級不同，請看國內外潛旅頁，或用官方 LINE 詢問。</p></div></details>
 			</div>`;
 
 /* ================= 相簿資料（首頁、相簿頁共用） ================= */
@@ -311,7 +311,7 @@ const index = {
 					<li><i>03</i><h3>中英文服務</h3><p>主持全英文潛水節目的 Cindy，和各地潛店、船家都能直接溝通。</p></li>
 					<li><i>04</i><h3>水下攝影</h3><p>在水下幫你記錄，回來就有照片和影片。</p></li>
 					<li><i>05</i><h3>代訂交通住宿</h3><p>綠島的住宿、機車、船票可以一起代訂。</p></li>
-					<li><i>06</i><h3>LINE 直接問 Cindy</h3><p>潛旅報名與詢問都用工作室 LINE（@lilobubble），費用、名額、行程一次問清楚。</p></li>
+					<li><i>06</i><h3>官方 LINE 直接問</h3><p>潛旅報名與詢問都用官方 LINE（@lilobubble），費用、名額、行程一次問清楚。</p></li>
 				</ol>
 			</div>
 		</div>
@@ -394,14 +394,14 @@ const index = {
 			<h2 class="cd_h2" data-animate-in="left"><span class="cd_s">想先考證照，</span><span class="cd_s">可以來綠島</span></h2>
 			<p class="cdi_l_lede" data-animate-in="up">每年 3–10 月在綠島。潛到那個深度，那堂課就會亮起來。</p>
 			${coursesHTML('cdi_course', false)}
-			<div class="cd_ctarow"><p>綠島課程用里洛泡泡基地 LINE 報名，加入送 200 元優惠券。</p><a class="cd_btn" href="${LINE_L}" ${ext}>LINE 報名綠島課程<i>↗</i></a><a class="cd_btn is-ghost" href="course.html">看綠島課程<i>→</i></a></div>
+			<div class="cd_ctarow"><p>綠島課程用官方 LINE 報名，加入送 200 元優惠券。</p><a class="cd_btn" href="${LINE_L}" ${ext}>LINE 報名綠島課程<i>↗</i></a><a class="cd_btn is-ghost" href="course.html">看綠島課程<i>→</i></a></div>
 		</div>
 	</section>
 
 	<section class="cd_sec cdi_m cd_deep" data-name="報名">
 		<div class="cd_wrap cdi_m01">
-			<div><div class="cd_eyebrow">LINE 報名</div><h2 class="cd_h2">有想潛的海？<br>直接問 Cindy。</h2><p class="cdi_m_sub">潛旅、綠島課程都用工作室 LINE（@lilobubble），加入送 200 元優惠券；也可以 <a href="${IG_L}" ${ext}>IG @lilo.bubble.base</a> 私訊。合作洽詢請找 <a href="${IG_C}" ${ext}>Cindy 的 IG</a>。</p></div>
-			<div class="fxmg_zone"><a href="${LINE}" ${ext} class="fxmg_btn"><span>LINE<br>問 Cindy</span></a></div>
+			<div><div class="cd_eyebrow">LINE 報名</div><h2 class="cd_h2">有想潛的海？<br>加官方 LINE 問。</h2><p class="cdi_m_sub">潛旅、綠島課程都用官方 LINE（@lilobubble），加入送 200 元優惠券；也可以 <a href="${IG_L}" ${ext}>IG @lilo.bubble.base</a> 私訊。合作洽詢請找 <a href="${IG_C}" ${ext}>Cindy 的 IG</a>。</p></div>
+			<div class="fxmg_zone"><a href="${LINE}" ${ext} class="fxmg_btn"><span>官方<br>LINE</span></a></div>
 		</div>
 	</section>`
 };
@@ -433,9 +433,9 @@ const trips = {
 			<div class="cd_panel" data-animate-in="up">
 				<div class="cdt_chips" role="group" aria-label="篩選潛旅"><button class="cdt_chip is-on" type="button" data-f="all" aria-pressed="true">全部</button><button class="cdt_chip" type="button" data-f="open" aria-pressed="false">2027 開團</button><button class="cdt_chip" type="button" data-f="back" aria-pressed="false">已回來</button><button class="cdt_chip" type="button" data-f="domestic" aria-pressed="false">國內</button><button class="cdt_chip" type="button" data-f="abroad" aria-pressed="false">國外</button></div>
 				<ul class="cdt_b01">${TRIP_LIST.map(t => tripCard(t, '(max-width: 768px) 90vw, (max-width: 1024px) 45vw, 30vw')).join('')}${CARDS.map(c => `
-					<li class="cdt_card" data-k="${c[0]} abroad"><a href="${c[0] === 'open' ? LINE : IG_C}" ${ext}><figure class="cd_ph">${img(c[1], '(max-width: 768px) 90vw, (max-width: 1024px) 45vw, 30vw')}<span class="cdt_go">${c[0] === 'open' ? 'LINE 問 Cindy ↗' : '看 IG ↗'}</span></figure><span class="cd_st${c[0] === 'open' ? ' is-hot' : ''}">${c[2]}</span><h3>${c[3]}<i class="ser ita">${c[4]}</i></h3><p>${c[5]}</p></a></li>`).join('')}
+					<li class="cdt_card" data-k="${c[0]} abroad"><a href="${c[0] === 'open' ? LINE : IG_C}" ${ext}><figure class="cd_ph">${img(c[1], '(max-width: 768px) 90vw, (max-width: 1024px) 45vw, 30vw')}<span class="cdt_go">${c[0] === 'open' ? '官方 LINE 詢問 ↗' : '看 IG ↗'}</span></figure><span class="cd_st${c[0] === 'open' ? ' is-hot' : ''}">${c[2]}</span><h3>${c[3]}<i class="ser ita">${c[4]}</i></h3><p>${c[5]}</p></a></li>`).join('')}
 				</ul>
-				<div class="cd_ctarow"><p>沒看到想去的地方？告訴 Cindy 你想潛哪裡，可以客製化行程。</p><a class="cd_btn is-ghost" href="${LINE}" ${ext}>LINE 問 Cindy（潛旅）<i>↗</i></a></div>
+				<div class="cd_ctarow"><p>沒看到想去的地方？告訴 Cindy 你想潛哪裡，可以客製化行程。</p><a class="cd_btn is-ghost" href="${LINE}" ${ext}>官方 LINE 詢問潛旅<i>↗</i></a></div>
 			</div>
 		</div>
 	</section>
@@ -457,7 +457,7 @@ const trips = {
 				<div class="cd_eyebrow">怎麼報名</div>
 				<h2 class="cd_h2">三個步驟，就能出發</h2>
 				<ol class="cd_lead">
-					<li><i>01</i><h3>LINE 選一團</h3><p>加入工作室 LINE（@lilobubble），告訴她你想去哪一團。</p></li>
+					<li><i>01</i><h3>LINE 選一團</h3><p>加入官方 LINE（@lilobubble），告訴我們你想去哪一團。</p></li>
 					<li><i>02</i><h3>確認證照和名額</h3><p>Cindy 會確認你的證照等級、潛水支數和剩下的名額。</p></li>
 					<li><i>03</i><h3>行前說明</h3><p>出發前一起對行程、裝備和機票住宿。</p></li>
 				</ol>
@@ -491,7 +491,7 @@ const about = {
 				<div class="cd_eyebrow" data-animate-in="left">PADI 水肺潛水教練・里洛泡泡基地創辦人・hanami_tw 創辦人兼設計師</div>
 				<h1 data-animate-in="left">嗨，我是 Cindy<em>a.k.a. Cindy Baby</em></h1>
 				<p class="cd_lede" data-animate-in="up">本來應該照著規劃好的人生披上白袍、成為醫生，但從小熱愛野生動物保育，選了一條截然不同的路。如果你發現一隻沒看過的魚，我會比你還急著找出牠的品種。</p>
-				<div class="cd_acts" data-animate-in="up"><a class="cd_btn" href="trips.html">看開團行程<i>→</i></a><a class="cd_btn is-ghost" href="${LINE}" ${ext}>LINE 問 Cindy（潛旅）<i>↗</i></a><a class="cd_btn is-ghost" href="${IG_L}" ${ext}>IG 工作室私訊<i>↗</i></a></div>
+				<div class="cd_acts" data-animate-in="up"><a class="cd_btn" href="trips.html">看開團行程<i>→</i></a><a class="cd_btn is-ghost" href="${LINE}" ${ext}>官方 LINE 詢問潛旅<i>↗</i></a><a class="cd_btn is-ghost" href="${IG_L}" ${ext}>IG 工作室私訊<i>↗</i></a></div>
 			</article>
 			<figure class="cd_ph cda_a01_r" data-animate-in="fadeIn">${img('c_camera', '(max-width: 992px) 90vw, 36vw', 'anima_blur')}</figure>
 		</div>
@@ -605,7 +605,7 @@ const course = {
 			<div class="cd_eyebrow" data-animate-in="left">三堂課</div>
 			<h2 class="cd_h2" data-animate-in="left">潛到哪裡，就亮到哪裡</h2>
 			${coursesHTML('cdg_course', false)}
-			<div class="cd_ctarow cdg_c_cta" data-animate-in="up"><p>三堂課都用里洛泡泡基地 LINE（@lilobubble）報名，加入送 200 元優惠券。</p><a class="cd_btn" href="${LINE_L}" ${ext}>LINE 報名綠島課程<i>↗</i></a></div>
+			<div class="cd_ctarow cdg_c_cta" data-animate-in="up"><p>三堂課都用官方 LINE（@lilobubble）報名，加入送 200 元優惠券。</p><a class="cd_btn" href="${LINE_L}" ${ext}>LINE 報名綠島課程<i>↗</i></a></div>
 		</div>
 	</section>
 
@@ -630,7 +630,7 @@ const course = {
 			<div class="cd_eyebrow" data-animate-in="left">上課前</div>
 			<h2 class="cd_h2" data-animate-in="left">費用和上課方式</h2>
 			${faqCourse}
-			<div class="cd_ctarow"><p>想約上課時間，直接問 Cindy。</p><a class="cd_btn" href="${LINE_L}" ${ext}>LINE 報名綠島課程<i>↗</i></a><a class="cd_btn is-ghost" href="trips.html">看國內外潛旅<i>→</i></a></div>
+			<div class="cd_ctarow"><p>想約上課時間，用官方 LINE 詢問。</p><a class="cd_btn" href="${LINE_L}" ${ext}>LINE 報名綠島課程<i>↗</i></a><a class="cd_btn is-ghost" href="trips.html">看國內外潛旅<i>→</i></a></div>
 		</div>
 	</section>`
 };
@@ -652,7 +652,7 @@ const gallery = {
 		<div class="cd_wrap">
 			<ul class="cdp_cards">${GAL.albums.map((a, i) => galCard(a, i, true)).join('\n\t\t\t\t')}
 			</ul>
-			<div class="cd_ctarow"><p>想把自己的照片也放進來？跟 Cindy 去潛一趟。</p><a class="cd_btn" href="trips.html">看開團行程<i>→</i></a><a class="cd_btn is-ghost" href="${LINE}" ${ext}>LINE 問 Cindy（潛旅）<i>↗</i></a></div>
+			<div class="cd_ctarow"><p>想把自己的照片也放進來？跟 Cindy 去潛一趟。</p><a class="cd_btn" href="trips.html">看開團行程<i>→</i></a><a class="cd_btn is-ghost" href="${LINE}" ${ext}>官方 LINE 詢問潛旅<i>↗</i></a></div>
 		</div>
 	</section>`
 };
@@ -696,7 +696,7 @@ const tripPage = (t) => ({
 				<div class="cd_eyebrow" data-animate-in="left"><i>${t.en}</i>${tripRegion(t)}團・開團中</div>
 				<h1 data-animate-in="left">${t.name}${t.sub ? `<small>${t.sub}</small>` : ''}</h1>
 				<p class="trip_meta" data-animate-in="up">${t.date}${t.days ? `・${t.days}` : ''}</p>
-				<div class="cd_acts" data-animate-in="up"><a class="cd_btn" href="${LINE}" ${ext}>LINE 問 Cindy 這一團<i>↗</i></a><a class="cd_btn is-ghost" href="#trip_f">看照片<i>↓</i></a></div>
+				<div class="cd_acts" data-animate-in="up"><a class="cd_btn" href="${LINE}" ${ext}>官方 LINE 問這一團<i>↗</i></a><a class="cd_btn is-ghost" href="#trip_f">看照片<i>↓</i></a></div>
 			</article>
 			<figure class="trip_hero" data-animate-in="fadeIn" role="img" aria-label="${tripName(t)}代表照片"></figure>
 		</div>
@@ -719,7 +719,7 @@ const tripPage = (t) => ({
 			<h2 class="cd_h2" data-animate-in="left">Cindy 在這片海拍的</h2>
 			<p class="cd_note">${t.wallNote}點照片可以放大。</p>
 			<ul class="trip_wall">${t.wall.map(n => tripWallItem(t, n)).join('')}</ul>
-			<div class="cd_ctarow"><p>行程、費用、名額，直接問 Cindy。</p><a class="cd_btn" href="${LINE}" ${ext}>LINE 問 Cindy 這一團<i>↗</i></a></div>
+			<div class="cd_ctarow"><p>行程、費用、名額，用官方 LINE 詢問。</p><a class="cd_btn" href="${LINE}" ${ext}>官方 LINE 問這一團<i>↗</i></a></div>
 		</div>
 	</section>
 
