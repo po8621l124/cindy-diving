@@ -263,7 +263,7 @@ body.menu-open .cd_header{color: var(--colorText-whi);transform: none;}
     .cd_dock{display: flex;position: fixed;left: 12px;right: 12px;bottom: max(12px, env(safe-area-inset-bottom));z-index: 30;align-items: center;gap: 10px;padding: 8px 8px 8px 18px;border-radius: 999px;background: #0a1e29eb;backdrop-filter: blur(14px);-webkit-backdrop-filter: blur(14px);color: var(--colorText-whi);box-shadow: 0 8px 24px #0005;transform: translateY(140%);transition: transform .6s var(--ease);font-family: var(--Sansfont);}
     .cd_dock.is-on{transform: none;}
     .cd_dock div{flex: 1;font-size: 15px;font-weight: 700;line-height: 1.3;}
-    .cd_dock small{display: block;font-size: 11px;opacity: .7;}
+    .cd_dock small{display: block;font-size: 13px;opacity: .85;}
 }
 @media (max-width:576px){}
 @media (max-width:480px){
@@ -430,14 +430,14 @@ html .cd_footer :is(b,.cd_eyebrow),
 html .cd_menu .cd_btn, html .cd_dock .cd_btn, html .cd_nav .cd_line{font-weight: 500;}
 html .hs_box .cd_btn i, html .cd_btn i{font-weight: inherit;}
 /* 宋體只載 400／600：原本 700 的地方統一 600；黑體小字 700 → 500 */
-html .hs_box :is(.fxzc_cap h5,.fxtm_list h5,.fxdt > summary,.fxmg_btn span){font-weight: 600;}
+html .hs_box :is(.fxzc_cap :is(h3,h5),.fxtm_list :is(h3,h5),.fxdt > summary,.fxmg_btn span){font-weight: 600;}
 html .hs_box :is(.cdi_k01 small,.cdi_k01 small span,.cdg_d02 span){font-weight: 500;}
 
 /* ===== 2026-12-14 修改清單 ===== */
 /* A：LINE 分流、合作夥伴 */
 .cd_footer_ctas{display: flex;flex-wrap: wrap;gap: 8px 32px;}
 .hs_box .cd_partners{margin-top: 18px;font-size: var(--f14);opacity: .85;line-height: 1.7;}
-.hs_box .cd_partners b{display: block;font-size: var(--f12);letter-spacing: .12em;opacity: .7;font-weight: 500;}
+.hs_box .cd_partners b{display: block;font-size: 14px;letter-spacing: .12em;opacity: .85;font-weight: 500;}
 .cda_c_partner{display: flex;flex-wrap: wrap;align-items: end;justify-content: center;text-align: center;gap: 16px 32px;margin-top: 32px;}
 /* B5：潛過的海卡片在觸控裝置直接顯示標題 */
 @media (hover: none), (max-width: 768px){
@@ -499,7 +499,7 @@ html .hs_box :is(.cdi_k01 small,.cdi_k01 small span,.cdg_d02 span){font-weight: 
 .cd_cfacts{display: flex;align-items: stretch;margin: 4px 0 12px;}
 .cd_cfacts > div{display: flex;flex-direction: column-reverse;padding: 0 24px;border-left: 1px solid color-mix(in srgb, currentColor 30%, transparent);}
 .cd_cfacts > div:first-child{padding-left: 0;border-left: 0;}
-.hs_box .cd_cfacts dt{font-size: 12px;letter-spacing: .15em;opacity: .65;line-height: 1.4;}
+.hs_box .cd_cfacts dt{font-size: 14px;letter-spacing: .15em;opacity: .85;line-height: 1.4;}
 .hs_box .cd_cfacts dd{margin: 0;font-family: var(--Seriffont);font-size: 34px;font-weight: 600;line-height: 1.1;}
 @media (max-width: 576px){
     .cd_cfacts > div{padding: 0 18px;}
@@ -577,3 +577,46 @@ html .hs_box :is(.cdi_k01 small,.cdi_k01 small span,.cdg_d02 span){font-weight: 
 /* 開團頁：資訊表下的 LINE 按鈕 */
 .trip_c_cta{margin-top: 24px;}
 .hs_box .cd_steps_n{background: var(--color-Sub);color: #0e171c;}
+
+/* =========================================================
+   2026-12-15 ui-ux-pro-max 檢查後的修正
+   ========================================================= */
+/* 只給讀屏軟體看的標題 */
+.cd_sr{position: absolute !important;width: 1px;height: 1px;margin: -1px;padding: 0;overflow: hidden;clip: rect(0 0 0 0);white-space: nowrap;border: 0;}
+/* 1. 小標（含英文副標）跟著所在區塊的字色，不再用海藍色疊在海藍背景上 */
+.hs_box .cd_eyebrow, .hs_box .cd_deep .cd_eyebrow, .hs_box .cd_panel .cd_eyebrow, .hs_box :is(.cdi_c,.cdi_f) .cd_eyebrow{color: inherit;opacity: .85;font-size: 14px;letter-spacing: .06em;}
+.hs_box .cd_eyebrow i{color: inherit;}
+/* 2. 深度計文字不小於 12px */
+.cd_gauge{font-size: 12px;}
+.cd_gauge_read small, .cd_gauge_read small[data-gauge="p"]{font-size: 12px;opacity: .85;}
+/* 3. 手機：文字連結、頁尾連結、Logo 點擊範圍至少 44px */
+@media (max-width: 768px){
+    .hs_box :is(.cdi_a_next,.cdi_c_more,.cdp_trip){display: inline-flex;align-items: center;min-height: 44px;border-bottom: 0;padding: 0;text-decoration: underline;text-underline-offset: 5px;}
+    .cd_footer_grid a{padding: 10px 0;}
+    .cd_footer_grid .cd_footer_id{padding: 10px 0;}
+    .cd_logo{min-height: 44px;}
+}
+/* 4. 白底卡片上的灰字不要再疊透明 */
+.hs_box .cdt_card p{opacity: 1;}
+.hs_box .cdt_info dt{opacity: .8;}
+/* 5. 小字最小 14px、透明度不低於 .85（狀態標籤 13px） */
+.hs_box .cd_note{font-size: 14px;opacity: .85;}
+.hs_box .cdt_info :is(dt,dd){font-size: 14px;}
+.hs_box .cdp_meta small{font-size: 14px;opacity: .85;}
+.hs_box .trip_ask{font-size: 14px;opacity: .85;}
+.hs_box .trip_log dt{font-size: 14px;opacity: .8;}
+.hs_box .cd_st{font-size: 13px;}
+.cd_footer_base span{font-size: 14px;}
+.cd_footer_grid{font-size: 15px;}
+.cd_footer_grid b{font-size: 14px;}
+/* 7. 關於頁地名英文：小字黑體，不用斜體 */
+.hs_box .cda_f01 .cda_f_en, .hs_box .cda_f01 .cda_f_nolink .cda_f_en{font-family: var(--Sansfont);font-style: normal;font-weight: 400;font-size: var(--f15);letter-spacing: .04em;opacity: .75;}
+/* 5b. 其他殘留小字 */
+.cd_eyebrow{font-size: 14px;}
+.cd_next small{font-size: 12px;}
+.cd_nav .cd_sub a{font-size: 14px;}
+.hs_box .cdt_go, .hs_box .cdp_open{font-size: 14px;}
+@media (max-width: 768px){
+    .hs_box .cdi_f .fxzc_cap small{font-size: 14px;}
+    .cd_burger, .cd_header .cd_burger{min-height: 44px;}
+}

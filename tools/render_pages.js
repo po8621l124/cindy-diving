@@ -66,7 +66,7 @@ const ASK = '請用 LINE 詢問';
 const TBD = '待補';   // 開團頁上還沒有資料的欄位
 /* 開團卡片：首頁、潛旅頁、開團頁「其他開團」共用 */
 const tripCard = (t, sizes, ask = ASK) => `
-					<li class="cdt_card" data-k="open ${t.region}"><a href="${tripFile(t)}"><figure class="cd_ph">${img(t.cover, sizes)}<span class="cdt_go">看這一團 →</span></figure>${tripStatus(t)} <span class="cd_st">${tripRegion(t)}</span>${(t.tags || []).map(x => ` <span class="cd_st is-tag">${x}</span>`).join('')}<h3>${tripName(t)}<i class="ser ita">${t.en}</i></h3><p class="cdt_when">${t.date}${t.days ? '・' + t.days : ''}</p><dl class="cdt_info"><div><dt>適合</dt><dd>${t.fitShort || ask}</dd></div><div><dt>費用</dt><dd>${ask}</dd></div></dl></a></li>`;
+					<li class="cdt_card" data-k="open ${t.region}"><a href="${tripFile(t)}"><figure class="cd_ph">${img(t.cover, sizes)}<span class="cdt_go">看這一團 →</span></figure>${tripStatus(t)} <span class="cd_st">${tripRegion(t)}</span>${(t.tags || []).map(x => ` <span class="cd_st is-tag">${x}</span>`).join('')}<h3>${tripName(t)}</h3><p class="cdt_when">${t.date}${t.days ? '・' + t.days : ''}</p><dl class="cdt_info"><div><dt>適合</dt><dd>${t.fitShort || ask}</dd></div><div><dt>費用</dt><dd>${ask}</dd></div></dl></a></li>`;
 const STEPS = `<ol class="cd_steps">
 					<li data-animate-in="up"><span class="cd_steps_n">1</span><h3>LINE 選一團</h3><p>加入官方 LINE（@lilobubble），告訴我們你想去哪一團。</p></li>
 					<li data-animate-in="up"><span class="cd_steps_n">2</span><h3>確認證照和名額</h3><p>請告訴我們你的證照等級、潛過幾次、最近一次潛水是什麼時候。</p></li>
@@ -235,7 +235,7 @@ const galCard = (a, i, withTrip = false) => {
     const pic = (it, cls, lazy) => { const n = galName(it), [w, h] = GAL_SIZES[n]; return `<img class="${cls}" src="${G}480/${n}.webp"${w >= 960 && cls === 'cdp_front' ? ` srcset="${G}480/${n}.webp 480w, ${G}960/${n}.webp 960w" sizes="(max-width: 768px) 46vw, 24vw"` : ''} width="${w}" height="${h}"${lazy ? ' loading="lazy"' : ''} decoding="async" alt="">`; };
     const [first, ...rest] = a.items, lazy = i > 3;
     const backs = rest.slice(0, 2).map((it, k) => pic(it, 'cdp_back cdp_b' + (k + 1), true)).reverse().join('');
-    return `<li class="cdp_card"${withTrip ? ` id="album-${a.id}"` : ''} data-animate-in="up" style="--sf_delay:${(i % 4) * 0.08}s"><a class="fxlb cdp_cover" href="${G}${galName(first)}.webp" data-group="${a.id}" data-caption="${galCap(first, a)}" aria-label="打開相簿：${a.name}（${a.items.length} 張）"><span class="cdp_stack" aria-hidden="true">${backs}${pic(first, 'cdp_front', lazy)}<i class="cdp_count">${a.items.length}</i></span><span class="cdp_meta"><span class="cdp_name">${a.name}</span><span class="cdp_en ser ita">${a.en}</span><small>${a.items.length} 張・${galRange(a)}</small><b class="cdp_open">看相簿 →</b></span></a>${rest.map(it => `<a class="fxlb" hidden href="${G}${galName(it)}.webp" data-group="${a.id}" data-caption="${galCap(it, a)}"></a>`).join('')}${trip ? `<a class="cdp_trip" href="${tripFile(trip)}" aria-label="看這趟開團：${tripName(trip)}">看這趟開團 →</a>` : ''}</li>`;
+    return `<li class="cdp_card"${withTrip ? ` id="album-${a.id}"` : ''} data-animate-in="up" style="--sf_delay:${(i % 4) * 0.08}s"><a class="fxlb cdp_cover" href="${G}${galName(first)}.webp" data-group="${a.id}" data-caption="${galCap(first, a)}" aria-label="打開相簿：${a.name}（${a.items.length} 張）"><span class="cdp_stack" aria-hidden="true">${backs}${pic(first, 'cdp_front', lazy)}<i class="cdp_count">${a.items.length}</i></span><span class="cdp_meta"><span class="cdp_name">${a.name}</span><small>${a.items.length} 張・${galRange(a)}</small><b class="cdp_open">看相簿 →</b></span></a>${rest.map(it => `<a class="fxlb" hidden href="${G}${galName(it)}.webp" data-group="${a.id}" data-caption="${galCap(it, a)}"></a>`).join('')}${trip ? `<a class="cdp_trip" href="${tripFile(trip)}" aria-label="看這趟開團：${tripName(trip)}">看這趟開團 →</a>` : ''}</li>`;
 };
 /* ================= 首頁 ================= */
 /* 前導動畫：從 40 m 浮上水面（只在首頁、每次開啟網站播一次；cd_common.js 控制） */
@@ -278,15 +278,15 @@ const index = {
 			<figure class="cdi_a01_r cd_ph" data-animate-in="fadeIn">${img('c_gi_wreck', '(max-width: 768px) 90vw, 560px', '', ' alt="水肺潛水員背著氣瓶，下潛到綠島飛馬號沉船" fetchpriority="high" loading="eager"').replace(' alt="" ', ' ')}<figcaption>綠島・飛馬號沉船</figcaption></figure>
 		</div>
 		<nav class="cd_wrap cdi_a02" aria-label="從這裡開始">
-			<a href="trips.html"><small>01</small><b>跟團去潛水</b><span>2027 國內外開團</span><i>→</i></a>
-			<a href="course.html"><small>02</small><b>第一次潛水／考證照</b><span>綠島體驗潛水、OW、AOW</span><i>→</i></a>
-			<a href="about.html"><small>03</small><b>認識 Cindy</b><span>PADI 水肺潛水教練</span><i>→</i></a>
+			<a href="trips.html"><b>跟團去潛水</b><span>2027 國內外開團</span><i>→</i></a>
+			<a href="course.html"><b>第一次潛水／考證照</b><span>綠島體驗潛水、OW、AOW</span><i>→</i></a>
+			<a href="about.html"><b>認識 Cindy</b><span>PADI 水肺潛水教練</span><i>→</i></a>
 		</nav>
 	</section>
 
 	<section class="cd_sec cdi_e" id="cdi_e" data-name="2027 開團">
 		<div class="cd_wrap">
-			<div class="cd_eyebrow" data-animate-in="left"><i>(01)</i>開團中</div>
+			<div class="cd_eyebrow" data-animate-in="left">開團中</div>
 			<h2 class="cd_h2" data-animate-in="left">2027 開團中的國內外潛旅</h2>
 			<p class="cd_note">日期來自 Cindy 的 IG 貼文；行程、費用、名額請用 <a href="${LINE}" ${ext}>LINE 詢問</a>。點卡片看每一團。</p>
 			<ul class="cdt_b01 cdi_e02">${TRIP_LIST.map(t => tripCard(t, '(max-width: 768px) 92vw, 46vw')).join('')}
@@ -296,7 +296,7 @@ const index = {
 
 	<section class="cd_sec cdi_g" data-name="怎麼報名">
 		<div class="cd_wrap">
-			<div class="cd_eyebrow" data-animate-in="left"><i>(02)</i>怎麼報名</div>
+			<div class="cd_eyebrow" data-animate-in="left">怎麼報名</div>
 			<h2 class="cd_h2" data-animate-in="left">三個步驟，就能出發</h2>
 			${STEPS}
 			<p class="cdi_g_svc" data-animate-in="up"><b>從報名到回國都包辦</b><span>國內外潛旅</span><span>客製化行程</span><span>中英文服務</span><span>水下攝影</span><span>代訂交通住宿</span></p>
@@ -307,15 +307,15 @@ const index = {
 
 	<section class="cd_sec cdi_f fxzc_a" data-name="潛過的海">
 		<div class="cd_wrap">
-			<div class="cd_eyebrow" data-animate-in="left"><i>(03)</i>潛過的海</div>
+			<div class="cd_eyebrow" data-animate-in="left">潛過的海</div>
 			<h2 class="cd_h2" data-animate-in="left">去過，也會再帶你去的海</h2>
 			<ul class="fxzc_a01 cdi_f_track" aria-label="潛過的海（自動輪播，滑鼠移上去會暫停）">
-				<li><a href="gallery.html#album-underwater">${img('c_manta', '(max-width: 480px) 80vw, (max-width: 1024px) 42vw, 24vw')}<div class="fxzc_cap"><small>Daughter of the sea・2026/08</small><h5>和魟魚群一起</h5></div></a></li>
-				<li><a href="trip-penghu.html">${img('c_lilo_wreck', '(max-width: 480px) 80vw, (max-width: 1024px) 42vw, 24vw')}<div class="fxzc_cap"><small>Penghu・2026/08</small><h5>沉船「里洛泡泡號」</h5></div></a></li>
-				<li><a href="gallery.html#album-philippines">${img('c_panglao', '(max-width: 480px) 80vw, (max-width: 1024px) 42vw, 24vw')}<div class="fxzc_cap"><small>Panglao, Bohol・2026/04</small><h5>薄荷島<wbr>岩壁自由潛</h5></div></a></li>
-				<li><a href="trip-mama.html">${img('c_jacks', '(max-width: 480px) 80vw, (max-width: 1024px) 42vw, 24vw')}<div class="fxzc_cap"><small>Philippines・2026/04</small><h5>傑克魚風暴</h5></div></a></li>
-				<li><a href="trip-maldives.html">${img('c_maldives_sand', '(max-width: 480px) 80vw, (max-width: 1024px) 42vw, 24vw')}<div class="fxzc_cap"><small>Central Maldives・2025/11</small><h5>中馬爾地夫<wbr>護士鯊</h5></div></a></li>
-				<li><a href="gallery.html#album-taiwan">${img('c_gi_wreck', '(max-width: 480px) 80vw, (max-width: 1024px) 42vw, 24vw')}<div class="fxzc_cap"><small>Green Island</small><h5>綠島<wbr>飛馬號沉船</h5></div></a></li>
+				<li><a href="gallery.html#album-underwater">${img('c_manta', '(max-width: 480px) 80vw, (max-width: 1024px) 42vw, 24vw')}<div class="fxzc_cap"><small>Daughter of the sea・2026/08</small><h3>和魟魚群一起</h3></div></a></li>
+				<li><a href="trip-penghu.html">${img('c_lilo_wreck', '(max-width: 480px) 80vw, (max-width: 1024px) 42vw, 24vw')}<div class="fxzc_cap"><small>Penghu・2026/08</small><h3>沉船「里洛泡泡號」</h3></div></a></li>
+				<li><a href="gallery.html#album-philippines">${img('c_panglao', '(max-width: 480px) 80vw, (max-width: 1024px) 42vw, 24vw')}<div class="fxzc_cap"><small>Panglao, Bohol・2026/04</small><h3>薄荷島<wbr>岩壁自由潛</h3></div></a></li>
+				<li><a href="trip-mama.html">${img('c_jacks', '(max-width: 480px) 80vw, (max-width: 1024px) 42vw, 24vw')}<div class="fxzc_cap"><small>Philippines・2026/04</small><h3>傑克魚風暴</h3></div></a></li>
+				<li><a href="trip-maldives.html">${img('c_maldives_sand', '(max-width: 480px) 80vw, (max-width: 1024px) 42vw, 24vw')}<div class="fxzc_cap"><small>Central Maldives・2025/11</small><h3>中馬爾地夫<wbr>護士鯊</h3></div></a></li>
+				<li><a href="gallery.html#album-taiwan">${img('c_gi_wreck', '(max-width: 480px) 80vw, (max-width: 1024px) 42vw, 24vw')}<div class="fxzc_cap"><small>Green Island</small><h3>綠島<wbr>飛馬號沉船</h3></div></a></li>
 			</ul>
 			<div class="cdi_f_nav"><button type="button" class="cdi_f_prev" aria-label="上一張">←</button><button type="button" class="cdi_f_next" aria-label="下一張">→</button></div>
 		</div>
@@ -323,7 +323,7 @@ const index = {
 
 	<section class="cd_sec cdi_c fxtf_a" data-name="關於 Cindy">
 		<div class="cd_wrap">
-			<div class="cd_eyebrow"><i>(04)</i>關於 Cindy</div>
+			<div class="cd_eyebrow">關於 Cindy</div>
 			<p class="fxtf_text">本來應該披上白袍成為醫生，但從小熱愛野生動物保育的我，選了一條截然不同的路。2021 年在綠島生根，2022 年成為 PADI 水肺潛水教練。如何安全地把每個學生交給大海，是我念茲在茲的事。</p>
 			<a class="cdi_c_more" href="about.html">認識 Cindy →</a><a class="cdi_c_more" href="${IG_C}" ${ext}>IG @cozycindyyy ↗</a>
 		</div>
@@ -333,10 +333,10 @@ const index = {
 		<div class="cd_wrap">
 			<h2 class="cd_h2 cdi_sub_h" data-animate-in="left">這些年，她在海裡累積的</h2>
 			<ul class="fxcu_a01">
-				<li data-animate-in="up"><div class="cdi_j_n"><b class="fxcu_num" data-to="4" data-suffix="+">4+</b><small>年</small></div><h5>PADI 教練</h5><p>2022 年成為 PADI 水肺潛水教練，2021 年起在綠島生根。</p></li>
-				<li data-animate-in="up"><div class="cdi_j_n"><b class="fxcu_num" data-to="6" data-suffix="+">6+</b><small>個</small></div><h5>潛水國家</h5><p>菲律賓、馬來西亞（西巴丹）、馬爾地夫、墨西哥、帛琉、印尼…</p></li>
-				<li data-animate-in="up"><div class="cdi_j_n"><b class="fxcu_num" data-to="2">2</b><small>季</small></div><h5>節目主持</h5><p>全英文潛水節目《Let's Go Diving》。</p></li>
-				<li data-animate-in="up"><div class="cdi_j_n"><b class="fxcu_num" data-to="3">3</b><small>個</small></div><h5>品牌大使</h5><p>TRUDIVE、INSTA360、CREST。</p></li>
+				<li data-animate-in="up"><div class="cdi_j_n"><b class="fxcu_num" data-to="4" data-suffix="+">4+</b><small>年</small></div><h3>PADI 教練</h3><p>2022 年成為 PADI 水肺潛水教練，2021 年起在綠島生根。</p></li>
+				<li data-animate-in="up"><div class="cdi_j_n"><b class="fxcu_num" data-to="6" data-suffix="+">6+</b><small>個</small></div><h3>潛水國家</h3><p>菲律賓、馬來西亞（西巴丹）、馬爾地夫、墨西哥、帛琉、印尼…</p></li>
+				<li data-animate-in="up"><div class="cdi_j_n"><b class="fxcu_num" data-to="2">2</b><small>季</small></div><h3>節目主持</h3><p>全英文潛水節目《Let's Go Diving》。</p></li>
+				<li data-animate-in="up"><div class="cdi_j_n"><b class="fxcu_num" data-to="3">3</b><small>個</small></div><h3>品牌大使</h3><p>TRUDIVE、INSTA360、CREST。</p></li>
 			</ul>
 		</div>
 	</section>
@@ -376,7 +376,7 @@ const index = {
 
 	<section class="cd_sec cdi_l cd_deep" data-name="綠島課程">
 		<div class="cd_wrap">
-			<div class="cd_eyebrow" data-animate-in="left"><i>(05)</i>也在綠島教潛水</div>
+			<div class="cd_eyebrow" data-animate-in="left">也在綠島教潛水</div>
 			<h2 class="cd_h2" data-animate-in="left"><span class="cd_s">想先考證照，</span><span class="cd_s">可以來綠島</span></h2>
 			<p class="cdi_l_lede" data-animate-in="up">每年 3–10 月在綠島。潛到那個深度，那堂課就會亮起來。</p>
 			${coursesHTML('cdi_course', false)}
@@ -388,7 +388,7 @@ const index = {
 		<div class="cd_wrap">
 			<div class="cdi_n_head">
 				<div>
-					<div class="cd_eyebrow" data-animate-in="left"><i>(06)</i>海裡的紀錄</div>
+					<div class="cd_eyebrow" data-animate-in="left">海裡的紀錄</div>
 					<h2 class="cd_h2" data-animate-in="left">每一片海，都收在相簿裡</h2>
 				</div>
 				<div class="cd_acts" data-animate-in="right"><a class="cd_btn is-ghost" href="gallery.html">看全部 ${GAL.albums.length} 本相簿<i>→</i></a><a class="cd_btn is-ghost" href="${IG_C}" ${ext}>在 IG 看更多<i>↗</i></a></div>
@@ -425,9 +425,10 @@ const trips = {
 	<section class="cd_sec cdt_b" data-name="所有潛旅">
 		<div class="cd_wrap">
 			<div class="cd_panel" data-animate-in="up">
+				<h2 class="cd_sr">所有潛旅</h2>
 				<div class="cdt_chips" role="group" aria-label="篩選潛旅"><button class="cdt_chip is-on" type="button" data-f="all" aria-pressed="true">全部</button><button class="cdt_chip" type="button" data-f="open" aria-pressed="false">2027 開團</button><button class="cdt_chip" type="button" data-f="back" aria-pressed="false">已回來</button><button class="cdt_chip" type="button" data-f="domestic" aria-pressed="false">國內</button><button class="cdt_chip" type="button" data-f="abroad" aria-pressed="false">國外</button></div>
 				<ul class="cdt_b01">${TRIP_LIST.map(t => tripCard(t, '(max-width: 768px) 90vw, (max-width: 1024px) 45vw, 30vw')).join('')}${CARDS.map(c => `
-					<li class="cdt_card" data-k="${c[0]} abroad"><a href="${c[6]}"${c[6].startsWith('http') ? ' ' + ext : ''}><figure class="cd_ph">${img(c[1], '(max-width: 768px) 90vw, (max-width: 1024px) 45vw, 30vw')}<span class="cdt_go">${c[6].startsWith('http') ? '看 IG 貼文 ↗' : '看相簿 →'}</span></figure><span class="cd_st">${c[2]}</span><h3>${c[3]}<i class="ser ita">${c[4]}</i></h3><p>${c[5]}</p></a></li>`).join('')}
+					<li class="cdt_card" data-k="${c[0]} abroad"><a href="${c[6]}"${c[6].startsWith('http') ? ' ' + ext : ''}><figure class="cd_ph">${img(c[1], '(max-width: 768px) 90vw, (max-width: 1024px) 45vw, 30vw')}<span class="cdt_go">${c[6].startsWith('http') ? '看 IG 貼文 ↗' : '看相簿 →'}</span></figure><span class="cd_st">${c[2]}</span><h3>${c[3]}</h3><p>${c[5]}</p></a></li>`).join('')}
 				</ul>
 				<div class="cd_ctarow"><p>沒看到想去的地方？告訴 Cindy 你想潛哪裡，可以客製化行程。</p><a class="cd_btn is-ghost" href="${LINE}" ${ext}>官方 LINE 詢問潛旅<i>↗</i></a></div>
 			</div>
@@ -516,11 +517,11 @@ const about = {
 			<h2 class="cd_h2" data-animate-in="left">從綠島開始</h2>
 			<ol class="fxtm_list">
 				<i class="fxtm_line" aria-hidden="true"><i></i></i>
-				<li><b>2021</b><div><h5>開始在綠島生根</h5><p>搬到綠島，開始每天下水的生活。</p></div></li>
-				<li><b>2022</b><div><h5>成為 PADI 水肺潛水教練</h5><p>開始教學生，把每個學生安全地交給大海。</p></div></li>
-				<li><b>2024</b><div><h5>《Let's Go Diving》第一季女主持人</h5><p>擔任全英文潛水節目的女主持人。</p></div></li>
-				<li><b>2025</b><div><h5>三個品牌的大使</h5><p>擔任 INSTA360 推廣大使、TRUDIVE 品牌大使、CREST 品牌大使；同一年和 Dan 教練成立里洛泡泡基地。</p></div></li>
-				<li><b>2026</b><div><h5>《Let's Go Diving》第二季女主持人</h5><p>再次擔任全英文潛水節目的女主持人。</p></div></li>
+				<li><b>2021</b><div><h3>開始在綠島生根</h3><p>搬到綠島，開始每天下水的生活。</p></div></li>
+				<li><b>2022</b><div><h3>成為 PADI 水肺潛水教練</h3><p>開始教學生，把每個學生安全地交給大海。</p></div></li>
+				<li><b>2024</b><div><h3>《Let's Go Diving》第一季女主持人</h3><p>擔任全英文潛水節目的女主持人。</p></div></li>
+				<li><b>2025</b><div><h3>三個品牌的大使</h3><p>擔任 INSTA360 推廣大使、TRUDIVE 品牌大使、CREST 品牌大使；同一年和 Dan 教練成立里洛泡泡基地。</p></div></li>
+				<li><b>2026</b><div><h3>《Let's Go Diving》第二季女主持人</h3><p>再次擔任全英文潛水節目的女主持人。</p></div></li>
 			</ol>
 			<p class="cda_c_note" data-animate-in="up">期間旅行至菲律賓（薄荷島、媽媽島、PG 島）、馬來西亞（西巴丹）、馬爾地夫、墨西哥、帛琉⋯等地，只為帶給學生更棒的潛旅體驗。</p>
 			<div class="cda_c_partner" data-animate-in="up">${PARTNERS}<a class="cd_btn is-ghost" href="${IG_C}" ${ext}>IG 合作洽詢 @cozycindyyy<i>↗</i></a></div>
@@ -562,12 +563,12 @@ const about = {
 			<div class="cd_eyebrow" data-animate-in="left">潛過的海</div>
 			<h2 class="cd_h2" data-animate-in="left">去過，也會再帶你去</h2>
 			<ul class="cda_f01">
-				<li><a href="trip-mama.html">菲律賓<span class="ser ita">Bohol・Malapascua・Puerto Galera</span></a></li>
-				<li><a href="trip-komodo.html">印尼<span class="ser ita">Bali・Komodo</span></a></li>
-				<li><a href="trip-maldives.html">馬爾地夫<span class="ser ita">Maldives</span></a></li>
-				<li><span class="cda_f_nolink">馬來西亞<span class="ser ita">Sipadan</span></span></li>
-				<li><a href="gallery.html#album-other">墨西哥・帛琉<span class="ser ita">Mexico・Palau</span></a></li>
-				<li><a href="trip-penghu.html">綠島・澎湖<span class="ser ita">Taiwan</span></a></li>
+				<li><a href="trip-mama.html">菲律賓<span class="cda_f_en">Bohol・Malapascua・Puerto Galera</span></a></li>
+				<li><a href="trip-komodo.html">印尼<span class="cda_f_en">Bali・Komodo</span></a></li>
+				<li><a href="trip-maldives.html">馬爾地夫<span class="cda_f_en">Maldives</span></a></li>
+				<li><span class="cda_f_nolink">馬來西亞<span class="cda_f_en">Sipadan</span></span></li>
+				<li><a href="gallery.html#album-other">墨西哥・帛琉<span class="cda_f_en">Mexico・Palau</span></a></li>
+				<li><a href="trip-penghu.html">綠島・澎湖<span class="cda_f_en">Taiwan</span></a></li>
 			</ul>
 		</div>
 	</section>`

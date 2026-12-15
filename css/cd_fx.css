@@ -62,7 +62,7 @@
 .fxcu_a01 i{display:grid;place-items:center;width:54px;height:54px;border-radius:16px;background:var(--fx-soft);color:var(--fx-accent)}
 .fxcu_a01 i svg{width:28px;height:28px}
 .hs_box .fxcu_a01 b{display:block;margin-top:22px;font-size:var(--f50,clamp(2.08rem,4.2vw,3.13rem));font-weight:700;letter-spacing:.02em;line-height:1.1;color:var(--fx-ink);font-variant-numeric:tabular-nums}
-.hs_box .fxcu_a01 h5{margin-top:6px;font-size:var(--f18);font-weight:700}
+.hs_box .fxcu_a01 :is(h3,h5){margin-top:6px;font-size:var(--f18);font-weight:700}
 .hs_box .fxcu_a01 p{margin-top:10px;padding-top:14px;border-top:1px solid var(--fx-line);font-size:var(--f15);color:var(--fx-muted)}
 @media (max-width:768px){ .fxcu_a01{grid-template-columns:1fr} }
 /* @end:countup */
@@ -117,7 +117,7 @@
 .fxzc_cap{position:absolute;inset:auto 0 0;padding:60px 24px 22px;background:linear-gradient(transparent,rgb(21 20 27 / .78));transform:translateY(30%);opacity:0;transition:transform .6s var(--fx-ease),opacity .4s}
 .fxzc_a01 a:is(:hover,:focus-visible) .fxzc_cap{transform:none;opacity:1}
 .hs_box .fxzc_cap small{font-size:var(--f14);color:#ffd2c4}
-.hs_box .fxzc_cap h5{margin-top:4px;font-size:var(--f24);font-weight:700;color:#fff}
+.hs_box .fxzc_cap :is(h3,h5){margin-top:4px;font-size:var(--f24);font-weight:700;color:#fff}
 @media (hover:none){ .fxzc_cap{transform:none;opacity:1} }
 @media (max-width:768px){ .fxzc_a01{grid-template-columns:1fr} }
 /* @end:zoom-caption */
@@ -135,7 +135,7 @@
 .fxtm_list li:nth-of-type(even) b{order:2;text-align:left}
 .fxtm_list li:nth-of-type(even) > div{transform:translateX(-20px)}
 .fxtm_list li.on:nth-of-type(even) > div{transform:none}
-.hs_box .fxtm_list h5{font-size:var(--f22);font-weight:700}
+.hs_box .fxtm_list :is(h3,h5){font-size:var(--f22);font-weight:700}
 .hs_box .fxtm_list p{margin-top:8px;line-height:1.8;color:var(--fx-muted)}
 @media (max-width:768px){
     .fxtm_line{left:8px}
@@ -192,7 +192,7 @@
 /* 數字計數：放在深水區，卡片改成透明框線 */
 .hs_box .cd_deep .fxcu_a01 li{background:transparent;box-shadow:none;border-top:1px solid #fafaf733;border-radius:0;padding:24px 0 0}
 .hs_box .cd_deep .fxcu_a01 b{font-family:var(--Instfont);font-weight:400;font-style:italic;font-size:var(--f96);color:var(--color-Sub)}
-.hs_box .cd_deep .fxcu_a01 h5{font-family:var(--Seriffont);font-size:var(--f20);font-weight:600}
+.hs_box .cd_deep .fxcu_a01 :is(h3,h5){font-family:var(--Seriffont);font-size:var(--f20);font-weight:600}
 .hs_box .cd_deep .fxcu_a01 p{border-top:0;padding-top:0;color:inherit;opacity:.72}
 .hs_box .fxcu_a01{grid-template-columns:repeat(4,1fr)}
 /* 逐行浮現、捲動上色：用襯線字 */
@@ -209,10 +209,10 @@
 .fxzc_a01{grid-template-columns:repeat(4,1fr)}
 .fxzc_a01 img{aspect-ratio:3/4}
 .hs_box .fxzc_cap small{color:var(--color-Sub)}
-.hs_box .fxzc_cap h5{font-family:var(--Seriffont)}
+.hs_box .fxzc_cap :is(h3,h5){font-family:var(--Seriffont)}
 /* 時間軸 */
 .hs_box .fxtm_list b{font-family:var(--Instfont);font-weight:400;font-style:italic;color:#0e171c40}
-.hs_box .fxtm_list h5{font-family:var(--Seriffont)}
+.hs_box .fxtm_list :is(h3,h5){font-family:var(--Seriffont)}
 /* 回到頂部 */
 .fxbt_btn{background:#fafaf7;color:#0e171c}
 .fxbt_ring{stroke:#356f83}
