@@ -16,7 +16,6 @@
 .hs_box .cda_c .fxtm_list li > div{color: var(--colorText);}
 
 /* d 教學理念 */
-.cda_d .cd_wrap{max-width: 1100px;}
 
 /* e 里洛泡泡基地 */
 .hs_box .cda_e_lede{max-width: 40em;margin-top: 18px;opacity: .85;}
@@ -35,15 +34,11 @@
 /* 個人經歷結尾、教學理念、品牌理念（文字依里洛泡泡基地 IG 圖卡） */
 .hs_box .cda_c_note{max-width: 36em;margin: 60px auto 0;text-align: center;font-family: var(--Seriffont);font-size: var(--f18);line-height: 1.9;color: inherit;opacity: .85;}
 .hs_box .cda_d_h{margin-bottom: 30px;}
-.cda_d01{display: grid;grid-template-columns: repeat(3,1fr);gap: 30px;margin-top: 70px;padding-top: 36px;border-top: 1px solid #fafaf733;}
-.hs_box .cda_d01 i{display: block;font: italic var(--f28)/1 var(--Instfont);color: var(--color-Sub);}
-.hs_box .cda_d01 h3{margin: 14px 0 8px;font-size: var(--f22);}
-.hs_box .cda_d01 p{opacity: .8;}
 .hs_box .cda_d_q{margin: 80px 0 0;padding-left: 24px;border-left: 2px solid var(--color-Sub);font-family: var(--Seriffont);font-size: var(--f28);font-weight: 600;line-height: 1.6;}
 .cda_e_val{max-width: 44em;margin-top: 26px;padding: 22px 26px;border: 1px solid #fafaf733;border-radius: 8px;background: #fafaf70d;}
 .hs_box .cda_e_val b{display: block;margin-bottom: 8px;font-size: var(--f14);letter-spacing: .1em;color: var(--color-Sub);}
 .hs_box .cda_e_val p{line-height: 1.9;}
-@media (max-width:768px){ .cda_d01{grid-template-columns: 1fr;gap: 24px;margin-top: 50px;} .hs_box .cda_d_q{margin-top: 56px;font-size: var(--f22);} .hs_box .cda_c_note{margin-top: 40px;text-align: left;} }
+@media (max-width:768px){ .hs_box .cda_d_q{margin-top: 56px;font-size: var(--f22);} .hs_box .cda_c_note{margin-top: 40px;text-align: left;} }
 /*Media Queries*/
 @media (max-width:1440px){}
 @media (max-width:1024px){}
@@ -78,3 +73,22 @@
 .hs_box .cda_f01 .cda_f_nolink{display: flex;justify-content: space-between;align-items: baseline;gap: 16px;padding: 16px 0;font-family: var(--Seriffont);font-weight: 600;font-size: var(--f48);opacity: 1;}
 .hs_box .cda_f01 .cda_f_nolink span{font-size: var(--f20);opacity: .7;}
 @media (max-width: 768px){ .hs_box .cda_f01 .cda_f_nolink{flex-direction: column;gap: 2px;} }
+
+/* d 教學理念（2026-12-15 改版）：左邊標題＋金句（捲動時黏住），右邊說明＋三個原則 */
+.cda_d02{display: grid;grid-template-columns: minmax(0,5fr) minmax(0,6fr);gap: clamp(40px,6vw,110px);align-items: start;}
+.cda_d02_l{position: sticky;top: 130px;}
+.hs_box .cda_d .cda_d_h{margin-bottom: 0;}
+.hs_box .cda_d .cda_d_lead{margin-top: 28px;font-size: var(--f28);line-height: 1.6;color: var(--color-Sub);}
+.hs_box .cda_d_intro{font-size: var(--f18);line-height: 1.9;opacity: .9;}
+.cda_d01{margin: 36px 0 0;padding: 0;list-style: none;border-top: 1px solid #fafaf733;}
+.cda_d01 li{display: grid;grid-template-columns: 9em minmax(0,1fr);gap: 24px;padding: 26px 0;border-bottom: 1px solid #fafaf733;}
+.hs_box .cda_d01 h3{margin: 0;font-size: var(--f20);line-height: 1.5;}
+.hs_box .cda_d01 p{margin: 0;line-height: 1.8;opacity: .85;}
+@media (max-width: 992px){
+    .cda_d02{grid-template-columns: 1fr;gap: 32px;}
+    .cda_d02_l{position: static;}
+}
+@media (max-width: 768px){
+    .cda_d01 li{grid-template-columns: 1fr;gap: 6px;padding: 20px 0;}
+    .hs_box .cda_d .cda_d_lead{margin-top: 20px;font-size: var(--f22);}
+}

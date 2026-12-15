@@ -528,16 +528,23 @@ const about = {
 		</div>
 	</section>
 
-	<section class="cd_sec cda_d cd_deep fxtf_a" data-name="教學理念">
+	<section class="cd_sec cda_d cd_deep" data-name="教學理念">
 		<div class="cd_wrap">
-			<div class="cd_eyebrow">教學理念</div>
-			<h2 class="cd_h2 cda_d_h">安全探索，快樂吸氣，溫柔守護</h2>
-			<p class="fxtf_text">「安全絕對是底線，那快樂就會是無限。」一切以安全為第一優先，一步步替學生建立心理素質、了解如何應對風險。我喜歡正面鼓勵，同時超級有耐心，畢竟每個人的步調本就不同。</p>
-			<ul class="cda_d01">
-				<li data-animate-in="up"><i>01</i><h3>站在學生的角度</h3><p>我會站在學生角度思考，用更簡單的方式幫助學生理解。</p></li>
-				<li data-animate-in="up"><i>02</i><h3>輕鬆但不隨便</h3><p>上課輕鬆但不隨便，標準嚴格但不困難。</p></li>
-				<li data-animate-in="up"><i>03</i><h3>不是一場考試</h3><p>學潛水時別把它當作一項考試，這個過程是在教你認識及保護大海。以這個心態學習時，一切就會變得很簡單。</p></li>
-			</ul>
+			<div class="cda_d02">
+				<div class="cda_d02_l">
+					<div class="cd_eyebrow">教學理念</div>
+					<h2 class="cd_h2 cda_d_h">安全探索，快樂吸氣，溫柔守護</h2>
+					<p class="cda_d_lead" data-animate-in="up">「安全絕對是底線，<br>那快樂就會是無限。」</p>
+				</div>
+				<div class="cda_d02_r">
+					<p class="cda_d_intro" data-animate-in="up">一切以安全為第一優先，一步步替學生建立心理素質、了解如何應對風險。我喜歡正面鼓勵，同時超級有耐心，畢竟每個人的步調本就不同。</p>
+					<ul class="cda_d01">
+						<li data-animate-in="up"><h3>站在學生的角度</h3><p>我會站在學生角度思考，用更簡單的方式幫助學生理解。</p></li>
+						<li data-animate-in="up"><h3>輕鬆但不隨便</h3><p>上課輕鬆但不隨便，標準嚴格但不困難。</p></li>
+						<li data-animate-in="up"><h3>不是一場考試</h3><p>學潛水時別把它當作一項考試，這個過程是在教你認識及保護大海。以這個心態學習時，一切就會變得很簡單。</p></li>
+					</ul>
+				</div>
+			</div>
 			<blockquote class="cda_d_q" data-animate-in="up">我相信潛水不只是一張執照，<br>更是開啟地球 70% <span style="white-space: nowrap">快樂能量的鑰匙！</span></blockquote>
 			<div class="cd_ctarow"><a class="cd_btn" href="trips.html">看 2027 開團<i>→</i></a></div>
 		</div>
