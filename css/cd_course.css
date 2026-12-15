@@ -57,3 +57,30 @@
 @media (max-width:380px){}
 /* 2026-12-14：左側泡泡的深度字跟右邊深度計數字不同，拿掉字只留泡泡 */
 .cdg_boyle span{display: none;}
+
+/* d 綠島潛點（2026-12-15 改版：沉船大卡＋兩組潛點卡） */
+.cdg_d01 > article{flex: 0 1 560px;}
+.cdg_wreck{display: grid;grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);gap: 0;margin-top: 70px;border: 1px solid #ffffff26;border-radius: 8px;overflow: hidden;background: #ffffff0d;}
+.cdg_wreck .cdg_d03{margin: 0;height: 100%;min-height: 300px;border-radius: 0;}
+.cdg_wreck .cdg_d03 img{width: 100%;height: 100%;object-fit: cover;}
+.cdg_wreck_t{padding: 40px 44px;align-self: center;}
+.hs_box .cdg_wreck h3{font-size: var(--f34);margin: 14px 0 14px;}
+.hs_box .cdg_wreck_t > p:last-child{opacity: .85;line-height: 1.8;}
+.cdg_site_tag{display: flex;flex-wrap: wrap;gap: 6px;margin: 0;}
+.hs_box .cdg_site_tag > span{font-size: 13px;line-height: 1;padding: 6px 10px;border: 1px solid #ffffff40;border-radius: 999px;white-space: nowrap;}
+.hs_box .cdg_site_tag > span:first-child{background: var(--color-Sub);border-color: var(--color-Sub);color: #0e171c;}
+.cdg_sites_g{margin-top: 60px;}
+.hs_box .cdg_sites_h{font-size: var(--f22);margin-bottom: 20px;padding-bottom: 14px;border-bottom: 1px solid #ffffff33;}
+.cdg_sites{display: grid;grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));gap: 16px;}
+.cdg_sites > li{padding: 24px 24px 26px;border: 1px solid #ffffff26;border-radius: 8px;background: #ffffff0d;transition: background .3s, border-color .3s;}
+.cdg_sites > li:hover{background: #ffffff17;border-color: #ffffff4d;}
+.hs_box .cdg_sites h4{font-size: var(--f22);margin: 16px 0 10px;font-weight: 600;}
+.hs_box .cdg_sites li > p:last-child{font-size: var(--f15);line-height: 1.75;opacity: .85;margin: 0;}
+.hs_box .cdg_sites_src{margin-top: 40px;max-width: 46em;}
+@media (max-width: 768px){
+    .cdg_wreck{grid-template-columns: 1fr;margin-top: 50px;}
+    .cdg_wreck .cdg_d03{min-height: 0;aspect-ratio: 4/3;}
+    .cdg_wreck_t{padding: 26px 22px 28px;}
+    .cdg_sites_g{margin-top: 44px;}
+    .cdg_sites > li{padding: 20px;}
+}
