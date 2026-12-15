@@ -92,3 +92,7 @@
     .cda_d01 li{grid-template-columns: 1fr;gap: 6px;padding: 20px 0;}
     .hs_box .cda_d .cda_d_lead{margin-top: 20px;font-size: var(--f22);}
 }
+/* 金句不斷行：一整句放一行，字級跟著左欄寬度縮放（19.6 ≈ 這句的字數＋標點、字距換算成字寬） */
+.cda_d02_l{container-type: inline-size;}
+.hs_box .cda_d .cda_d_lead{white-space: nowrap;font-size: min(var(--f28), 100cqi / 19.6);}
+@media (max-width: 768px){ .hs_box .cda_d .cda_d_lead{font-size: min(var(--f22), 100cqi / 19.6);} }

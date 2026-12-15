@@ -534,7 +534,7 @@ const about = {
 				<div class="cda_d02_l">
 					<div class="cd_eyebrow">教學理念</div>
 					<h2 class="cd_h2 cda_d_h">安全探索，快樂吸氣，溫柔守護</h2>
-					<p class="cda_d_lead" data-animate-in="up">「安全絕對是底線，<br>那快樂就會是無限。」</p>
+					<p class="cda_d_lead" data-nowbr data-animate-in="up">「安全絕對是底線，那快樂就會是無限。」</p>
 				</div>
 				<div class="cda_d02_r">
 					<p class="cda_d_intro" data-animate-in="up">一切以安全為第一優先，一步步替學生建立心理素質、了解如何應對風險。我喜歡正面鼓勵，同時超級有耐心，畢竟每個人的步調本就不同。</p>
@@ -739,14 +739,16 @@ function wbrText(text) {
     return out;
 }
 function addWordBreaks(block) {
-    let skip = 0;
+    let skip = 0, nowbr = null;                    // 加了 data-nowbr 的元素（例如不能斷行的金句）整段不插 <wbr>
     return block.split(/(<[^>]+>)/).map(tok => {
         if (tok.startsWith('<')) {
             if (/^<(h[1-6]|script|style|textarea|title)[\s>]/i.test(tok)) skip++;
             else if (/^<\/(h[1-6]|script|style|textarea|title)>/i.test(tok)) skip = Math.max(0, skip - 1);
+            if (!nowbr && /\sdata-nowbr[\s>=]/.test(tok)) nowbr = tok.match(/^<(\w+)/)[1];
+            else if (nowbr && tok === '</' + nowbr + '>') nowbr = null;
             return tok;
         }
-        return skip ? tok : wbrText(tok);
+        return skip || nowbr ? tok : wbrText(tok);
     }).join('');
 }
 
