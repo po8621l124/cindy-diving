@@ -310,12 +310,12 @@ const index = {
 			<div class="cd_eyebrow" data-animate-in="left">潛過的海</div>
 			<h2 class="cd_h2" data-animate-in="left">去過，也會再帶你去的海</h2>
 			<ul class="fxzc_a01 cdi_f_track" aria-label="潛過的海（自動輪播，滑鼠移上去會暫停）">
-				<li><a href="gallery.html#album-underwater">${img('c_manta', '(max-width: 480px) 80vw, (max-width: 1024px) 42vw, 24vw')}<div class="fxzc_cap"><small>Daughter of the sea・2026/08</small><h3>和魟魚群一起</h3></div></a></li>
-				<li><a href="trip-penghu.html">${img('c_lilo_wreck', '(max-width: 480px) 80vw, (max-width: 1024px) 42vw, 24vw')}<div class="fxzc_cap"><small>Penghu・2026/08</small><h3>沉船「里洛泡泡號」</h3></div></a></li>
-				<li><a href="gallery.html#album-philippines">${img('c_panglao', '(max-width: 480px) 80vw, (max-width: 1024px) 42vw, 24vw')}<div class="fxzc_cap"><small>Panglao, Bohol・2026/04</small><h3>薄荷島<wbr>岩壁自由潛</h3></div></a></li>
-				<li><a href="trip-mama.html">${img('c_jacks', '(max-width: 480px) 80vw, (max-width: 1024px) 42vw, 24vw')}<div class="fxzc_cap"><small>Philippines・2026/04</small><h3>傑克魚風暴</h3></div></a></li>
-				<li><a href="trip-maldives.html">${img('c_maldives_sand', '(max-width: 480px) 80vw, (max-width: 1024px) 42vw, 24vw')}<div class="fxzc_cap"><small>Central Maldives・2025/11</small><h3>中馬爾地夫<wbr>護士鯊</h3></div></a></li>
-				<li><a href="gallery.html#album-taiwan">${img('c_gi_wreck', '(max-width: 480px) 80vw, (max-width: 1024px) 42vw, 24vw')}<div class="fxzc_cap"><small>Green Island</small><h3>綠島<wbr>飛馬號沉船</h3></div></a></li>
+				<li><a href="gallery.html#album-underwater">${img('c_manta', '(max-width: 480px) 80vw, (max-width: 1024px) 42vw, 24vw')}<div class="fxzc_cap"><small>水下瞬間・2026/08</small><h3>和魟魚群一起</h3></div></a></li>
+				<li><a href="trip-penghu.html">${img('c_lilo_wreck', '(max-width: 480px) 80vw, (max-width: 1024px) 42vw, 24vw')}<div class="fxzc_cap"><small>澎湖・2026/08</small><h3>沉船「里洛泡泡號」</h3></div></a></li>
+				<li><a href="gallery.html#album-philippines">${img('c_panglao', '(max-width: 480px) 80vw, (max-width: 1024px) 42vw, 24vw')}<div class="fxzc_cap"><small>菲律賓 薄荷島・2026/04</small><h3>薄荷島<wbr>岩壁自由潛</h3></div></a></li>
+				<li><a href="trip-mama.html">${img('c_jacks', '(max-width: 480px) 80vw, (max-width: 1024px) 42vw, 24vw')}<div class="fxzc_cap"><small>菲律賓・2026/04</small><h3>傑克魚風暴</h3></div></a></li>
+				<li><a href="trip-maldives.html">${img('c_maldives_sand', '(max-width: 480px) 80vw, (max-width: 1024px) 42vw, 24vw')}<div class="fxzc_cap"><small>中馬爾地夫・2025/11</small><h3>中馬爾地夫<wbr>護士鯊</h3></div></a></li>
+				<li><a href="gallery.html#album-taiwan">${img('c_gi_wreck', '(max-width: 480px) 80vw, (max-width: 1024px) 42vw, 24vw')}<div class="fxzc_cap"><small>綠島</small><h3>綠島<wbr>飛馬號沉船</h3></div></a></li>
 			</ul>
 			<div class="cdi_f_nav"><button type="button" class="cdi_f_prev" aria-label="上一張">←</button><button type="button" class="cdi_f_next" aria-label="下一張">→</button></div>
 		</div>

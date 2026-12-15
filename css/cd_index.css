@@ -346,3 +346,14 @@ html.cd-intro .cdi_a [data-animate-in]{opacity: 0 !important;}
 .hs_box .cdi_a02 span{grid-column: 1;grid-row: 2;}
 .hs_box .cdi_a02 i{grid-column: 2;grid-row: 1 / span 2;align-self: center;}
 .cdi_a01_r img{object-position: 50% 85%;}
+/* 潛過的海：地名直接放在照片下面（不用滑鼠移上去才出現） */
+.cdi_f .fxzc_a01 a{overflow: visible;border-radius: 0;}
+.cdi_f .fxzc_a01 img{border-radius: var(--fx-radius, 6px);}
+.cdi_f .fxzc_a01 a:is(:hover,:focus-visible) img{transform: none;filter: brightness(1.08);}
+.cdi_f .fxzc_a01 .fxzc_cap{position: static;padding: 14px 2px 0;background: none;transform: none;opacity: 1;}
+.hs_box .cdi_f .fxzc_cap small{display: block;font-size: 14px;color: var(--color-Sub);}
+.hs_box .cdi_f .fxzc_cap :is(h3,h5){margin-top: 4px;font-size: var(--f20);color: inherit;line-height: 1.4;}
+@media (max-width: 768px){
+    .cdi_f .fxzc_a01 .fxzc_cap{padding: 10px 0 0;}
+    .hs_box .cdi_f .fxzc_cap :is(h3,h5){font-size: 16px;}
+}
