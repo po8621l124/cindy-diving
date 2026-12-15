@@ -416,8 +416,8 @@ const trips = {
     body: `
 	<section class="cd_phead cdt_a" data-name="國內外潛旅">
 		<div class="cd_wrap">
-			<div class="cd_eyebrow" data-animate-in="left"><i>Dive Trips</i>國內外潛旅</div>
-			<h1 data-animate-in="left">跟 Cindy<br>去潛水</h1>
+			<div class="cd_eyebrow" data-animate-in="left">國內外潛旅</div>
+			<h1 data-animate-in="left">2027 開團，<br>和回來的旅程</h1>
 			<p class="cd_lede" data-animate-in="up">國內、國外的開團和已經回來的潛旅都在這裡，點開團卡片看每一團。2027 的日期來自 Cindy 的 IG 貼文，行程、費用、名額請用 LINE 詢問。</p>
 		</div>
 	</section>
@@ -530,7 +530,7 @@ const about = {
 
 	<section class="cd_sec cda_d cd_deep fxtf_a" data-name="教學理念">
 		<div class="cd_wrap">
-			<div class="cd_eyebrow"><i>Core Values</i>教學理念</div>
+			<div class="cd_eyebrow">教學理念</div>
 			<h2 class="cd_h2 cda_d_h">安全探索，快樂吸氣，溫柔守護</h2>
 			<p class="fxtf_text">「安全絕對是底線，那快樂就會是無限。」一切以安全為第一優先，一步步替學生建立心理素質、了解如何應對風險。我喜歡正面鼓勵，同時超級有耐心，畢竟每個人的步調本就不同。</p>
 			<ul class="cda_d01">
@@ -583,7 +583,7 @@ const course = {
 	<section class="cd_phead cdg_a" data-name="綠島課程">
 		<div class="cd_wrap cdg_a01">
 			<article>
-				<div class="cd_eyebrow" data-animate-in="left"><i>Green Island</i>綠島課程</div>
+				<div class="cd_eyebrow" data-animate-in="left">綠島課程</div>
 				<h1 data-animate-in="left"><span class="cd_s">想先考證照，</span><span class="cd_s">可以來綠島</span></h1>
 				<p class="cd_lede" data-animate-in="up">每年 3–10 月，里洛泡泡基地在綠島。往下捲，潛到哪一堂課，那堂課就會亮起來。</p>
 			</article>
@@ -681,7 +681,7 @@ const gallery = {
     body: `
 	<section class="cd_phead cdp_a" data-name="相簿">
 		<div class="cd_wrap">
-			<div class="cd_eyebrow" data-animate-in="left"><i>Gallery</i>相簿</div>
+			<div class="cd_eyebrow" data-animate-in="left">相簿</div>
 			<h1 data-animate-in="left">潛過的海，<br>都在這裡</h1>
 			<p class="cd_lede" data-animate-in="up">${GAL.albums.length} 本相簿、${galCount} 張照片，來自 Cindy 和里洛泡泡基地的 IG。點相簿封面就會全螢幕播放，左右滑動看下一張。</p>
 		</div>
@@ -732,7 +732,7 @@ const tripPage = (t) => ({
 	<section class="cd_phead trip_a" data-name="${t.name}">
 		<div class="cd_wrap trip_a01">
 			<article class="trip_a01_l">
-				<div class="cd_eyebrow" data-animate-in="left"><i>${t.en}</i>${tripRegion(t)}團・${STATUS[t.status || 'open'][0]}</div>
+				<div class="cd_eyebrow" data-animate-in="left">${tripRegion(t)}團・${STATUS[t.status || 'open'][0]}</div>
 				<h1 data-animate-in="left">${t.name}${t.sub ? `<small>${t.sub}</small>` : ''}</h1>
 				<p class="trip_meta" data-animate-in="up">${t.date}${t.days ? `・${t.days}` : ''}</p>
 				<div class="cd_acts" data-animate-in="up"><a class="cd_btn" href="${LINE}" ${ext}>官方 LINE 問這一團<i>↗</i></a><a class="cd_btn is-ghost" href="#trip_f">看照片<i>↓</i></a></div>
