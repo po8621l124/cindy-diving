@@ -154,7 +154,7 @@ body.menu-open .cd_header{color: var(--colorText-whi);transform: none;}
 .cd_gauge_read{position: absolute;right: 22px;transform: translateY(-50%);text-align: right;white-space: nowrap;line-height: 1.15;}
 .cd_gauge_read .ser{font-size: 34px;display: block;}
 .cd_gauge_read small{display: block;opacity: .75;font-size: 11px;}
-.cd_gauge_end{opacity: .7;}
+.cd_gauge_end{opacity: .7;white-space: nowrap;justify-self: end;}
 
 /* ---------- 共通區塊 ---------- */
 .cd_wrap{max-width: 1400px;width: 100%;margin: auto;padding: 0 calc(var(--pdx) + var(--gauge_w)) 0 var(--pdx);}
