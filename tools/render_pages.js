@@ -67,10 +67,10 @@ const TBD = '待補';   // 開團頁上還沒有資料的欄位
 /* 開團卡片：首頁、潛旅頁、開團頁「其他開團」共用 */
 const tripCard = (t, sizes, ask = ASK) => `
 					<li class="cdt_card" data-k="open ${t.region}"><a href="${tripFile(t)}"><figure class="cd_ph">${img(t.cover, sizes)}<span class="cdt_go">看這一團 →</span></figure>${tripStatus(t)} <span class="cd_st">${tripRegion(t)}</span>${(t.tags || []).map(x => ` <span class="cd_st is-tag">${x}</span>`).join('')}<h3>${tripName(t)}</h3><p class="cdt_when">${t.date}${t.days ? '・' + t.days : ''}</p><dl class="cdt_info"><div><dt>適合</dt><dd>${t.fitShort || ask}</dd></div><div><dt>費用</dt><dd>${ask}</dd></div></dl></a></li>`;
-const STEPS = `<ol class="cd_steps">
-					<li data-animate-in="up"><span class="cd_steps_n">1</span><h3>LINE 選一團</h3><p>加入官方 LINE（@lilobubble），告訴我們你想去哪一團。</p></li>
-					<li data-animate-in="up"><span class="cd_steps_n">2</span><h3>確認證照和名額</h3><p>請告訴我們你的證照等級、潛過幾次、最近一次潛水是什麼時候。</p></li>
-					<li data-animate-in="up"><span class="cd_steps_n">3</span><h3>行前說明</h3><p>出發前一起對行程、裝備和機票住宿。</p></li>
+const STEPS = `<ol class="cd_steps fxsn_list">
+					<li data-animate-in="up"><span class="fxsn_dot">1</span><h3>LINE 選一團</h3><p>加入官方 LINE（@lilobubble），告訴我們你想去哪一團。</p></li>
+					<li data-animate-in="up"><span class="fxsn_dot">2</span><h3>確認證照和名額</h3><p>請告訴我們你的證照等級、潛過幾次、最近一次潛水是什麼時候。</p></li>
+					<li data-animate-in="up"><span class="fxsn_dot">3</span><h3>行前說明</h3><p>出發前一起對行程、裝備和機票住宿。</p></li>
 				</ol>`;
 /* 評價區：還沒有真實學員回饋，整區用 is-pending 藏起來；有了再把 li 放進去、拿掉 is-pending（不要放假評價） */
 const REVIEWS = `<section class="cd_sec cd_reviews is-pending" aria-label="學員回饋">

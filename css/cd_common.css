@@ -524,8 +524,6 @@ html .hs_box :is(.cdi_k01 small,.cdi_k01 small span,.cdg_d02 span){font-weight: 
 .cdt_info > div{display: flex;gap: 6px;}
 .hs_box .cdt_info :is(dt,dd){font-size: var(--f13, 13px);margin: 0;}
 .hs_box .cdt_info dt{opacity: .6;}
-/* F3 報名三步驟（首頁、潛旅頁共用） */
-.cd_steps{counter-reset: none;}
 /* F4 評價區：有真實回饋前整區藏起來 */
 .cd_reviews.is-pending{display: none;}
 /* E1 術語白話 */
@@ -562,21 +560,8 @@ html .hs_box :is(.cdi_k01 small,.cdi_k01 small span,.cdg_d02 span){font-weight: 
 .hs_box .fxtf_text{font-size: var(--f28);}
 .hs_box .cdg_d01 h2{font-size: clamp(1.5rem, 2.4vw, 2.125rem);}
 
-/* 報名三步驟：一條線串起三個圓點（首頁、潛旅頁共用） */
-.cd_steps{position: relative;display: grid;grid-template-columns: repeat(3,minmax(0,1fr));gap: 32px;margin: 40px 0 0;padding: 0;list-style: none;}
-.cd_steps::before{content: "";position: absolute;left: 18px;right: 18px;top: 18px;height: 1px;background: currentColor;opacity: .3;}
-.cd_steps li{position: relative;}
-.hs_box .cd_steps_n{display: grid;place-items: center;width: 36px;height: 36px;border-radius: 50%;background: var(--color-Main);color: #fff;font-family: var(--Seriffont);font-size: 16px;font-weight: 600;margin-bottom: 18px;position: relative;}
-.hs_box .cd_steps h3{font-size: var(--f20);margin: 0 0 6px;}
-.hs_box .cd_steps p{font-size: var(--f15);line-height: 1.7;opacity: .8;max-width: 22em;}
-@media (max-width: 768px){
-    .cd_steps{grid-template-columns: 1fr;gap: 26px;padding-left: 52px;}
-    .cd_steps::before{left: 18px;right: auto;top: 18px;bottom: 18px;width: 1px;height: auto;}
-    .hs_box .cd_steps_n{position: absolute;left: -52px;top: -4px;margin: 0;}
-}
 /* 開團頁：資訊表下的 LINE 按鈕 */
 .trip_c_cta{margin-top: 24px;}
-.hs_box .cd_steps_n{background: var(--color-Sub);color: #0e171c;}
 
 /* =========================================================
    2026-12-15 ui-ux-pro-max 檢查後的修正
@@ -620,3 +605,10 @@ html .hs_box :is(.cdi_k01 small,.cdi_k01 small span,.cdg_d02 span){font-weight: 
     .hs_box .cdi_f .fxzc_cap small{font-size: 14px;}
     .cd_burger, .cd_header .cd_burger{min-height: 44px;}
 }
+
+/* 報名三步驟：動畫組合包 step-line（.fxsn_list，線跟著捲動畫，經過的步驟亮起；首頁、潛旅頁共用） */
+.cd_steps.fxsn_list{--fx-line: color-mix(in srgb, currentColor 25%, transparent);--fx-accent: var(--color-Sub);--fx-accent2: #e6f0f3;--fx-soft: color-mix(in srgb, var(--color-Sub) 28%, transparent);margin: 44px 0 0;padding: 0;list-style: none;}
+.hs_box .cd_steps .fxsn_dot{background: transparent;color: inherit;font-family: var(--Seriffont);font-weight: 600;}
+.cd_steps.fxsn_list li.on .fxsn_dot{background: var(--color-Sub);color: #0e171c;}
+.hs_box .cd_steps.fxsn_list p{color: inherit;opacity: .85;max-width: 22em;margin-left: auto;margin-right: auto;}
+@media (max-width: 991px){ .hs_box .cd_steps.fxsn_list p{margin-left: 0;} }
