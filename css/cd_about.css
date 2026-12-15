@@ -69,3 +69,12 @@
     .hs_box .cda_c .fxtm_list li.on b{color: #fff;}
     .cda_c .fxtm_list li > div, .cda_c .fxtm_list li:nth-of-type(even) > div{transform: none;}
 }
+
+/* D1 合作入口 */
+.cda_collab{display: flex;flex-wrap: wrap;align-items: center;gap: 10px 16px;margin-top: 28px;}
+.hs_box .cda_collab b{font-size: var(--f14);letter-spacing: .06em;}
+.hs_box .cda_collab span{font-size: var(--f14);opacity: .75;}
+/* C4 潛過的海：沒有開團或相簿的不做成連結 */
+.hs_box .cda_f01 .cda_f_nolink{display: flex;justify-content: space-between;align-items: baseline;gap: 16px;padding: 16px 0;font-family: var(--Seriffont);font-weight: 600;font-size: var(--f48);opacity: 1;}
+.hs_box .cda_f01 .cda_f_nolink span{font-size: var(--f20);opacity: .7;}
+@media (max-width: 768px){ .hs_box .cda_f01 .cda_f_nolink{flex-direction: column;gap: 2px;} }

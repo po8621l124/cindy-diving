@@ -510,3 +510,43 @@ html .hs_box :is(.cdi_k01 small,.cdi_k01 small span,.cdg_d02 span){font-weight: 
     .cd_header::before{content: "";position: absolute;left: 0;right: 0;top: -16px;bottom: -12px;z-index: -1;background: rgb(10 30 41 / .72);backdrop-filter: blur(10px);-webkit-backdrop-filter: blur(10px);opacity: 0;transition: opacity .4s;pointer-events: none;}
     html.cd-scrolled .cd_header::before{opacity: 1;}    html.cd-scrolled .cd_header{color: var(--colorText-whi);}
 }
+
+/* =========================================================
+   2026-12-15 修改清單 B–F
+   ========================================================= */
+/* F1 開團卡：狀態標籤（招生中／剩 N 位／已滿團）、適合、費用 */
+.hs_box .cd_st.is-open{background: var(--color-Main);border-color: var(--color-Main);color: var(--colorText-whi);}
+.hs_box .cd_st.is-few{background: #c8643c;border-color: #c8643c;color: #fff;}
+.hs_box .cd_st.is-full{background: transparent;opacity: .6;text-decoration: line-through;}
+.hs_box .cd_st.is-tag{border-style: dashed;font-weight: 500;}
+.hs_box .cdt_card .cdt_when{margin-top: 2px;}
+.cdt_info{display: flex;flex-wrap: wrap;gap: 2px 18px;margin: 6px 0 0;}
+.cdt_info > div{display: flex;gap: 6px;}
+.hs_box .cdt_info :is(dt,dd){font-size: var(--f13, 13px);margin: 0;}
+.hs_box .cdt_info dt{opacity: .6;}
+/* F3 報名三步驟（首頁、潛旅頁共用） */
+.cd_steps{counter-reset: none;}
+/* F4 評價區：有真實回饋前整區藏起來 */
+.cd_reviews.is-pending{display: none;}
+/* E1 術語白話 */
+.hs_box .cd_term{display: block;margin-top: 4px;font-family: var(--Sansfont);font-size: var(--f14);font-weight: 400;letter-spacing: .02em;opacity: .75;}
+.hs_box .cd_term_note{margin-top: 18px;}
+.cd_glossary{margin: 0;}
+.cd_glossary > div{display: grid;grid-template-columns: 7em 1fr;gap: 12px;padding: 8px 0;border-bottom: 1px dashed #0e171c26;}
+.hs_box .cd_glossary dt{font-weight: 700;}
+.hs_box .cd_glossary dd{margin: 0;}
+/* E1 深度計 atm／光% 縮小，滑上去看說明 */
+.cd_gauge_read{cursor: help;}
+.cd_gauge_read small[data-gauge="p"]{font-size: 9px;opacity: .55;}
+/* E4／C1 頁尾：結尾 LINE 合成一段 */
+.hs_box .cd_footer_sub, .cd_footer_sub{margin: 18px 0 0;max-width: 34em;font-size: 16px;line-height: 1.7;opacity: .85;}
+.cd_footer .cd_footer_line{margin-top: 26px;}
+/* D1 手機選單：合作洽詢 */
+.cd_menu a.cd_menu_collab{font-size: 15px;padding: 10px 0 0;opacity: .8;}
+/* D1 相簿、合作的錨點不要被頁首蓋住 */
+.cdp_card[id], #collab{scroll-margin-top: 110px;}
+/* E5 虎鯨游標：滑到文字上變小變淡，不擋字 */
+.cd_orca.on.is-text{opacity: .15;}
+.cd_orca svg{transition: scale .3s;}
+.cd_orca.is-text svg{scale: .6;}
+.cd_footer_grid .cd_footer_id{display: block;padding: 3px 0;opacity: .85;}

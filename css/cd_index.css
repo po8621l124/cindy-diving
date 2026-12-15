@@ -249,3 +249,56 @@ html.cd-intro .cdi_a [data-animate-in]{opacity: 0 !important;}
 .hs_box .cdi_c .fxtf_text{--fx-fade: color-mix(in srgb, var(--fg, #fafaf7) 28%, transparent);}
 .hs_box .cdi_c .fxtf_text .fxtf_ch.on{color: var(--fg, #fafaf7);}
 .hs_box :is(.cdi_c,.cdi_f) .cd_eyebrow{color: var(--color-Sub);}
+
+/* =========================================================
+   2026-12-15 首屏改版（B1／B2）：標題＋副標＋水肺照片＋兩顆按鈕；下方三個入口
+   ========================================================= */
+.cdi_a{display: block;min-height: 0;text-align: left;place-items: initial;padding: clamp(110px,15vh,150px) 0 clamp(36px,6vh,64px);background: linear-gradient(#f2f1ed 0, #eef3f4 44%, #dce8ec 46%, #0000 100%);}
+.cdi_a_wl{top: 46%;}
+.cdi_a01{position: relative;z-index: 1;display: flex;align-items: center;justify-content: space-between;gap: clamp(28px,4vw,64px);}
+.cdi_a01_l{flex: 1 1 460px;}
+.hs_box .cdi_a .cdi_a_kicker{font-size: var(--f14);letter-spacing: .08em;color: var(--colorText-sub);margin-bottom: 14px;}
+.hs_box .cdi_a h1{font-family: var(--Seriffont);font-weight: 600;font-size: clamp(2.8rem, 6.2vw, 5.8rem);line-height: 1.06;letter-spacing: .02em;}
+.hs_box .cdi_a .cdi_a_sub{margin: 18px 0 30px;font-size: var(--f18);color: var(--colorText);max-width: 30em;}
+.hs_box .cdi_a_next{display: inline-block;margin-top: 22px;font-size: var(--f15);border-bottom: 1px solid currentColor;padding-bottom: 2px;opacity: .85;}
+.hs_box .cdi_a_next:hover{opacity: 1;}
+.cdi_a01_r{position: relative;flex: 0 1 560px;aspect-ratio: 640/528;margin: 0 110px 0 0;border-radius: 6px;overflow: hidden;box-shadow: 0 30px 60px -30px #0a1e2980;}
+.cdi_a01_r img{width: 100%;height: 100%;object-fit: cover;}
+.hs_box .cdi_a01_r figcaption{position: absolute;left: 14px;bottom: 12px;z-index: 3;font-size: 12px;letter-spacing: .06em;color: #fafaf7;text-shadow: 0 1px 6px #0008;}
+.cdi_a.is-tilt .cdi_a01_r{transform: perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));}
+.cdi_a.is-tilt .cdi_a01_r::after{content: "";position: absolute;inset: 0;z-index: 2;pointer-events: none;background: radial-gradient(circle at var(--gx,50%) var(--gy,50%), #ffffff40, #fff0 55%);mix-blend-mode: soft-light;}
+/* 三個入口 */
+.cdi_a02{position: relative;z-index: 1;display: grid;grid-template-columns: repeat(3,minmax(0,1fr));gap: 16px;margin-top: clamp(36px,6vh,64px);padding-right: calc(var(--pdx) + 110px);}
+.hs_box .cdi_a02 a{display: grid;gap: 4px;padding: 18px 20px;border-radius: 6px;background: #fafaf7cc;backdrop-filter: blur(8px);-webkit-backdrop-filter: blur(8px);color: var(--colorText);border: 1px solid #0e171c1a;transition: transform .4s var(--ease), background .4s var(--ease);}
+.hs_box .cdi_a02 a:hover{transform: translateY(-3px);background: #fafaf7;}
+.hs_box .cdi_a02 small{font-size: 12px;letter-spacing: .1em;color: var(--color-Main);}
+.hs_box .cdi_a02 b{font-family: var(--Seriffont);font-size: var(--f22);font-weight: 600;}
+.hs_box .cdi_a02 span{font-size: var(--f14);color: var(--colorText-sub);}
+@media (max-width: 992px){
+    .cdi_a01{flex-direction: column;align-items: stretch;}
+    .cdi_a01_l, .cdi_a01_r{flex: none;}
+    .cdi_a01_r{margin: 0;}
+    .cdi_a02{padding-right: var(--pdx);}
+}
+@media (max-width: 768px){
+    .cdi_a{padding-top: 96px;}
+    .cdi_a02{grid-template-columns: 1fr;gap: 10px;}
+    .hs_box .cdi_a .cdi_a_sub{margin: 12px 0 22px;}
+}
+
+/* B3：怎麼報名＋潛旅服務 */
+.hs_box .cdi_g_svc_h{font-size: var(--f20);margin-top: clamp(36px,5vw,56px);}
+.cdi_g_svc{display: grid;grid-template-columns: repeat(auto-fit,minmax(180px,1fr));gap: 18px 28px;margin-top: 16px;padding: 0;list-style: none;}
+.hs_box .cdi_g_svc li{font-size: var(--f14);line-height: 1.6;color: var(--colorText-sub);border-top: 1px solid #0e171c26;padding-top: 12px;}
+.hs_box .cdi_g_svc b{display: block;font-size: var(--f16);color: var(--colorText);margin-bottom: 4px;}
+/* 關於 Cindy：年資、節目主持併在同一段，間距縮小 */
+.cdi_j, .cdi_h{padding-top: calc(var(--pdy) * .35);}
+.hs_box .cdi_sub_h{font-size: var(--f28);}
+/* 海裡的紀錄：兩顆按鈕；魚群改在這一段 */
+.cdi_n_head .cd_acts{margin: 0;}
+.cdi_n{overflow-x: clip;}
+.cdi_n .cd_wrap{position: relative;z-index: 1;}
+/* B4：開團段標題在藍底上要清楚 */
+.hs_box .cdi_e .cd_h2{color: var(--fg, #fafaf7);}
+.cdi_c .cd_wrap{max-width: none;}
+.hs_box .cdi_c .fxtf_text{max-width: 980px;}

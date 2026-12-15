@@ -1,10 +1,10 @@
 /* 首頁專用互動（cd_common.js 之後載入）
    1. 水面：點一下起漣漪＋冒泡；滑鼠是水面光斑
-   2. 主視覺照片：跟著滑鼠微微傾斜，大字 Cindy Liao 反方向視差
+   2. 首屏照片：跟著滑鼠微微傾斜
    3. 跑馬燈：捲越快跑越快，往上捲會倒著跑
    4. 虎鯨區：潛水手電筒（滑鼠／手指照到哪亮到哪）
    5. 卡片：服務清單、相簿封面跟著滑鼠打光
-   6. 魚群：捲動經過深水段時，一群小魚橫越畫面
+   6. 魚群：捲動經過「海裡的紀錄」時，一群小魚橫越畫面
    7. 潛過的海：6 張水下照輪播 */
 (function () {
     var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -44,7 +44,7 @@
     }
 
     /* ---------- 2. 主視覺：照片傾斜＋大字視差 ---------- */
-    var hero = $('.cdi_b'), fig = $('.cdi_b01_r'), big = $('.cdi_b_name');
+    var hero = $('.cdi_a'), fig = $('.cdi_a01_r'), big = null;
     if (hero && fig && fine && !reduce) {
         var tx = 0, ty = 0, cx = 0, cy = 0, run = false;
         hero.addEventListener('pointermove', function (e) {
@@ -116,7 +116,7 @@
     }
 
     /* ---------- 6. 魚群橫越深水段 ---------- */
-    var deep = $('.cdi_k');
+    var deep = $('.cdi_n');
     if (deep && !reduce) {
         var school = document.createElement('div');
         school.className = 'cdi_school';

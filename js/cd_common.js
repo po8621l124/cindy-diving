@@ -318,6 +318,10 @@
         if (!seen) { seen = true; x = mx - 60; y = my + 20; el.classList.add('on'); }
     }, { passive: true });
     document.addEventListener('mouseleave', function () { el.classList.remove('on'); });
+    // 滑到文字段落、常見問題、表格上：變小變淡，不擋字
+    document.addEventListener('mouseover', function (e) {
+        el.classList.toggle('is-text', !!(e.target.closest && e.target.closest('p, li, dd, dt, details, table, blockquote, h1, h2, h3, h5')));
+    }, { passive: true });
     document.addEventListener('mouseenter', function () { if (seen) el.classList.add('on'); });
 
     function bubble(bx, by) {
