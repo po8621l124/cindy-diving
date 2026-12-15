@@ -259,7 +259,7 @@ const index = {
     file: 'index.html', css: 'cd_index.css', js: 'cd_index.js',
     title: 'Cindy Liao｜綠島潛水教練・國內外潛旅・里洛泡泡基地',
     desc: 'PADI 水肺潛水教練 Cindy Liao，里洛泡泡基地創辦人。綠島證照課程、體驗潛水，以及馬爾地夫、菲律賓、澎湖南方四島、科摩多等國內外潛旅。',
-    preload: '<link rel="preload" as="image" href="../image/cindy/c_boatdive.webp" fetchpriority="high">',
+    preload: '<link rel="preload" as="image" href="../image/cindy/c_maldives_wreck.webp" fetchpriority="high">',
     intro: true,
     before: INTRO,
     body: `
@@ -275,7 +275,7 @@ const index = {
 				<div class="cd_acts" data-animate-in="up"><a class="cd_btn" href="#cdi_e">看 2027 開團<i>↓</i></a><a class="cd_btn is-ghost" href="course.html">第一次潛水？看綠島課程<i>→</i></a></div>
 				<a class="cdi_a_next" href="${tripFile(NEXT_TRIP)}" data-animate-in="up">看下一團：${NEXT_TRIP.name.replace(/深南線$/, '')} →</a>
 			</article>
-			<figure class="cdi_a01_r cd_ph" data-animate-in="fadeIn">${img('c_boatdive', '(max-width: 768px) 90vw, 560px', '', ' alt="潛水團成員穿著防寒衣，在潛水船甲板上合照" fetchpriority="high" loading="eager"').replace(' alt="" ', ' ')}<figcaption>一起出船去潛水</figcaption></figure>
+			<figure class="cdi_a01_r cd_ph" data-animate-in="fadeIn">${img('c_maldives_wreck', '(max-width: 768px) 90vw, 560px', '', ' alt="潛水員在馬爾地夫沉船旁，被成群的小魚包圍" fetchpriority="high" loading="eager"').replace(' alt="" ', ' ')}<figcaption>馬爾地夫・沉船</figcaption></figure>
 		</div>
 		<nav class="cd_wrap cdi_a02" aria-label="從這裡開始">
 			<a href="trips.html"><b>跟團去潛水</b><span>2027 國內外開團</span><i>→</i></a>

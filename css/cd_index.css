@@ -345,3 +345,4 @@ html.cd-intro .cdi_a [data-animate-in]{opacity: 0 !important;}
 .hs_box .cdi_a02 b{grid-column: 1;grid-row: 1;}
 .hs_box .cdi_a02 span{grid-column: 1;grid-row: 2;}
 .hs_box .cdi_a02 i{grid-column: 2;grid-row: 1 / span 2;align-self: center;}
+.cdi_a01_r img{object-position: 50% 85%;}
