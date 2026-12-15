@@ -669,7 +669,7 @@ const course = {
 			<div class="cd_eyebrow" data-animate-in="left">上課前</div>
 			<h2 class="cd_h2" data-animate-in="left">費用和上課方式</h2>
 			${faqCourse}
-			<div class="cd_ctarow"><p>想約上課時間，用官方 LINE 詢問。</p><a class="cd_btn" href="${LINE_L}" ${ext}>LINE 報名綠島課程<i>↗</i></a><a class="cd_btn is-ghost" href="trips.html">看國內外潛旅<i>→</i></a></div>
+			<div class="cd_ctarow"><p>也想出國潛水？</p><a class="cd_btn is-ghost" href="trips.html">看國內外潛旅<i>→</i></a></div>
 		</div>
 	</section>`
 };
@@ -691,7 +691,7 @@ const gallery = {
 		<div class="cd_wrap">
 			<ul class="cdp_cards">${GAL.albums.map((a, i) => galCard(a, i, true)).join('\n\t\t\t\t')}
 			</ul>
-			<div class="cd_ctarow"><p>想把自己的照片也放進來？跟 Cindy 去潛一趟。</p><a class="cd_btn" href="trips.html">看開團行程<i>→</i></a><a class="cd_btn is-ghost" href="${LINE}" ${ext}>官方 LINE 詢問潛旅<i>↗</i></a></div>
+			<div class="cd_ctarow"><p>想把自己的照片也放進來？跟 Cindy 去潛一趟。</p><a class="cd_btn" href="trips.html">看開團行程<i>→</i></a></div>
 		</div>
 	</section>`
 };
@@ -782,8 +782,7 @@ const tripPage = (t) => ({
 			<h2 class="cd_h2" data-animate-in="left">Cindy 在這片海拍的</h2>
 			<p class="cd_note">${t.wallNote}點照片可以放大。</p>
 			<ul class="trip_wall">${t.wall.map(n => tripWallItem(t, n)).join('')}</ul>
-			<div class="cd_ctarow"><p>行程、費用、名額，用官方 LINE 詢問。</p><a class="cd_btn" href="${LINE}" ${ext}>官方 LINE 問這一團<i>↗</i></a><p class="trip_ask">加入後傳：想報哪一團、證照等級、潛過幾次</p></div>
-		</div>
+					</div>
 	</section>
 
 	<section class="cd_sec trip_i cd_deep" data-name="其他開團">

@@ -625,3 +625,5 @@ html .hs_box :is(.cdi_k01 small,.cdi_k01 small span,.cdg_d02 span){font-weight: 
     .hs_box .cd_steps .fxsn_dot{position: absolute;left: -52px;top: -4px;margin: 0;}
 }
 .hs_box .cd_panel .cd_steps li:not(.on) .fxsn_dot{background: #fff;}
+/* 手機：開團內頁資訊表下的 LINE 按鈕和底部固定列重複，藏起來 */
+@media (max-width: 768px){ .hs_box .trip_c_cta{display: none;} }
