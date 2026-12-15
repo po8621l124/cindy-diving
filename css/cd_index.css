@@ -302,3 +302,41 @@ html.cd-intro .cdi_a [data-animate-in]{opacity: 0 !important;}
 .hs_box .cdi_e .cd_h2{color: var(--fg, #fafaf7);}
 .cdi_c .cd_wrap{max-width: none;}
 .hs_box .cdi_c .fxtf_text{max-width: 980px;}
+
+/* =========================================================
+   2026-12-15 首屏重排：左文右圖、垂直置中；入口改成一排連結
+   ========================================================= */
+.cdi_a{display: flex;flex-direction: column;justify-content: center;min-height: 100svh;padding: 110px 0 40px;box-sizing: border-box;background: linear-gradient(#f2f1ed 0%, #e9f0f1 65%, #0000 100%);}
+.cdi_a_wl{display: none;}
+.cdi_a01{display: grid;grid-template-columns: minmax(0,1fr) minmax(0,1.15fr);gap: clamp(32px,5vw,80px);align-items: center;}
+.cdi_a01_l, .cdi_a01_r{flex: none;}
+.cdi_a01_r{margin: 0;aspect-ratio: 4/3;border-radius: 4px;box-shadow: 0 24px 48px -28px #0a1e2999;}
+.hs_box .cdi_a .cdi_a_kicker{display: inline-block;font-size: 12px;letter-spacing: .14em;margin-bottom: 18px;padding: 4px 12px;border: 1px solid #0e171c33;border-radius: 999px;}
+.hs_box .cdi_a h1{font-size: clamp(2.25rem, 4vw, 3.5rem);line-height: 1.15;letter-spacing: .04em;}
+.hs_box .cdi_a .cdi_a_sub{margin: 16px 0 28px;font-size: var(--f16);color: var(--colorText-sub);}
+/* 入口：三欄，上面一條線，不做卡片 */
+.cdi_a02{grid-template-columns: repeat(3,minmax(0,1fr));gap: 0;margin-top: clamp(40px,7vh,72px);padding-right: calc(var(--pdx) + var(--gauge_w));}
+.hs_box .cdi_a02 a{display: grid;grid-template-columns: auto 1fr auto;grid-template-rows: auto auto;column-gap: 14px;align-items: baseline;padding: 18px 24px 18px 0;margin-right: 24px;border: 0;border-top: 1px solid #0e171c4d;border-radius: 0;background: none;backdrop-filter: none;-webkit-backdrop-filter: none;transform: none;}
+.hs_box .cdi_a02 a:hover{background: none;transform: none;}
+.hs_box .cdi_a02 small{grid-row: span 2;font-size: 12px;}
+.hs_box .cdi_a02 b{font-size: var(--f18);}
+.hs_box .cdi_a02 span{grid-column: 2;font-size: var(--f13, 13px);}
+.hs_box .cdi_a02 i{grid-column: 3;grid-row: 1;font-style: normal;transition: transform .4s var(--ease);}
+.hs_box .cdi_a02 a:hover i{transform: translateX(4px);}
+.hs_box .cdi_a02 a:hover b{color: var(--color-Main);}
+@media (max-width: 992px){
+    .cdi_a{min-height: 0;}
+    .cdi_a01{grid-template-columns: 1fr;}
+    .cdi_a02{padding-right: calc(20px + var(--gauge_w));}
+}
+@media (max-width: 768px){
+    .cdi_a{padding-top: 92px;}
+    .cdi_a02{grid-template-columns: 1fr;margin-top: 32px;padding-right: calc(16px + var(--gauge_w));}
+    .hs_box .cdi_a02 a{margin-right: 0;padding: 14px 0;}
+}
+/* (02) 怎麼報名：服務改一行標籤 */
+.hs_box .cdi_g_svc{display: flex;flex-wrap: wrap;align-items: center;gap: 8px;margin-top: clamp(36px,5vw,56px);padding-top: 24px;border-top: 1px solid currentColor;border-color: color-mix(in srgb, currentColor 25%, transparent);}
+.hs_box .cdi_g_svc b{font-size: var(--f14);margin-right: 8px;}
+.hs_box .cdi_g_svc span{font-size: var(--f13, 13px);padding: 4px 12px;border: 1px solid color-mix(in srgb, currentColor 40%, transparent);border-radius: 999px;}
+@media (min-width: 993px){ .cdi_a01_r{margin-right: 70px;} .cdi_a02{padding-right: calc(var(--pdx) + var(--gauge_w) + 70px);} }
+.hs_box .cdi_g_svc span span{padding: 0;border: 0;border-radius: 0;}

@@ -63,13 +63,14 @@ const SITE = 'https://po8621l124.github.io/cindy-diving/';
 const STATUS = { open: ['招生中', 'is-open'], few: ['剩 N 位', 'is-few'], full: ['已滿團', 'is-full'] };
 const tripStatus = t => { const [txt, cls] = STATUS[t.status || 'open']; return `<span class="cd_st ${cls}">${t.status === 'few' && t.seats ? '剩 ' + t.seats + ' 位' : txt}</span>`; };
 const ASK = '請用 LINE 詢問';
+const TBD = '待補';   // 開團頁上還沒有資料的欄位
 /* 開團卡片：首頁、潛旅頁、開團頁「其他開團」共用 */
-const tripCard = (t, sizes) => `
-					<li class="cdt_card" data-k="open ${t.region}"><a href="${tripFile(t)}"><figure class="cd_ph">${img(t.cover, sizes)}<span class="cdt_go">看這一團 →</span></figure>${tripStatus(t)} <span class="cd_st">${tripRegion(t)}</span>${(t.tags || []).map(x => ` <span class="cd_st is-tag">${x}</span>`).join('')}<h3>${tripName(t)}<i class="ser ita">${t.en}</i></h3><p class="cdt_when">${t.date}${t.days ? '・' + t.days : ''}</p><dl class="cdt_info"><div><dt>適合</dt><dd>${t.fitShort || ASK}</dd></div><div><dt>費用</dt><dd>${ASK}</dd></div></dl></a></li>`;
-const STEPS = `<ol class="cd_lead cd_steps">
-					<li><i>01</i><h3>LINE 選一團</h3><p>加入官方 LINE（@lilobubble），告訴我們你想去哪一團。</p></li>
-					<li><i>02</i><h3>確認證照和名額</h3><p>請告訴我們你的證照等級、潛過幾次、最近一次潛水是什麼時候。</p></li>
-					<li><i>03</i><h3>行前說明</h3><p>出發前一起對行程、裝備和機票住宿。</p></li>
+const tripCard = (t, sizes, ask = ASK) => `
+					<li class="cdt_card" data-k="open ${t.region}"><a href="${tripFile(t)}"><figure class="cd_ph">${img(t.cover, sizes)}<span class="cdt_go">看這一團 →</span></figure>${tripStatus(t)} <span class="cd_st">${tripRegion(t)}</span>${(t.tags || []).map(x => ` <span class="cd_st is-tag">${x}</span>`).join('')}<h3>${tripName(t)}<i class="ser ita">${t.en}</i></h3><p class="cdt_when">${t.date}${t.days ? '・' + t.days : ''}</p><dl class="cdt_info"><div><dt>適合</dt><dd>${t.fitShort || ask}</dd></div><div><dt>費用</dt><dd>${ask}</dd></div></dl></a></li>`;
+const STEPS = `<ol class="cd_steps">
+					<li data-animate-in="up"><span class="cd_steps_n">1</span><h3>LINE 選一團</h3><p>加入官方 LINE（@lilobubble），告訴我們你想去哪一團。</p></li>
+					<li data-animate-in="up"><span class="cd_steps_n">2</span><h3>確認證照和名額</h3><p>請告訴我們你的證照等級、潛過幾次、最近一次潛水是什麼時候。</p></li>
+					<li data-animate-in="up"><span class="cd_steps_n">3</span><h3>行前說明</h3><p>出發前一起對行程、裝備和機票住宿。</p></li>
 				</ol>`;
 /* 評價區：還沒有真實學員回饋，整區用 is-pending 藏起來；有了再把 li 放進去、拿掉 is-pending（不要放假評價） */
 const REVIEWS = `<section class="cd_sec cd_reviews is-pending" aria-label="學員回饋">
@@ -277,9 +278,9 @@ const index = {
 			<figure class="cdi_a01_r cd_ph" data-animate-in="fadeIn">${img('c_gi_wreck', '(max-width: 768px) 90vw, 560px', '', ' alt="水肺潛水員背著氣瓶，下潛到綠島飛馬號沉船" fetchpriority="high" loading="eager"').replace(' alt="" ', ' ')}<figcaption>綠島・飛馬號沉船</figcaption></figure>
 		</div>
 		<nav class="cd_wrap cdi_a02" aria-label="從這裡開始">
-			<a href="trips.html"><small>01</small><b>跟團去潛水</b><span>2027 國內外開團 →</span></a>
-			<a href="course.html"><small>02</small><b>第一次潛水／考證照</b><span>綠島體驗潛水、OW、AOW →</span></a>
-			<a href="about.html"><small>03</small><b>認識 Cindy</b><span>PADI 水肺潛水教練 →</span></a>
+			<a href="trips.html"><small>01</small><b>跟團去潛水</b><span>2027 國內外開團</span><i>→</i></a>
+			<a href="course.html"><small>02</small><b>第一次潛水／考證照</b><span>綠島體驗潛水、OW、AOW</span><i>→</i></a>
+			<a href="about.html"><small>03</small><b>認識 Cindy</b><span>PADI 水肺潛水教練</span><i>→</i></a>
 		</nav>
 	</section>
 
@@ -295,19 +296,10 @@ const index = {
 
 	<section class="cd_sec cdi_g" data-name="怎麼報名">
 		<div class="cd_wrap">
-			<div class="cd_panel" data-animate-in="up">
-				<div class="cd_eyebrow"><i>(02)</i>怎麼報名</div>
-				<h2 class="cd_h2">三個步驟，就能出發</h2>
-				${STEPS}
-				<h3 class="cdi_g_svc_h">從報名到回國，Cindy 都在</h3>
-				<ul class="cdi_g_svc">
-					<li><b>國內外潛旅</b>綠島、澎湖到馬爾地夫、菲律賓、印尼，每年固定開團。</li>
-					<li><b>客製化行程</b>想去的海、想看的生物、適合的程度，一起排出你的行程。</li>
-					<li><b>中英文服務</b>主持全英文潛水節目的 Cindy，和各地潛店、船家都能直接溝通。</li>
-					<li><b>水下攝影</b>在水下幫你記錄，回來就有照片和影片。</li>
-					<li><b>代訂交通住宿</b>綠島的住宿、機車、船票可以一起代訂。</li>
-				</ul>
-			</div>
+			<div class="cd_eyebrow" data-animate-in="left"><i>(02)</i>怎麼報名</div>
+			<h2 class="cd_h2" data-animate-in="left">三個步驟，就能出發</h2>
+			${STEPS}
+			<p class="cdi_g_svc" data-animate-in="up"><b>從報名到回國都包辦</b><span>國內外潛旅</span><span>客製化行程</span><span>中英文服務</span><span>水下攝影</span><span>代訂交通住宿</span></p>
 		</div>
 	</section>
 
@@ -728,14 +720,15 @@ const tripPage = (t) => ({
 				${t.dives ? `<div><dt>潛水次數</dt><dd>${t.dives}</dd></div>` : ''}
 				${t.temp ? `<div><dt>水溫</dt><dd>${t.temp}</dd></div>` : ''}
 				${t.bigLife ? `<div><dt>會遇到的大型生物</dt><dd>${t.bigLife}</dd></div>` : ''}
-				<div><dt>適合誰</dt><dd>${t.fit || ASK}</dd></div>
-				<div><dt>需要的證照和經驗</dt><dd>${ASK}</dd></div>
-				<div><dt>名額</dt><dd>${ASK}</dd></div>
-				<div><dt>費用（訂金、尾款）</dt><dd>${ASK}</dd></div>
-				<div><dt>包含／不包含</dt><dd>${ASK}</dd></div>
-				<div><dt>取消規則</dt><dd>${ASK}</dd></div>
+				<div><dt>適合誰</dt><dd>${t.fit || TBD}</dd></div>
+				<div><dt>需要的證照和經驗</dt><dd>${TBD}</dd></div>
+				<div><dt>名額</dt><dd>${TBD}</dd></div>
+				<div><dt>費用（訂金、尾款）</dt><dd>${TBD}</dd></div>
+				<div><dt>包含／不包含</dt><dd>${TBD}</dd></div>
+				<div><dt>取消規則</dt><dd>${TBD}</dd></div>
 				<div><dt>帶團教練</dt><dd>Cindy（PADI 水肺潛水教練）</dd></div>
 			</dl>
+			<div class="cd_ctarow trip_c_cta" data-animate-in="up"><a class="cd_btn" href="${LINE}" ${ext}>詳細資訊請 LINE 洽詢<i>↗</i></a></div>
 		</div>
 	</section>
 
@@ -765,7 +758,7 @@ const tripPage = (t) => ({
 		<div class="cd_wrap">
 			<div class="cd_eyebrow" data-animate-in="left">其他開團</div>
 			<h2 class="cd_h2" data-animate-in="left">也可以一起考慮</h2>
-			<ul class="cdt_b01 trip_others">${TRIP_LIST.filter(x => x !== t).map(x => tripCard(x, '(max-width: 768px) 90vw, 30vw')).join('')}
+			<ul class="cdt_b01 trip_others">${TRIP_LIST.filter(x => x !== t).map(x => tripCard(x, '(max-width: 768px) 90vw, 30vw', TBD)).join('')}
 			</ul>
 			<div class="cd_ctarow"><a class="cd_btn is-ghost" href="trips.html">看全部國內外潛旅<i>→</i></a></div>
 		</div>
