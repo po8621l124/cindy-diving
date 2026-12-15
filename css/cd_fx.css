@@ -282,3 +282,8 @@ html.fxlb_lock{overflow:hidden}
   .cd_lb .fxlb_num b{font-size:26px}
 }
 @media (prefers-reduced-motion: reduce){ .fxlb_dlg.cd_lb::before{animation:none} }
+
+/* FAQ 裡的清單（上課要帶什麼） */
+.hs_box .fxdt_body .cd_bring{margin:0;padding:0 24px 14px 46px;list-style:disc;font-size:var(--f16);line-height:1.9;color:var(--fx-muted);}
+.hs_box .fxdt_body .cd_bring li{padding-left:2px;list-style:disc;line-height:1.9;}
+.hs_box .fxdt_body p + p{margin-top:-10px;}

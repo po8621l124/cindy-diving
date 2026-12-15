@@ -213,7 +213,16 @@ const coursesHTML = (cls, btn = true) => `<ol class="${cls}s">${COURSES.map(c =>
 			</ol>
 			<p class="cd_note cd_term_note">1 支＝穿好裝備下水潛一次。</p>`;
 const faqCourse = `<div class="fxdt_group" data-single>
-				<details class="fxdt"><summary>課程費用多少？</summary><div class="fxdt_body"><p>費用請用 <a href="${LINE_L}" ${ext}>LINE 詢問</a>（里洛泡泡基地 @lilobubble），也可以看 <a href="${IG_L}" ${ext}>IG</a> 的「潛水價目表」精選動態。</p></div></details>
+				<details class="fxdt"><summary>課程費用多少？</summary><div class="fxdt_body"><p>費用請用 <a href="${LINE_L}" ${ext}>LINE 詢問</a>（里洛泡泡基地 @lilobubble），也可以看 <a href="${IG_L}" ${ext}>IG</a> 的「潛水價目表」精選動態。課程費用已經包含裝備租借。</p></div></details>
+				<details class="fxdt"><summary>需要先買潛水裝備嗎？</summary><div class="fxdt_body"><p>不用。上課時全套裝備都由課程提供，費用已經包含租借，空手來就可以學。</p><p>體驗之後有興趣、想繼續上課程，第一個建議先買一副符合自己臉型的面鏡。面鏡貼合臉型才不容易進水，戴起來也比較舒服。</p></div></details>
+				<details class="fxdt"><summary>上課要自己準備什麼？</summary><div class="fxdt_body"><ul class="cd_bring">
+					<li>泳衣（穿在衣服裡面最方便）、毛巾</li>
+					<li>防滑拖鞋或水陸兩用鞋</li>
+					<li>對珊瑚礁友善的防曬用品、帽子</li>
+					<li>換洗衣物，上岸後保暖用的外套</li>
+					<li>水壺，多補充水分</li>
+					<li>個人藥品；容易暈船的話，船潛前記得吃暈船藥</li>
+				</ul><p>如果有健康狀況（例如氣喘、心臟、耳朵問題），課前要填醫療聲明表，有時需要醫師簽名，請先用 <a href="${LINE_L}" ${ext}>LINE 詢問</a>。</p></div></details>
 				<details class="fxdt"><summary>什麼時候可以來綠島上課？</summary><div class="fxdt_body"><p>每年 3–10 月在綠島。2026 年旺季已結束、不再開放預約，2027 年的時間可以先用 LINE 預約。</p></div></details>
 				<details class="fxdt"><summary>怕水、不會游泳可以學嗎？</summary><div class="fxdt_body"><p>里洛泡泡基地相信，不論男女老少、怕不怕水、會不會游泳，只要有心，都有「淺力」潛入大海。教練會用耐心陪你克服恐懼。</p></div></details>
 				<details class="fxdt"><summary>住宿、機車、船票可以幫忙訂嗎？</summary><div class="fxdt_body"><p>可以，里洛泡泡基地有代訂服務。費用請用 <a href="${LINE_L}" ${ext}>LINE 詢問</a>。</p></div></details>
