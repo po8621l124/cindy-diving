@@ -357,3 +357,7 @@ html.cd-intro .cdi_a [data-animate-in]{opacity: 0 !important;}
     .cdi_f .fxzc_a01 .fxzc_cap{padding: 10px 0 0;}
     .hs_box .cdi_f .fxzc_cap :is(h3,h5){font-size: 16px;}
 }
+/* 數字區說明小字：加大、加深（原本 15px、透明度 .72） */
+.hs_box .cdi_j .fxcu_a01 p{font-size: 16px;line-height: 1.75;opacity: .92;}
+.hs_box .cdi_j .cdi_j_n small{opacity: .92;}
+@media (max-width: 768px){ .hs_box .cdi_j .fxcu_a01 p{font-size: 15px;} }
