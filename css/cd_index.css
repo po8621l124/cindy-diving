@@ -320,7 +320,7 @@ html.cd-intro .cdi_a [data-animate-in]{opacity: 0 !important;}
 .hs_box .cdi_a02 a:hover{background: none;transform: none;}
 .hs_box .cdi_a02 small{grid-row: span 2;font-size: 12px;}
 .hs_box .cdi_a02 b{font-size: var(--f18);}
-.hs_box .cdi_a02 span{grid-column: 2;font-size: var(--f13, 13px);}
+.hs_box .cdi_a02 span{grid-column: 2;font-size: 14px;}
 .hs_box .cdi_a02 i{grid-column: 3;grid-row: 1;font-style: normal;transition: transform .4s var(--ease);}
 .hs_box .cdi_a02 a:hover i{transform: translateX(4px);}
 .hs_box .cdi_a02 a:hover b{color: var(--color-Main);}
@@ -337,7 +337,7 @@ html.cd-intro .cdi_a [data-animate-in]{opacity: 0 !important;}
 /* (02) 怎麼報名：服務改一行標籤 */
 .hs_box .cdi_g_svc{display: flex;flex-wrap: wrap;align-items: center;gap: 8px;margin-top: clamp(36px,5vw,56px);padding-top: 24px;border-top: 1px solid currentColor;border-color: color-mix(in srgb, currentColor 25%, transparent);}
 .hs_box .cdi_g_svc b{font-size: var(--f14);margin-right: 8px;}
-.hs_box .cdi_g_svc span{font-size: var(--f13, 13px);padding: 4px 12px;border: 1px solid color-mix(in srgb, currentColor 40%, transparent);border-radius: 999px;}
+.hs_box .cdi_g_svc span{font-size: 14px;padding: 4px 12px;border: 1px solid color-mix(in srgb, currentColor 40%, transparent);border-radius: 999px;}
 @media (min-width: 993px){ .cdi_a01_r{margin-right: 70px;} .cdi_a02{padding-right: calc(var(--pdx) + var(--gauge_w) + 70px);} }
 .hs_box .cdi_g_svc span span{padding: 0;border: 0;border-radius: 0;}
 /* 8. 入口拿掉編號 */

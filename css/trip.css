@@ -59,13 +59,13 @@
 .trip--komodo{--trip-c: #c25877;--trip-hero: url(../image/cindy/c_komodo_lizard.webp);--trip-hero-s: url(../image/cindy/960/c_komodo_lizard.webp);}
 
 /* C2 LINE 按鈕下的小字 */
-.hs_box .trip_ask{margin-top: 10px;font-size: var(--f13, 13px);opacity: .75;}
+.hs_box .trip_ask{margin-top: 10px;font-size: 14px;opacity: .85;}
 .hs_box .cd_ctarow .trip_ask{flex-basis: 100%;margin: 4px 0 0;}
 /* F2 這一團：潛水日誌樣式 */
 .trip_c{padding-top: calc(var(--pdy) * .5);}
 .trip_log{display: grid;grid-template-columns: repeat(2,minmax(0,1fr));column-gap: 40px;margin: 18px 0 0;padding: 6px 24px;border: 1px solid currentColor;border-left: 4px solid var(--trip-c);border-radius: 4px;background: #fafaf733;}
 .trip_log > div{display: grid;grid-template-columns: 9em 1fr;gap: 12px;padding: 12px 0;border-bottom: 1px dashed #0e171c33;}
-.hs_box .trip_log dt{font-size: var(--f13, 13px);letter-spacing: .08em;opacity: .65;}
+.hs_box .trip_log dt{font-size: 14px;letter-spacing: .08em;opacity: .8;}
 .hs_box .trip_log dd{margin: 0;font-size: var(--f16);}
 @media (max-width: 768px){
     .trip_log{grid-template-columns: 1fr;padding: 4px 16px;}

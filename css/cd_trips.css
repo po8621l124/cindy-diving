@@ -3,7 +3,7 @@
 
 /* b 潛旅卡片 */
 .cdt_chips{display: flex;gap: 8px;flex-wrap: wrap;margin-bottom: 26px;}
-.cdt_chip{padding: 8px 16px;border-radius: 999px;border: 1px solid #0e171c33 !important;font: 14px var(--Sansfont);color: var(--colorText);transition: background .4s var(--ease), color .4s var(--ease);}
+.cdt_chip{min-height: 44px;display: inline-flex;align-items: center;padding: 8px 18px;border-radius: 999px;border: 1px solid #0e171c33 !important;font: 14px var(--Sansfont);color: var(--colorText);transition: background .4s var(--ease), color .4s var(--ease);}
 .cdt_chip:hover{border-color: var(--colorText) !important;}
 .cdt_chip.is-on{background: var(--colorText);color: var(--colorText-whi);border-color: var(--colorText) !important;}
 .cdt_b01{display: grid;grid-template-columns: repeat(3,1fr);gap: 30px 24px;}
@@ -11,7 +11,7 @@
 .cdt_card .cd_ph{aspect-ratio: 4/5;margin-bottom: 14px;}
 .cdt_card .cd_ph img{transition: transform 1.2s var(--ease);}
 .cdt_card a:hover .cd_ph img{transform: scale(1.05);}
-.hs_box .cdt_go{position: absolute;left: 14px;bottom: 14px;z-index: 2;padding: 7px 13px;border-radius: 999px;background: var(--colorText-whi);color: var(--colorText);font-size: var(--f13);font-weight: 700;opacity: 0;transform: translateY(10px);transition: opacity .5s var(--ease), transform .5s var(--ease);}
+.hs_box .cdt_go{position: absolute;left: 14px;bottom: 14px;z-index: 2;padding: 7px 13px;border-radius: 999px;background: var(--colorText-whi);color: var(--colorText);font-size: 14px;font-weight: 700;opacity: 0;transform: translateY(10px);transition: opacity .5s var(--ease), transform .5s var(--ease);}
 .cdt_card a:hover .cdt_go, .cdt_card a:focus-visible .cdt_go{opacity: 1;transform: none;}
 .hs_box .cdt_card h3{font-size: var(--f22);margin: 10px 0 4px;}
 .hs_box .cdt_card h3 i{font-size: var(--f16);margin-left: 8px;opacity: .6;}
