@@ -282,28 +282,3 @@ html.fxlb_lock{overflow:hidden}
   .cd_lb .fxlb_num b{font-size:26px}
 }
 @media (prefers-reduced-motion: reduce){ .fxlb_dlg.cd_lb::before{animation:none} }
-
-
-/* @fx:step-line 流程步驟連線（.fxsn_a）［新效果］ */
-.fxsn_list{--p:0;--n:4;position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:24px;counter-reset:none}
-/* 底線（灰）與進度線（主色）：從第一個圓點中心到最後一個 */
-.fxsn_list::before,.fxsn_list::after{content:"";position:absolute;top:27px;left:calc(50% / var(--n));height:2px;border-radius:2px}
-.fxsn_list::before{right:calc(50% / var(--n));background:var(--fx-line)}
-.fxsn_list::after{width:calc((100% - 100% / var(--n)) * var(--p));background:linear-gradient(90deg,var(--fx-accent),var(--fx-accent2))}
-.fxsn_list li{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
-.hs_box .fxsn_dot{display:grid;place-items:center;width:56px;height:56px;margin-bottom:18px;border-radius:50%;background:var(--fx-card);box-shadow:inset 0 0 0 2px var(--fx-line);font-size:var(--f20);font-weight:900;color:var(--fx-muted);transition:background-color .4s,color .4s,box-shadow .4s,scale .4s var(--fx-ease)}
-.fxsn_list li.on .fxsn_dot{background:var(--fx-accent);box-shadow:0 0 0 6px var(--fx-soft);color:#fff;scale:1.06}
-.hs_box .fxsn_list :is(h3,h5){font-size:var(--f20);font-weight:700;line-height:1.4}
-.hs_box .fxsn_list p{margin-top:8px;font-size:var(--f15);line-height:1.8;color:var(--fx-muted)}
-/* 平板、手機：直排，線改成直的 */
-@media (max-width:991px){
-  .fxsn_list{grid-auto-flow:row;grid-auto-columns:auto;gap:30px;max-width:560px;margin:auto}
-  .fxsn_list::before,.fxsn_list::after{top:28px;left:27px;width:2px;height:auto}
-  .fxsn_list::before{bottom:var(--last,28px);right:auto}
-  .fxsn_list::after{height:calc((100% - 28px - var(--last,28px)) * var(--p))}
-  .fxsn_list li{display:grid;grid-template-columns:56px 1fr;column-gap:20px;align-items:start;text-align:left}
-  .hs_box .fxsn_dot{grid-row:span 2;margin:0}
-  .hs_box .fxsn_list :is(h3,h5){padding-top:12px}
-  .hs_box .fxsn_list p{grid-column:2}
-}
-/* @end:step-line */

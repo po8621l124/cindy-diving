@@ -606,9 +606,22 @@ html .hs_box :is(.cdi_k01 small,.cdi_k01 small span,.cdg_d02 span){font-weight: 
     .cd_burger, .cd_header .cd_burger{min-height: 44px;}
 }
 
-/* 報名三步驟：動畫組合包 step-line（.fxsn_list，線跟著捲動畫，經過的步驟亮起；首頁、潛旅頁共用） */
-.cd_steps.fxsn_list{--fx-line: color-mix(in srgb, currentColor 25%, transparent);--fx-accent: var(--color-Sub);--fx-accent2: #e6f0f3;--fx-soft: color-mix(in srgb, var(--color-Sub) 28%, transparent);margin: 44px 0 0;padding: 0;list-style: none;}
-.hs_box .cd_steps .fxsn_dot{background: transparent;color: inherit;font-family: var(--Seriffont);font-weight: 600;}
-.cd_steps.fxsn_list li.on .fxsn_dot{background: var(--color-Sub);color: #0e171c;}
-.hs_box .cd_steps.fxsn_list p{color: inherit;opacity: .85;max-width: 22em;margin-left: auto;margin-right: auto;}
-@media (max-width: 991px){ .hs_box .cd_steps.fxsn_list p{margin-left: 0;} }
+/* 報名三步驟（首頁、潛旅頁共用）：原本的排版＋動畫組合包 step-line 的效果
+   js/fx-effects.js 的 step-line 會在 .fxsn_list 上設 --p（0～1 捲動進度）、--last，經過的 li 加 .on */
+.cd_steps{--p: 0;position: relative;display: grid;grid-template-columns: repeat(3,minmax(0,1fr));gap: 32px;margin: 40px 0 0;padding: 0;list-style: none;}
+.cd_steps::before, .cd_steps::after{content: "";position: absolute;left: 18px;top: 18px;height: 1px;}
+.cd_steps::before{right: 18px;background: currentColor;opacity: .3;}
+.cd_steps::after{height: 2px;margin-top: -.5px;width: calc(2 * ((100% - 64px) / 3 + 32px) * var(--p));background: var(--color-Sub);}
+.cd_steps li{position: relative;}
+.hs_box .cd_steps .fxsn_dot{position: relative;z-index: 1;display: grid;place-items: center;width: 36px;height: 36px;border-radius: 50%;margin-bottom: 18px;background: rgb(var(--sea, 53 111 131));box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 45%, transparent);color: inherit;font-family: var(--Seriffont);font-size: 16px;font-weight: 600;transition: background-color .4s, color .4s, box-shadow .4s, scale .4s var(--ease);}
+.hs_box .cd_steps li.on .fxsn_dot{background: var(--color-Sub);color: #0e171c;box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-Sub) 30%, transparent);scale: 1.06;}
+.hs_box .cd_steps h3{font-size: var(--f20);margin: 0 0 6px;}
+.hs_box .cd_steps p{font-size: var(--f15);line-height: 1.7;opacity: .8;max-width: 22em;}
+@media (max-width: 768px){
+    .cd_steps{grid-template-columns: 1fr;gap: 26px;padding-left: 52px;}
+    .cd_steps::before, .cd_steps::after{top: 18px;right: auto;margin: 0 0 0 -.5px;}
+    .cd_steps::before{bottom: var(--last, 18px);width: 1px;height: auto;}
+    .cd_steps::after{width: 2px;height: calc((100% - 18px - var(--last, 18px)) * var(--p));}
+    .hs_box .cd_steps .fxsn_dot{position: absolute;left: -52px;top: -4px;margin: 0;}
+}
+.hs_box .cd_panel .cd_steps li:not(.on) .fxsn_dot{background: #fff;}
