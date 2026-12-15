@@ -505,3 +505,8 @@ html .hs_box :is(.cdi_k01 small,.cdi_k01 small span,.cdg_d02 span){font-weight: 
     .cd_cfacts > div{padding: 0 18px;}
     .hs_box .cd_cfacts dd{font-size: 28px;}
 }
+/* 電腦版：離開頂端後頁首加深海藍半透明底＋模糊，回到頂端再透明（2026-12-15） */
+@media (min-width: 769px){
+    .cd_header::before{content: "";position: absolute;left: 0;right: 0;top: -16px;bottom: -12px;z-index: -1;background: rgb(10 30 41 / .72);backdrop-filter: blur(10px);-webkit-backdrop-filter: blur(10px);opacity: 0;transition: opacity .4s;pointer-events: none;}
+    html.cd-scrolled .cd_header::before{opacity: 1;}    html.cd-scrolled .cd_header{color: var(--colorText-whi);}
+}
