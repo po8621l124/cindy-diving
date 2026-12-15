@@ -218,8 +218,8 @@ const faqCourse = `<div class="fxdt_group" data-single>
 				<details class="fxdt"><summary>上課要自己準備什麼？</summary><div class="fxdt_body"><ul class="cd_bring">
 					<li>泳衣（穿在衣服裡面最方便）、毛巾</li>
 					<li>防滑拖鞋或水陸兩用鞋</li>
-					<li>對珊瑚礁友善的防曬用品、帽子</li>
-					<li>換洗衣物，上岸後保暖用的外套</li>
+					<li>對珊瑚礁友善的防曬用品</li>
+					<li>換洗衣物</li>
 					<li>水壺，多補充水分</li>
 					<li>個人藥品；容易暈船的話，船潛前記得吃暈船藥</li>
 				</ul><p>如果有健康狀況（例如氣喘、心臟、耳朵問題），課前要填醫療聲明表，有時需要醫師簽名，請先用 <a href="${LINE_L}" ${ext}>LINE 詢問</a>。</p></div></details>
