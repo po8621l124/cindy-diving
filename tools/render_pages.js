@@ -713,11 +713,41 @@ function fixWrap(html) {
     });
     /* 這些詞不要被拆成兩行 */
     const KEEP = ["Let's Go Diving", 'PADI 水肺潛水教練', 'PADI 水肺教練', '里洛泡泡基地', '里洛泡泡號', 'Cindy Liao', 'LILO BUBBLE BASE', 'INSTA360', 'TRUDIVE', 'CREST'];
-    return html.replace(/(<main[\s\S]*<\/footer>)/, (block) => block.replace(/>([^<]+)</g, (m, text) => {
+    return html.replace(/(<main[\s\S]*<\/footer>)/, (block) => addWordBreaks(block.replace(/>([^<]+)</g, (m, text) => {
         let t = text;
         for (const k of KEEP) t = t.split(k).join('\u0000' + k + '\u0001');
         return '>' + t.replace(/\u0000/g, '<span class="cd_nw">').replace(/\u0001/g, '</span>') + '<';
-    }));
+    })));
+}
+
+/* 中文按「詞」換行：瀏覽器預設中文每個字之間都能斷，手機窄螢幕就會出現「這／裡」「經／驗」。
+   這裡用 Node 內建的斷詞（Intl.Segmenter）在詞與詞之間插 <wbr>，CSS 再用 word-break: keep-all 只在 <wbr>、標點、空白換行。
+   標題（h1–h6）不處理：標題本來就只在標點換行，比較好看。WORDS 是斷詞常切錯、要黏在一起的詞，可以自己加。 */
+const SEG = new Intl.Segmenter('zh-Hant', { granularity: 'word' });
+const WORDS = ['潛旅', '開團', '證照', '潛水', '潛點', '綠島', '澎湖', '科摩多', '馬爾地夫', '菲律賓', '媽媽島', '薄荷島', '峇里島', '岸潛', '船潛', '船宿', '自由潛', '水肺', '教練', '行程', '費用', '名額', '報名', '經驗', '訂金', '尾款', '優惠券', '護士鯊', '魟魚', '沉船', '飛馬號', '大香菇', '鋼鐵礁', '雞仔礁', '樓門岩', '石朗', '柴口', '大白沙', '西巴丹', '帛琉', '墨西哥', '馬來西亞', '印尼', '里洛泡泡號', '南方四島', '這一團', '每一團', '一團'];
+const IDEO = /[\u3400-\u9fff\uf900-\ufaff]/, CLOSE = '，。、；：！？」』）〕》・', OPEN = '「『（〔《';
+function wbrText(text) {
+    if (!IDEO.test(text)) return text;
+    const keep = new Set();                       // 落在 WORDS 中間的位置不能斷
+    for (const w of WORDS) { let i = text.indexOf(w); while (i >= 0) { for (let k = i + 1; k < i + w.length; k++) keep.add(k); i = text.indexOf(w, i + 1); } }
+    let out = '', pos = 0, prev = '';
+    for (const { segment } of SEG.segment(text)) {
+        const next = segment[0];
+        if (prev && !keep.has(pos) && (IDEO.test(prev) || CLOSE.includes(prev)) && (IDEO.test(next) || OPEN.includes(next))) out += '<wbr>';
+        out += segment; pos += segment.length; prev = segment[segment.length - 1];
+    }
+    return out;
+}
+function addWordBreaks(block) {
+    let skip = 0;
+    return block.split(/(<[^>]+>)/).map(tok => {
+        if (tok.startsWith('<')) {
+            if (/^<(h[1-6]|script|style|textarea|title)[\s>]/i.test(tok)) skip++;
+            else if (/^<\/(h[1-6]|script|style|textarea|title)>/i.test(tok)) skip = Math.max(0, skip - 1);
+            return tok;
+        }
+        return skip ? tok : wbrText(tok);
+    }).join('');
 }
 
 

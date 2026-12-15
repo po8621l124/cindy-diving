@@ -754,8 +754,20 @@
     var text = el.textContent.trim();
     el.setAttribute('aria-label', text);
     el.textContent = '';
-    var chars = Array.from(text).map(function (ch) {
-      var s = document.createElement('span'); s.className = 'fxtf_ch'; s.setAttribute('aria-hidden', 'true'); s.textContent = ch; el.appendChild(s); return s;
+    /* 中文按詞分組：同一個詞的字包在 .fxtf_w（不換行）裡，標點黏前一個詞，手機才不會斷成「大／海」或「，」在行首（Cindy 站修改） */
+    var segs = (window.Intl && Intl.Segmenter) ? Array.from(new Intl.Segmenter('zh-Hant', { granularity: 'word' }).segment(text), function (x) { return x.segment; }) : Array.from(text);
+    var groups = [];
+    segs.forEach(function (g) {
+      var lastG = groups[groups.length - 1];
+      if (lastG !== undefined && (/^[，。、；：！？」』）・]/.test(g) || /[「『（]$/.test(lastG))) groups[groups.length - 1] = lastG + g; else groups.push(g);
+    });
+    var chars = [];
+    groups.forEach(function (g) {
+      var box = el;
+      if (Array.from(g).length > 1 && !/\s/.test(g)) { box = document.createElement('span'); box.className = 'fxtf_w'; el.appendChild(box); }
+      Array.from(g).forEach(function (ch) {
+        var s = document.createElement('span'); s.className = 'fxtf_ch'; s.setAttribute('aria-hidden', 'true'); s.textContent = ch; box.appendChild(s); chars.push(s);
+      });
     });
     if (reduce) { chars.forEach(function (s) { s.classList.add('on'); }); return; }
     var last = -1;
