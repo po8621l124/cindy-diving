@@ -63,7 +63,7 @@ const SITE = 'https://po8621l124.github.io/cindy-diving/';
 const STATUS = { open: ['招生中', 'is-open'], few: ['剩 N 位', 'is-few'], full: ['已滿團', 'is-full'] };
 const tripStatus = t => { const [txt, cls] = STATUS[t.status || 'open']; return `<span class="cd_st ${cls}">${t.status === 'few' && t.seats ? '剩 ' + t.seats + ' 位' : txt}</span>`; };
 const ASK = '請用 LINE 詢問';
-const TBD = '待補';   // 開團頁上還沒有資料的欄位
+const TBD = '請用 LINE 詢問';   // 開團頁上還沒有資料的欄位
 /* 開團卡片：首頁、潛旅頁、開團頁「其他開團」共用 */
 const tripCard = (t, sizes, ask = ASK) => `
 					<li class="cdt_card" data-k="open ${t.region}"><a href="${tripFile(t)}"><figure class="cd_ph">${img(t.cover, sizes)}<span class="cdt_go">看這一團 →</span></figure>${tripStatus(t)} <span class="cd_st">${tripRegion(t)}</span>${(t.tags || []).map(x => ` <span class="cd_st is-tag">${x}</span>`).join('')}<h3>${tripName(t)}</h3><p class="cdt_when">${t.date}${t.days ? '・' + t.days : ''}</p><dl class="cdt_info"><div><dt>適合</dt><dd>${t.fitShort || ask}</dd></div><div><dt>費用</dt><dd>${ask}</dd></div></dl></a></li>`;
